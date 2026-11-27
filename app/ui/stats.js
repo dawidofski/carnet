@@ -4,6 +4,7 @@ import { db, streakInfo, ABILITIES, ABILITY_LABEL, reviewKey } from "../lib/db.j
 import { maturity } from "../lib/fsrs.js";
 import { allTopicStates } from "../lib/session.js";
 import { splitAttempts, CLASSES } from "../lib/classify.js";
+import { goalState } from "../lib/goal.js";
 
 export const ACHIEVEMENTS = [
   { id: "first", icon: "🌱", title: "Primera lección", desc: "Completa tu primera lección", test: (d) => d.answered >= 5 },
@@ -20,7 +21,7 @@ export const ACHIEVEMENTS = [
   { id: "pass5", icon: "🏆", title: "Listo para la DGT", desc: "Aprueba cinco simulacros", test: (d) => d.passed >= 5 },
 ];
 
-export function StatsView() {
+export function StatsView({ goal = null }) {
   const [d, setD] = useState(null);
 
   useEffect(() => { load(); }, []);
@@ -104,6 +105,13 @@ export function StatsView() {
         </div>
         <div style="margin-top:10px"><${Bar} value=${(d.estimate / 30) * 100}
           cls=${d.estimate >= need ? "" : "warn"} /></div>
+        ${goal && goal.set && goal.mode !== "past" && html`
+          <div class=${"banner " + (d.estimate >= need ? "ok" : goal.mode === "final" ? "bad" : "warn")}
+               style="margin-top:12px">
+            ${d.estimate >= need
+              ? html`Quedan <b>${goal.daysLeft} días</b> y ya estarías aprobando. Sigue repasando para no perderlo.`
+              : html`Quedan <b>${goal.daysLeft} días</b> y te faltan <b>${need - d.estimate} aciertos</b> de media para el aprobado.`}
+          </div>`}
         <div class="sub" style="margin-top:8px">
           ${d.exams.length
             ? `Basado en tus últimos ${Math.min(3, d.exams.length)} simulacros.`

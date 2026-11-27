@@ -2,6 +2,7 @@ import { C, termsOf, sentencesOf, officialOf, practiceOf, seededShuffle, pick, d
 import { db, reviewKey, ABILITIES, getSettings } from "./db.js";
 import { maturity, dueInDays } from "./fsrs.js";
 import { isAvailable as speechAvailable } from "./speech.js";
+import { mixFor, unlockTarget } from "./goal.js";
 
 /** Listening exercises are pointless without a Spanish voice on the device. */
 const canListen = () => speechAvailable();
@@ -186,14 +187,14 @@ export async function allTopicStates() {
   return Promise.all(C.topics.map((t) => topicState(t.n)));
 }
 
-/** A topic unlocks when the previous one is 60% complete. */
-export function unlockedUpTo(states) {
-  let last = 0;
-  for (const s of states) {
-    if (s.progress >= 60) last = s.n;
-    else break;
-  }
-  return Math.min(C.topics.length, last + 1);
+/**
+ * How far the path is open. Without an exam date this is the original gate:
+ * a topic opens when the previous one is 60% done. With a date, the path also
+ * opens on schedule, and in the last month it opens completely — leaving a
+ * high-yield topic locked on exam day is worse than letting him roam.
+ */
+export function unlockedUpTo(states, goal = null) {
+  return unlockTarget(states, goal);
 }
 
 /* --------------------------------------------------------------- builders */
@@ -263,8 +264,9 @@ export async function buildLesson(n, seedBase = "") {
 }
 
 /** The daily session: reviews first, weakness second, theory third, new last. */
-export async function buildDaily(minutes) {
+export async function buildDaily(minutes, goal = null) {
   const budget = minutes * 60;
+  const mix = mixFor(goal?.mode || "none");
   const seed = new Date().toISOString().slice(0, 10);
   const now = Date.now();
   const out = [];
@@ -280,8 +282,8 @@ export async function buildDaily(minutes) {
 
   const dueRows = await db.reviews.where("due").belowOrEqual(now).sortBy("due");
 
-  // 1. due reviews (40%)
-  const reviewBudget = budget * 0.4;
+  // 1. due reviews
+  const reviewBudget = budget * mix.review;
   for (const r of dueRows) {
     if (spent > reviewBudget) break;
     const item = C.byId.get(r.itemId);
@@ -289,8 +291,8 @@ export async function buildDaily(minutes) {
     add(exFor(item, r.itemType, r.ability, seed));
   }
 
-  // 2. leeches and the error classes that hurt last week (20%)
-  const weakBudget = budget * 0.6;
+  // 2. leeches and the error classes that hurt last week
+  const weakBudget = budget * mix.weak;
   const leeches = await db.reviews.where("lapses").above(2).limit(40).toArray();
   for (const r of seededShuffle(leeches, seed)) {
     if (spent > weakBudget) break;
@@ -305,10 +307,16 @@ export async function buildDaily(minutes) {
     if (g) add(exGrammarPair(g, seed));
   }
 
-  // 3. official theory, weighted to weak topics (25%)
-  const theoryBudget = budget * 0.85;
+  // 3. official theory, weighted to weak topics. With a deadline the weighting
+  //    shifts from "least progress" to "least covered of the heaviest topics",
+  //    because breadth of real questions is what the exam actually tests.
+  const theoryBudget = budget * mix.theory;
   const states = await allTopicStates();
-  const weakTopics = [...states].sort((a, b) => a.progress - b.progress).slice(0, 6);
+  const weakTopics = goal?.set
+    ? [...states].sort((a, b) =>
+        (a.officialSeen / Math.max(1, a.official)) - (b.officialSeen / Math.max(1, b.official))
+        || b.official - a.official).slice(0, 8)
+    : [...states].sort((a, b) => a.progress - b.progress).slice(0, 6);
   for (const st of weakTopics) {
     if (spent > theoryBudget) break;
     const off = officialOf(st.n);
@@ -320,19 +328,25 @@ export async function buildDaily(minutes) {
     }
   }
 
-  // 4. new material, only if the backlog is under control
+  // 4. new material. Normally only when the backlog is under control — but
+  //    with a deadline a backlog must not stop coverage, or whole topics are
+  //    never met at all. In the last week nothing new is introduced.
   const settings = await getSettings();
-  if (dueRows.length < 40) {
-    const unlocked = unlockedUpTo(states);
+  const newCap = goal?.set
+    ? Math.round(settings.newPerDay * (mix.newMat / 0.15))
+    : settings.newPerDay;
+  const allowNew = newCap > 0 && (dueRows.length < 40 || (goal?.set && goal.mode !== "final"));
+  if (allowNew) {
+    const unlocked = unlockedUpTo(states, goal);
     let introduced = 0;
     for (const st of states) {
-      if (st.n > unlocked || introduced >= settings.newPerDay) break;
+      if (st.n > unlocked || introduced >= newCap) break;
       const terms = termsOf(st.n);
       const cards = await cardsFor("term", terms.map((t) => t.id), "recognition");
       const unseen = terms.filter((t) => !cards.get(t.id))
         .sort((a, b) => a.difficulty - b.difficulty || b.freqQ - a.freqQ);
       for (const t of unseen.slice(0, 3)) {
-        if (introduced >= settings.newPerDay) break;
+        if (introduced >= newCap) break;
         if (!add(exTermIntro(t))) break;
         add(exRecognition(t, seed));
         const sents = C.sentencesByTerm.get(t.id) || [];
@@ -342,16 +356,36 @@ export async function buildDaily(minutes) {
     }
   }
 
-  // top up with practice if the budget is still open
+  // 5. fill the rest. Generated practice questions are useful padding, but they
+  //    must not outnumber the real thing — especially with an exam booked, where
+  //    breadth of OFFICIAL questions is the whole point. So official questions
+  //    the learner has never seen go in first, and practice is capped.
+  if (goal?.set && spent < budget * 0.95) {
+    const allOfficial = C.questions.filter((q) => q.origin === "official");
+    const seenCards = await cardsFor("question", allOfficial.map((q) => q.id), "contextual");
+    const freshOfficial = allOfficial.filter((q) => !seenCards.get(q.id));
+    const byWeight = freshOfficial.sort(
+      (a, b) => (C.topics.find((t) => t.n === b.topic)?.counts?.official || 0)
+              - (C.topics.find((t) => t.n === a.topic)?.counts?.official || 0)
+    );
+    for (const q of pick(byWeight, 60, seed + "fill")) {
+      if (!add(exQuestion(q))) break;
+    }
+  }
+
+  const practiceCap = goal?.set ? Math.ceil(out.length * 0.25) : Infinity;
+  let practiceAdded = out.filter((e) => e.question?.origin === "practice").length;
   if (spent < budget * 0.75) {
     for (const st of weakTopics) {
       for (const q of pick(practiceOf(st.n), 3, seed + "p")) {
+        if (practiceAdded >= practiceCap) break;
         if (!add(exQuestion(q))) break;
+        practiceAdded++;
       }
-      if (spent >= budget * 0.95) break;
+      if (spent >= budget * 0.95 || practiceAdded >= practiceCap) break;
     }
   }
-  return { exercises: out, seconds: spent, dueTotal: dueRows.length };
+  return { exercises: out, seconds: spent, dueTotal: dueRows.length, mode: goal?.mode || "none" };
 }
 
 /** Rebuild the right exercise for a due review row. */

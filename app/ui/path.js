@@ -1,8 +1,29 @@
 import { html, useState, useEffect, Bar, Empty } from "./common.js";
 import { C, termsOf, officialOf } from "../lib/content.js";
 import { allTopicStates, unlockedUpTo } from "../lib/session.js";
+import { GoalStrip } from "./goal.js";
+import { highYieldTopics } from "../lib/goal.js";
 
 const OFFSETS = ["o2", "", "o3", "o4", "o3", "", "o1", ""];
+
+/**
+ * Which topic to put at the top of the path.
+ * Without a deadline that is simply the furthest topic unlocked. With one —
+ * and especially in a sprint, where every topic is unlocked at once — it is
+ * the heaviest topic he has covered least, because that is where the next
+ * hour of study pays most.
+ */
+function pickFocus(states, unlocked, goal, heavy) {
+  const open = states.filter((s) => s.n <= unlocked);
+  if (!open.length) return states[0];
+  if (!goal?.set) return open[open.length - 1];
+  const cover = (s) => s.official ? s.officialSeen / s.official : 1;
+  const ranked = [...open].sort((a, b) => {
+    const ha = heavy.has(a.n) ? 0 : 1, hb = heavy.has(b.n) ? 0 : 1;
+    return ha - hb || cover(a) - cover(b) || a.progress - b.progress;
+  });
+  return ranked[0];
+}
 
 /** How many lesson nodes a topic gets — about four terms per lesson. */
 export function lessonCount(n) {
@@ -10,19 +31,21 @@ export function lessonCount(n) {
   return Math.max(2, Math.min(8, Math.ceil(t / 4)));
 }
 
-export function PathView({ onStartLesson, onStartCheckpoint }) {
+export function PathView({ onStartLesson, onStartCheckpoint, goal = null }) {
   const [states, setStates] = useState(null);
   const [open, setOpen] = useState(null);
 
-  useEffect(() => { allTopicStates().then(setStates); }, []);
+  useEffect(() => { allTopicStates().then(setStates); }, [goal && goal.iso]);
 
   if (!states) return html`<div class="wrap"><div class="empty">Cargando tu camino…</div></div>`;
 
-  const unlocked = unlockedUpTo(states);
-  const currentTopic = states.find((s) => s.n === unlocked) || states[0];
+  const unlocked = unlockedUpTo(states, goal);
+  const heavy = new Set(highYieldTopics(5));
+  const currentTopic = pickFocus(states, unlocked, goal, heavy);
 
   return html`
     <div class="wrap path">
+      <${GoalStrip} settings=${{ examDate: goal && goal.iso, examGoalSetOn: goal && goal.startedIso }} />
       <div class="card" style="background:linear-gradient(135deg,var(--brand),#1f9e78);border:0;color:#fff">
         <div style="font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.85">TU CAMINO</div>
         <h2 style="color:#fff;font-size:20px;margin:4px 0 2px">
@@ -52,7 +75,11 @@ export function PathView({ onStartLesson, onStartCheckpoint }) {
               </span>
               <span style="text-align:right">
                 <b style="font-size:14px">${st.progress}%</b>
-                <div class="tiny">${st.terms} palabras</div>
+                <div class="tiny">
+                  ${goal && goal.set && heavy.has(t.n)
+                    ? html`<span style="color:var(--warn);font-weight:800">★ ${st.official} oficiales</span>`
+                    : html`${st.terms} palabras`}
+                </div>
               </span>
             </div>
 

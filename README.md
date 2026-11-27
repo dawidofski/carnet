@@ -91,6 +91,25 @@ testing the same thing.
 The dashboard tells you the one number that matters:
 *"62% of your mistakes this week were Spanish, not driving."*
 
+### Setting a date
+
+Pick the day you want the licence by, and three real things change — it is not
+a countdown badge:
+
+1. **Scheduling horizon.** FSRS optimises for long-term retention and will push
+   a well-known card months out. With an exam booked, that card would never be
+   seen again before the test. Intervals are capped to land before the date.
+2. **Unlocking.** The sequential "60% of the previous topic" gate is fine with
+   unlimited time and harmful with a deadline — it can leave a heavy topic
+   locked on exam day. With a date the path opens on schedule; inside a month
+   it opens completely.
+3. **The daily mix.** Closer to the exam, breadth of real official questions
+   beats depth on vocabulary, and in the final week nothing new is introduced —
+   only review, the things you keep getting wrong, and official questions.
+
+The app also tells you honestly whether the date is realistic: *"Para ver todas
+las preguntas harían falta 70 al día. Es mucho."*
+
 ### Five abilities per word
 
 A word is not "known" because you recognised a translation. Each term carries

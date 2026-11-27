@@ -8,7 +8,7 @@ import { exGrammarPair, exSimpleGloss, exRecognition } from "../lib/session.js";
 
 const XP = { correct: 10, hinted: 6, wrong: 2, newTerm: 5 };
 
-export function Player({ exercises, title, onDone, settings, examMode = false }) {
+export function Player({ exercises, title, onDone, settings, goal = null, examMode = false }) {
   const [queue, setQueue] = useState(exercises);
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState("ask");     // ask | feedback
@@ -51,7 +51,8 @@ export function Player({ exercises, title, onDone, settings, examMode = false })
       const card = await getCard(ex.review.itemType, ex.review.itemId, ex.review.ability);
       const wasNew = card.state === "new";
       const grade = payload.grade ?? gradeFrom(correct, ms, hinted, (ex.cost || 12) * 900);
-      const next = review(card, grade, Date.now(), settings.retention);
+      const next = review(card, grade, Date.now(),
+        { retention: settings.retention, horizonDays: goal?.horizonDays ?? null });
       await putCard(next);
       if (wasNew && correct) await bumpSession({ newTerms: ex.type === "term-intro" ? 1 : 0 });
       await bumpSession({ reviews: 1 });

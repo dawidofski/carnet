@@ -42,6 +42,8 @@ const SETTINGS_DEFAULT = {
   showEnglish: true,
   newPerDay: 8,
   onboarded: false,
+  examDate: null,        // yyyy-mm-dd, the day he wants the licence by
+  examGoalSetOn: null,   // yyyy-mm-dd, so the path can open on schedule
 };
 
 export async function getSettings() {

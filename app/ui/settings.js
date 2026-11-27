@@ -5,6 +5,8 @@ import {
   undoImport, wipeProgress, storageEstimate, persistenceState, ensurePersistence,
 } from "../lib/db.js";
 import * as speech from "../lib/speech.js";
+import { GoalEditor } from "./goal.js";
+import { goalState } from "../lib/goal.js";
 
 export function SettingsView({ settings, reload, onToast }) {
   const [voices, setVoices] = useState([]);
@@ -71,6 +73,18 @@ export function SettingsView({ settings, reload, onToast }) {
             <button class=${"chip" + (settings.theme === k ? " on" : "")}
               onClick=${async () => { await setSetting("theme", k); reload(); }}>${l}</button>`)}
         </div>
+      </div>
+
+      <div class="card">
+        <h3>Fecha del examen</h3>
+        ${(() => { const g = goalState(settings); return g.set && g.mode !== "past"
+          ? html`<div class="banner ${g.tone}" style="margin-top:0">
+              <b>Quedan ${g.daysLeft} días.</b> ${
+                g.mode === "final" ? "Última semana: no se añade material nuevo, solo repaso y preguntas oficiales."
+                : g.mode === "sprint" ? "Todos los temas abiertos y los repasos comprimidos para que te dé tiempo."
+                : "El camino se abre a tiempo y ningún repaso cae después de esa fecha."}
+            </div>` : null; })()}
+        <${GoalEditor} settings=${settings} reload=${reload} onToast=${onToast} />
       </div>
 
       <div class="card">

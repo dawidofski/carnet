@@ -51,10 +51,22 @@ function shortTermStability(s, g) {
   return clampS(s * Math.exp(W[17] * (g - 3 + W[18])));
 }
 
-/** Interval in days for a target retention (default 0.9). */
-export function intervalFor(stability, retention = 0.9) {
+/**
+ * Interval in days for a target retention (default 0.9).
+ *
+ * `horizonDays` is the number of days left before the exam. FSRS optimises
+ * for long-term retention and will push a well-known card months out; with a
+ * date in the diary that card would simply never be seen again before the
+ * test. When a horizon is given the interval is squeezed to land inside it,
+ * leaving a day's margin so nothing falls due on the morning of the exam.
+ */
+export function intervalFor(stability, retention = 0.9, horizonDays = null) {
   const ivl = (stability / FACTOR) * (Math.pow(retention, 1 / DECAY) - 1);
-  return Math.min(Math.max(Math.round(ivl), 1), MAX_IVL);
+  let days = Math.min(Math.max(Math.round(ivl), 1), MAX_IVL);
+  if (horizonDays != null && Number.isFinite(horizonDays)) {
+    days = Math.min(days, Math.max(1, Math.floor(horizonDays) - 1));
+  }
+  return days;
 }
 
 export const DAY = 86400000;
@@ -69,9 +81,14 @@ export function newCard() {
 
 /**
  * Apply a grade to a card and return the updated card.
- * `now` is a timestamp; `retention` lets the UI trade volume for accuracy.
+ *
+ * `now` is a timestamp. The fourth argument is either a retention target
+ * (the old signature) or `{ retention, horizonDays }`, where horizonDays
+ * compresses scheduling so everything is seen again before an exam date.
  */
-export function review(card, grade, now = Date.now(), retention = 0.9) {
+export function review(card, grade, now = Date.now(), opts = 0.9) {
+  const { retention = 0.9, horizonDays = null } =
+    typeof opts === "number" ? { retention: opts } : (opts || {});
   const c = { ...card };
   const elapsedDays = c.last ? Math.max(0, (now - c.last) / DAY) : 0;
   c.elapsed = elapsedDays;
@@ -86,7 +103,7 @@ export function review(card, grade, now = Date.now(), retention = 0.9) {
       c.due = now + 60000;           // 1 minute, same-session retry
     } else {
       c.state = grade === EASY ? "review" : "learning";
-      c.due = now + intervalFor(c.stability, retention) * DAY;
+      c.due = now + intervalFor(c.stability, retention, horizonDays) * DAY;
     }
   } else {
     const r = retrievability(c.stability, elapsedDays);
@@ -106,7 +123,7 @@ export function review(card, grade, now = Date.now(), retention = 0.9) {
       c.due = now + 10 * 60000;      // 10 minutes
     } else {
       c.state = "review";
-      c.due = now + intervalFor(c.stability, retention) * DAY;
+      c.due = now + intervalFor(c.stability, retention, horizonDays) * DAY;
     }
   }
   c.last = now;

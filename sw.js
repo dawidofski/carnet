@@ -2,7 +2,7 @@
    App shell + content JSON are precached so the whole app works offline.
    Question photos are cached as they are seen, with a size cap. */
 
-const VERSION = "v6";
+const VERSION = "v7";
 const SHELL = `micarnet-shell-${VERSION}`;
 const DATA = `micarnet-data-${VERSION}`;
 const MEDIA = `micarnet-media-${VERSION}`;
@@ -15,9 +15,10 @@ const SHELL_FILES = [
   "", "index.html", "manifest.webmanifest", "icon.svg",
   "app/style.css", "app/main.js",
   "app/lib/db.js", "app/lib/fsrs.js", "app/lib/content.js", "app/lib/session.js",
-  "app/lib/classify.js", "app/lib/speech.js",
+  "app/lib/classify.js", "app/lib/speech.js", "app/lib/goal.js",
   "app/ui/common.js", "app/ui/player.js", "app/ui/path.js", "app/ui/home.js",
   "app/ui/vocab.js", "app/ui/stats.js", "app/ui/settings.js", "app/ui/exam.js",
+  "app/ui/goal.js",
   "app/vendor/preact.mjs", "app/vendor/hooks.mjs", "app/vendor/htm.mjs", "app/vendor/dexie.mjs",
 ].map(p);
 

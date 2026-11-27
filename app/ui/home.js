@@ -3,13 +3,14 @@ import { C } from "../lib/content.js";
 import { db, countDue, streakInfo, todayKey, getSettings, setSetting } from "../lib/db.js";
 import { buildDaily, allTopicStates, unlockedUpTo } from "../lib/session.js";
 import { splitAttempts } from "../lib/classify.js";
+import { GoalCard } from "./goal.js";
 
 const GOALS = [5, 10, 15, 30];
 
-export function HomeView({ settings, onStartDaily, onStartLesson, onSettings, reload }) {
+export function HomeView({ settings, onStartDaily, onStartLesson, reload, goal, onToast, onStartExam }) {
   const [info, setInfo] = useState(null);
 
-  useEffect(() => { load(); }, [settings.dailyMinutes]);
+  useEffect(() => { load(); }, [settings.dailyMinutes, settings.examDate]);
 
   async function load() {
     const [due, streak, today, states, recent] = await Promise.all([
@@ -19,8 +20,8 @@ export function HomeView({ settings, onStartDaily, onStartLesson, onSettings, re
       allTopicStates(),
       db.attempts.where("ts").above(Date.now() - 7 * 86400000).toArray(),
     ]);
-    const plan = await buildDaily(settings.dailyMinutes);
-    const unlocked = unlockedUpTo(states);
+    const plan = await buildDaily(settings.dailyMinutes, goal);
+    const unlocked = unlockedUpTo(states, goal);
     setInfo({ due, streak, today, states, plan, unlocked, split: splitAttempts(recent) });
   }
 
@@ -35,7 +36,10 @@ export function HomeView({ settings, onStartDaily, onStartLesson, onSettings, re
 
   return html`
     <div class="wrap">
-      <div class="card" style="margin-top:14px">
+      <div style="height:14px"></div>
+      <${GoalCard} settings=${settings} reload=${reload} onToast=${onToast}
+        onOpenExam=${onStartExam} />
+      <div class="card">
         <div style="display:flex;align-items:center;gap:14px">
           <div style="font-size:34px">${goalDone ? "🎉" : "🎯"}</div>
           <div style="flex:1">

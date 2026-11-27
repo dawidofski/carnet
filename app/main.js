@@ -2,6 +2,7 @@ import { render } from "preact";
 import { html, useState, useEffect, useCallback, Toast, useToast } from "./ui/common.js";
 import { db, seedContent, getSettings, countDue, streakInfo, todayKey, ensurePersistence } from "./lib/db.js";
 import { loadContent, C, officialOf, pick } from "./lib/content.js";
+import { goalState } from "./lib/goal.js";
 import { buildLesson, exQuestion } from "./lib/session.js";
 import * as speech from "./lib/speech.js";
 import { HomeView } from "./ui/home.js";
@@ -36,6 +37,7 @@ function App({ initial }) {
   const [xp, setXp] = useState(initial.xp);
   const [msg, toast] = useToast();
   const [nonce, setNonce] = useState(0);
+  const goal = goalState(settings);
 
   const reload = useCallback(async () => {
     const s = await getSettings();
@@ -79,7 +81,7 @@ function App({ initial }) {
 
   if (player) {
     return html`<${Player} exercises=${player.exercises} title=${player.title}
-      settings=${settings} examMode=${!!player.exam} onDone=${finishPlayer} />`;
+      settings=${settings} goal=${goal} examMode=${!!player.exam} onDone=${finishPlayer} />`;
   }
 
   return html`
@@ -96,12 +98,14 @@ function App({ initial }) {
       </div>
 
       <main key=${tab + nonce}>
-        ${tab === "home" && html`<${HomeView} settings=${settings} reload=${reload}
-          onStartDaily=${startDaily} onStartLesson=${startLesson} />`}
-        ${tab === "path" && html`<${PathView} onStartLesson=${startLesson} onStartCheckpoint=${startCheckpoint} />`}
+        ${tab === "home" && html`<${HomeView} settings=${settings} reload=${reload} goal=${goal}
+          onToast=${toast} onStartDaily=${startDaily} onStartLesson=${startLesson}
+          onStartExam=${() => setTab("exam")} />`}
+        ${tab === "path" && html`<${PathView} goal=${goal} onStartLesson=${startLesson}
+          onStartCheckpoint=${startCheckpoint} />`}
         ${tab === "vocab" && html`<${VocabView} />`}
         ${tab === "exam" && html`<${ExamView} settings=${settings} onExit=${() => setTab("home")} />`}
-        ${tab === "stats" && html`<${StatsView} />`}
+        ${tab === "stats" && html`<${StatsView} goal=${goal} />`}
         ${tab === "settings" && html`<${SettingsView} settings=${settings} reload=${reload} onToast=${toast} />`}
       </main>
 
