@@ -323,6 +323,20 @@ a { color: var(--accent); }
 .gloss .en { color: var(--accent); font-weight: 700; }
 .gloss .note { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
 
+/* question + answers translation panel */
+.tr-row { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.tr-row + .tr-row { border-top: 1px solid var(--line); }
+.tr-k { flex: none; width: 18px; padding-top: 7px; color: var(--faint); font-weight: 800; font-size: 13px; }
+.tr-body { flex: 1; min-width: 0; }
+.tr-row .sentence { font-size: 16px; line-height: 1.9; white-space: pre-line; }
+.tr-en { color: var(--accent); font-size: 14.5px; font-weight: 600; line-height: 1.4; margin: 2px 0 4px; white-space: pre-line; }
+.tr-btn {
+  flex: none; margin-top: 4px; padding: 5px 9px; border-radius: 9px; cursor: pointer;
+  border: 1.5px solid var(--line-strong); background: transparent; color: var(--muted);
+  font: inherit; font-size: 12px; font-weight: 800;
+}
+.tr-btn.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
 /* ------------------------------------------------------------ feedback bar */
 .feedback {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;

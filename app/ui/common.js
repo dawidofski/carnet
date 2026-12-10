@@ -49,22 +49,31 @@ export function SpeakButton({ text, slow = false, label = "🔊", cls = "btn sm"
  * A Spanish sentence where every known word can be tapped for its meaning.
  * `chunks` comes from the content build; plain strings are tokenised live.
  */
+// A prebuilt chunk can carry a gloss with no English (a term that only has a
+// Spanish definition). Prefer whichever source actually has a translation.
+const glossOf = (p) => (p.g?.en ? p.g : lookup(p.t) || p.g || null);
+
+// Only one gloss bubble on screen, even with several sentences side by side.
+let closeOpenGloss = null;
+
 export function TappableSentence({ chunks, text, onWord, hideGloss = false }) {
   const [open, setOpen] = useState(null);
   const parts = chunks || tokenise(text || "");
   const show = (i, part) => {
-    if (!part.g && !lookup(part.t)) return;
+    if (!glossOf(part)) return;
+    if (closeOpenGloss && closeOpenGloss !== setOpen) closeOpenGloss(null);
+    closeOpenGloss = setOpen;
     setOpen(open === i ? null : i);
     onWord?.(part);
   };
   const cur = open != null ? parts[open] : null;
-  const g = cur ? cur.g || lookup(cur.t) : null;
+  const g = cur ? glossOf(cur) : null;
   return html`
     <div>
       <div class="sentence">
         ${parts.map((p, i) => {
           if (!/[a-záéíóúüñ]/i.test(p.t)) return html`<span>${p.t}</span>`;
-          const known = !!(p.g || lookup(p.t));
+          const known = !!glossOf(p);
           return html`<span
             class=${"w " + (known ? "has " : "none ") + (open === i ? "on" : "")}
             onClick=${() => show(i, p)}>${p.t}</span>`;
