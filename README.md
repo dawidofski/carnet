@@ -52,7 +52,8 @@ Then open `http://localhost:8123`. It must be served over http — opening
 | **840** official DGT questions | from `revista.dgt.es` (issues 224–279) plus the nº240 supplement, with verified answers and photos (6 more are quarantined as out of date) |
 | **508** practice questions | generated from the manuals, each citing its source |
 | **2,927** real exam questions | authentic wording, used for comprehension training |
-| **610** dictionary entries | powers tap-any-word translation everywhere |
+| **4,576** dictionary entries | every word form in the app is tappable: 610 hand-curated, the rest bulk-glossed (`tools/lexicon_extra.json`) |
+| **1,354** translated questions | full English for each question and each answer, shown on demand (`tools/question_translations.json`) |
 | **13** grammar structures | ranked by how often they actually appear |
 | **18** topics | the official DGT *Lectura Fácil* syllabus |
 

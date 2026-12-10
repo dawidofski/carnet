@@ -110,6 +110,12 @@ LEX = {k: v for k, v in lex_raw.items() if not k.startswith("_")}
 LEX_N = {}
 for k, v in LEX.items():
     LEX_N.setdefault(nrm(k), v)
+# Bulk entries for everything the curated lexicon and the terms do not cover.
+# Consulted last, so they never shadow a curated gloss or a term link.
+LEX_EXTRA = {k: v for k, v in load("tools/lexicon_extra.json").items() if not k.startswith("_")}
+EXTRA_N = {}
+for k, v in LEX_EXTRA.items():
+    EXTRA_N.setdefault(nrm(k), v)
 
 # ------------------------------------------------------------------ terms
 ws = load("build/data/wordsheet_user.json")
@@ -240,8 +246,11 @@ def _look(n):
     if n in LEX_N:
         return {"en": LEX_N[n][0], "note": (LEX_N[n][1] or None), "kind": "lex"}
     t = TERM_BY_HEAD.get(n)
+    x = EXTRA_N.get(n)
     if t:
-        return {"en": t["en"], "note": t["simple"], "kind": "term", "termId": t["id"]}
+        return {"en": t["en"] or (x[0] if x else None), "note": t["simple"], "kind": "term", "termId": t["id"]}
+    if x:
+        return {"en": x[0], "note": (x[1] or None), "kind": "lex"}
     return None
 
 _gcache = {}
@@ -497,6 +506,18 @@ for q in questions:
         n_outdated += 1
 print(f"  rule-currency: {len(VERDICTS)} reviewed, {n_outdated} quarantined as outdated")
 
+# ---- full English for every question and answer --------------------------
+QTR = {k: v for k, v in load("tools/question_translations.json").items() if not k.startswith("_")}
+n_untranslated = 0
+for q in questions:
+    t = QTR.get(q["id"])
+    if not t or any(o not in t["o"] for o in q["options"]):
+        n_untranslated += 1
+        continue
+    q["qEn"] = t["q"]
+    q["optionsEn"] = [t["o"][o] for o in q["options"]]
+print(f"  translations: {len(questions) - n_untranslated} questions, {n_untranslated} without English")
+
 # ---------------- comprehension corpus (real exam wording, no answer) -----
 comp = []
 for q in cb:
@@ -568,7 +589,7 @@ save("terms.json", terms)
 save("sentences.json", sentences)
 save("questions.json", questions)
 save("grammar.json", grammar)
-save("lexicon.json", LEX)
+save("lexicon.json", {**LEX_EXTRA, **LEX})
 save("comprehension.json", comp)
 meta["totals"] = {"topics": len(topics), "terms": len(terms), "sentences": len(sentences),
                   "questions": len(questions),

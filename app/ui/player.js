@@ -420,13 +420,33 @@ function TheoryQuestion({ ex, phase, result, onAnswer, examMode, onHint, hinted 
             <span class="k">${"ABC"[k]}</span><span>${o}</span>
           </button>`)}
       </div>
-      ${!examMode && !locked && !hinted && html`
-        <button class="btn sm ghost" style="margin-top:14px" onClick=${onHint}>Traducir palabras difíciles</button>`}
-      ${!examMode && hinted && !locked && html`
-        <div class="card tight" style="margin-top:12px">
-          <div class="tiny">TOCA UNA PALABRA</div>
-          <${TappableSentence} text=${q.q} />
-        </div>`}
+      ${!examMode && !hinted && html`
+        <button class="btn sm ghost" style="margin-top:14px" onClick=${onHint}>Traducir pregunta y respuestas</button>`}
+      ${!examMode && hinted && html`<${TranslatePanel} q=${q} />`}
+      ${!examMode && hinted && locked && html`<div style="height:45vh"></div>`}
+    </div>`;
+}
+
+/** Question and every answer, word by word, each with an optional full translation. */
+function TranslatePanel({ q }) {
+  const [shown, setShown] = useState({});
+  const rows = [
+    { k: "q", label: "?", es: q.q, en: q.qEn },
+    ...q.options.map((o, k) => ({ k, label: "ABCD"[k], es: o, en: q.optionsEn?.[k] })),
+  ];
+  return html`
+    <div class="card tight" style="margin-top:12px">
+      <div class="tiny">TOCA UNA PALABRA · «EN» TRADUCE LA FRASE ENTERA</div>
+      ${rows.map((r) => html`
+        <div class="tr-row">
+          <span class="tr-k">${r.label}</span>
+          <div class="tr-body">
+            <${TappableSentence} text=${r.es} />
+            ${shown[r.k] && r.en && html`<div class="tr-en">${r.en}</div>`}
+          </div>
+          ${r.en && html`<button class=${"tr-btn" + (shown[r.k] ? " on" : "")}
+            onClick=${() => setShown({ ...shown, [r.k]: !shown[r.k] })}>EN</button>`}
+        </div>`)}
     </div>`;
 }
 

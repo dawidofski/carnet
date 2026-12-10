@@ -3,7 +3,7 @@ import { db } from "./db.js";
 /** In-memory content indexes. Loaded once from IndexedDB after seeding. */
 export const C = {
   topics: [], terms: [], sentences: [], questions: [], grammar: [],
-  comprehension: [], lexicon: new Map(), meta: null, quarantined: [],
+  comprehension: [], lexicon: new Map(), lexiconN: new Map(), meta: null, quarantined: [],
   byId: new Map(),
   termsByTopic: new Map(),
   sentencesByTopic: new Map(),
@@ -43,6 +43,10 @@ export async function loadContent() {
   C.meta = metaRow?.value || null;
 
   C.lexicon = new Map(lex.map((r) => [r.w, r]));
+  // Keys keep their accents (si / sí are different words), but a tapped word
+  // must also match when only the accents differ. First entry wins.
+  C.lexiconN = new Map();
+  for (const r of lex) if (!C.lexiconN.has(nrm(r.w))) C.lexiconN.set(nrm(r.w), r);
   C.byId = new Map();
   for (const arr of [terms, sentences, active, grammar, comprehension]) {
     for (const o of arr) C.byId.set(o.id, o);
@@ -96,14 +100,15 @@ export function practiceOf(n) {
 
 /** Look a word up for tap-to-translate, with morphology fallback. */
 export function lookup(word) {
-  const n = nrm(word);
-  if (C.lexicon.has(n)) return { ...C.lexicon.get(n), kind: "lex" };
+  const w = (word || "").toLowerCase();
+  const n = nrm(w);
+  const hit = C.lexicon.get(w) || C.lexiconN.get(n);
+  if (hit) return { ...hit, kind: "lex" };
   const t = C.terms.find((x) => nrm(x.head) === n);
   if (t) return { w: word, en: t.en, note: t.simple, kind: "term", term: t };
   for (const suf of ["es", "s"]) {
-    if (n.endsWith(suf) && C.lexicon.has(n.slice(0, -suf.length))) {
-      return { ...C.lexicon.get(n.slice(0, -suf.length)), kind: "lex" };
-    }
+    const stem = n.endsWith(suf) && C.lexiconN.get(n.slice(0, -suf.length));
+    if (stem) return { ...stem, kind: "lex" };
   }
   return null;
 }
