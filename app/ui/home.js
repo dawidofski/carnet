@@ -122,7 +122,7 @@ function countKinds(exs) {
       e.type === "question" ? (e.question?.origin === "official" ? "preguntas oficiales DGT" : "preguntas de práctica") :
       e.type === "grammar-pair" ? "ejercicios de gramática" :
       e.type === "comprehension" ? "preguntas reales para entender" :
-      e.kind === "production" ? "ejercicios de escritura" :
+      e.kind === "production" ? "ejercicios de inglés → español" :
       "ejercicios de vocabulario y frases";
     c[k] = (c[k] || 0) + 1;
   }

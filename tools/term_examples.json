@@ -1,0 +1,5160 @@
+{
+"_doc": "English and example sentences for every vocabulary term, keyed by term id. ex: two Spanish sentences using the term (simple, then medium) with English and the exact form used, for context, fill-in-the-blank and sentence exercises. en: English for terms whose source had none.",
+"t330101356c": {
+"ex": [
+{
+"es": "El coche lleva un aparato de GPS.",
+"en": "The car has a GPS device.",
+"form": "aparato"
+},
+{
+"es": "Se prohíbe conducir usando un aparato que distraiga la atención del conductor.",
+"en": "It is forbidden to drive using a device that distracts the driver's attention.",
+"form": "aparato"
+}
+],
+"simpleEn": "A machine or object prepared to do a job.",
+"exampleEn": "Definitions. Definitions related to vehicles. Vehicle: a device prepared to travel on roads, streets, highways and terrain of all kinds."
+},
+"t139f2620b0": {
+"ex": [
+{
+"es": "Mi padre circula despacio por el pueblo.",
+"en": "My father drives slowly through the town.",
+"form": "circula"
+},
+{
+"es": "Un conductor debe circular siempre por la derecha de la calzada.",
+"en": "A driver must always drive on the right-hand side of the carriageway.",
+"form": "circular"
+}
+],
+"simpleEn": "To move along a road with a vehicle.",
+"exampleEn": "Priority rules for driving, Topic 13."
+},
+"tc167c427c0": {
+"ex": [
+{
+"es": "El conductor lleva el cinturón puesto.",
+"en": "The driver is wearing the seat belt.",
+"form": "conductor"
+},
+{
+"es": "Todo conductor debe llevar el permiso de conducir cuando circula por carretera.",
+"en": "Every driver must carry the driving licence when driving on the road.",
+"form": "conductor"
+}
+],
+"simpleEn": "A person who handles the steering of a vehicle or is in charge of it.",
+"exampleEn": "The driver's condition, Topic 4."
+},
+"t060235a687": {
+"ex": [
+{
+"es": "Aquí el peatón cruza por el paso.",
+"en": "Here the pedestrian crosses at the crossing.",
+"form": "peatón"
+},
+{
+"es": "El conductor debe ceder el paso al peatón que cruza la calle.",
+"en": "The driver must give way to the pedestrian who is crossing the street.",
+"form": "peatón"
+}
+],
+"simpleEn": "A person who goes along the road on foot. Someone who pushes a bicycle or a pram without a motor is also a pedestrian.",
+"exampleEn": "Obligations of drivers and pedestrians, Topic 5."
+},
+"t83baffe76f": {
+"ex": [
+{
+"es": "Hoy el titular del vehículo renueva el seguro.",
+"en": "Today the registered owner of the vehicle renews the insurance.",
+"form": "titular del vehículo"
+},
+{
+"es": "Si vende el coche, el titular del vehículo debe comunicarlo.",
+"en": "If he sells the car, the registered owner of the vehicle must report it.",
+"form": "titular del vehículo"
+}
+],
+"simpleEn": "Person who appears in the vehicle registration document as the owner of the vehicle.",
+"exampleEn": "Vehicle holder: person who has the vehicle registered in their name in the corresponding official register."
+},
+"t3e668319da": {
+"ex": [
+{
+"es": "Mi padre es el conductor habitual del coche.",
+"en": "My father is the usual driver of the car.",
+"form": "conductor habitual"
+},
+{
+"es": "El seguro del coche puede indicar quién es el conductor habitual del vehículo.",
+"en": "The car insurance can state who the usual driver of the vehicle is.",
+"form": "conductor habitual"
+}
+],
+"simpleEn": "Person who drives the vehicle almost always. They may not be the owner.",
+"exampleEn": "Definitions Usual driver Person who usually drives a vehicle, even if not the owner."
+},
+"tf7579e5131": {
+"ex": [
+{
+"es": "Aquí pasa un vehículo arrastrado por animales.",
+"en": "An animal-drawn vehicle is passing by here.",
+"form": "vehículo arrastrado por animales"
+},
+{
+"es": "En algunos pueblos, un vehículo arrastrado por animales circula despacio por la carretera.",
+"en": "In some villages, an animal-drawn vehicle travels slowly along the road.",
+"form": "vehículo arrastrado por animales"
+}
+],
+"simpleEn": "A vehicle pulled by an animal. For example, a horse-drawn carriage.",
+"exampleEn": "Other vehicles without an engine, with an engine, with an engine. Watch video. Vehicles without an engine: animal-drawn vehicle, cycle and bicycle, trailer, semi-trailer. 6"
+},
+"t57897f3be3": {
+"ex": [
+{
+"es": "Mi hermano compra un ciclo nuevo.",
+"en": "My brother is buying a new cycle.",
+"form": "ciclo"
+},
+{
+"es": "Los conductores de un ciclo deben respetar las señales de tráfico.",
+"en": "Cycle riders must obey traffic signs.",
+"form": "ciclo"
+}
+],
+"simpleEn": "A vehicle with two or more wheels that has pedals. It moves using the strength of the person riding it. A bicycle is a two-wheeled cycle.",
+"exampleEn": "Other vehicles without an engine, with an engine, with an engine. Watch video. Vehicles without an engine. Vehicles without an engine. Animal-drawn vehicle. Cycle and bicycle. Trailer. Semi-trailer. 6"
+},
+"t89b440acce": {
+"ex": [
+{
+"es": "Mi coche arrastra un remolque pequeño.",
+"en": "My car pulls a small trailer.",
+"form": "remolque"
+},
+{
+"es": "Antes de salir, el conductor comprueba que el remolque está bien enganchado.",
+"en": "Before setting off, the driver checks that the trailer is properly hitched.",
+"form": "remolque"
+}
+],
+"simpleEn": "A platform with wheels that is hitched to a motor vehicle by means of an axle, to carry loads.",
+"exampleEn": "Other vehicles without motor, with motor, with motor. Watch video. Vehicles without motor. Vehicles without motor. Vehicle drawn by animals. Cycle and bicycle. Trailer. Semi-trailer. 6"
+},
+"t3e67f0364f": {
+"ex": [
+{
+"es": "Ese camión lleva un semirremolque largo.",
+"en": "That lorry is pulling a long semi-trailer.",
+"form": "semirremolque"
+},
+{
+"es": "El conductor engancha el semirremolque a la cabeza tractora antes de salir.",
+"en": "The driver hitches the semi-trailer to the tractor unit before setting off.",
+"form": "semirremolque"
+}
+],
+"simpleEn": "A trailer that is attached directly to a motor vehicle, without a front axle.",
+"exampleEn": "Other vehicles without a motor, with a motor, with a motor. Watch video. Vehicles without a motor. Vehicles without a motor. Vehicle drawn by animals. Cycle and bicycle. Trailer. Semi-trailer. 6"
+},
+"t90c1e69757": {
+"ex": [
+{
+"es": "El coche tiene cuatro ruedas.",
+"en": "The car has four wheels.",
+"form": "ruedas"
+},
+{
+"es": "Debes revisar la presión de las ruedas antes de un viaje largo.",
+"en": "You must check the pressure of the wheels before a long journey.",
+"form": "ruedas"
+}
+],
+"simpleEn": "Round parts that turn and allow the vehicle to move.",
+"exampleEn": "Cycle: vehicle with two or more wheels that has pedals."
+},
+"t9e0e72984d": {
+"ex": [
+{
+"es": "Hay que enganchar bien el remolque al coche.",
+"en": "You have to hitch the trailer to the car properly.",
+"form": "enganchar"
+},
+{
+"es": "Antes de salir, debes enganchar el remolque y comprobar las luces traseras.",
+"en": "Before setting off, you must hitch the trailer and check the rear lights.",
+"form": "enganchar"
+}
+],
+"simpleEn": "To join a trailer to a motor vehicle.",
+"exampleEn": "See video Trailer Platform with wheels that is hitched to a motor vehicle, by means of an axle, to transport loads."
+},
+"t5de766d164": {
+"ex": [
+{
+"es": "El remolque tiene un eje.",
+"en": "The trailer has one axle.",
+"form": "eje"
+},
+{
+"es": "Antes del viaje, comprueba que la carga está repartida sobre cada eje.",
+"en": "Before the journey, check that the load is spread over each axle.",
+"form": "eje"
+}
+],
+"simpleEn": "A bar that passes through an object and helps it move and turn. On a trailer, the axle makes the load spread out evenly.",
+"exampleEn": "Watch video. Trailer: a platform with wheels that is hitched to a motor vehicle, by means of an axle, to transport loads."
+},
+"tb268da3b5d": {
+"ex": [
+{
+"es": "Mi coche arrastra un remolque ligero.",
+"en": "My car is towing a light trailer.",
+"form": "remolque ligero"
+},
+{
+"es": "El conductor engancha el remolque ligero al coche antes de salir de viaje.",
+"en": "The driver hitches the light trailer to the car before setting off on a trip.",
+"form": "remolque ligero"
+}
+],
+"simpleEn": "A trailer that weighs at most 750 kilos when loaded.",
+"exampleEn": "Definitions. Light trailer. Heavy trailer. When loaded it weighs. When loaded it can weigh at most 750 kilos."
+},
+"td599626ade": {
+"ex": [
+{
+"es": "Ese camión lleva un remolque pesado.",
+"en": "That lorry is pulling a heavy trailer.",
+"form": "remolque pesado"
+},
+{
+"es": "Un remolque pesado puede superar los setecientos cincuenta kilos con la carga.",
+"en": "A heavy trailer can exceed seven hundred and fifty kilos when loaded.",
+"form": "remolque pesado"
+}
+],
+"simpleEn": "A trailer that can weigh more than 750 kilos when loaded.",
+"exampleEn": "Definitions. Light trailer. Heavy trailer. When loaded it weighs... When loaded it can weigh at most 750 kilos."
+},
+"t2360484892": {
+"ex": [
+{
+"es": "Este coche arrastra una caravana pequeña.",
+"en": "This car is towing a small caravan.",
+"form": "arrastra"
+},
+{
+"es": "Un camión grande puede arrastrar un remolque si tiene el permiso adecuado.",
+"en": "A large lorry can tow a trailer if it has the right licence.",
+"form": "arrastrar"
+}
+],
+"simpleEn": "To carry another vehicle behind you by pulling it.",
+"exampleEn": "They are also used to move or tow other vehicles."
+},
+"tadb6c0ba62": {
+"ex": [
+{
+"es": "Mi vecino conduce una motocicleta de dos ruedas.",
+"en": "My neighbour rides a two-wheeled motorcycle.",
+"form": "motocicleta de dos ruedas"
+},
+{
+"es": "En ciudad, una motocicleta de dos ruedas ocupa menos espacio que un coche.",
+"en": "In the city, a two-wheeled motorcycle takes up less space than a car.",
+"form": "motocicleta de dos ruedas"
+}
+],
+"simpleEn": "Motor vehicle with two wheels and handlebars.",
+"exampleEn": "They must meet the same engine displacement and speed characteristics as two-wheeled motorcycles."
+},
+"t3be4d1425f": {
+"ex": [
+{
+"es": "Mi vecino conduce un vehículo de tres ruedas.",
+"en": "My neighbour drives a three-wheeled vehicle.",
+"form": "vehículo de tres ruedas"
+},
+{
+"es": "En la calle vi un vehículo de tres ruedas junto a varios coches aparcados.",
+"en": "In the street I saw a three-wheeled vehicle next to several parked cars.",
+"form": "vehículo de tres ruedas"
+}
+],
+"simpleEn": "Motor vehicle with three wheels placed in a line or in a triangle.",
+"exampleEn": "Three-wheeled vehicles, quads and heavy quadricycles."
+},
+"t9aa5b69e9b": {
+"ex": [
+{
+"es": "Veo un cuatriciclo pesado en la calle.",
+"en": "I see a heavy quadricycle in the street.",
+"form": "cuatriciclo pesado"
+},
+{
+"es": "El conductor de un cuatriciclo pesado debe respetar los límites de velocidad.",
+"en": "The driver of a heavy quadricycle must respect the speed limits.",
+"form": "cuatriciclo pesado"
+}
+],
+"simpleEn": "A four-wheeled vehicle that is bigger and more powerful than the light quadricycle."
+},
+"t5c7a32831a": {
+"ex": [
+{
+"es": "Mi familia viaja en un turismo.",
+"en": "My family travels in a passenger car.",
+"form": "turismo"
+},
+{
+"es": "Cada ocupante de un turismo debe llevar el cinturón de seguridad abrochado.",
+"en": "Every occupant of a passenger car must wear a fastened seat belt.",
+"form": "turismo"
+}
+],
+"simpleEn": "A motor vehicle for carrying people, with up to 9 seats including the driver.",
+"exampleEn": "Passenger car. A motor vehicle used to transport people."
+},
+"t3aab8b26ee": {
+"ex": [
+{
+"es": "Este derivado de turismo transporta solo mercancías.",
+"en": "This car-derived van carries only goods.",
+"form": "derivado de turismo"
+},
+{
+"es": "Un derivado de turismo no suele llevar asientos traseros para pasajeros.",
+"en": "A car-derived van does not usually have rear seats for passengers.",
+"form": "derivado de turismo"
+}
+],
+"simpleEn": "A motor vehicle similar to a passenger car but set up only to carry goods.",
+"exampleEn": "Definitions. Car-derived van. A motor vehicle with the bodywork of a passenger car, but which is used to carry goods instead of people."
+},
+"t6600745e0b": {
+"ex": [
+{
+"es": "Mi vehículo mixto adaptable lleva cinco plazas.",
+"en": "My multi-purpose vehicle has five seats.",
+"form": "vehículo mixto adaptable"
+},
+{
+"es": "Con un vehículo mixto adaptable puedes llevar personas o carga en el mismo viaje.",
+"en": "With a multi-purpose vehicle you can carry people or cargo on the same trip.",
+"form": "vehículo mixto adaptable"
+}
+],
+"simpleEn": "A vehicle that can carry people and goods at the same time, by changing the space inside.",
+"exampleEn": "Definitions. Multi-purpose vehicle: a vehicle used to transport people or goods."
+},
+"tf9990d45e2": {
+"ex": [
+{
+"es": "Ese autobús para en la plaza.",
+"en": "That bus stops in the square.",
+"form": "autobús"
+},
+{
+"es": "El conductor del autobús debe respetar los tiempos de descanso obligatorios.",
+"en": "The bus driver must respect the compulsory rest times.",
+"form": "autobús"
+}
+],
+"simpleEn": "Motor vehicle for carrying more than 9 people, including the driver.",
+"exampleEn": "Bus or coach: vehicle with more than nine seats used to carry people and their luggage."
+},
+"t58491db456": {
+"ex": [
+{
+"es": "Mi hermano viaja en trolebús al trabajo.",
+"en": "My brother travels to work by trolleybus.",
+"form": "trolebús"
+},
+{
+"es": "En la ciudad, el trolebús se mueve gracias a unos cables eléctricos.",
+"en": "In the city, the trolleybus moves thanks to some electric cables.",
+"form": "trolebús"
+}
+],
+"simpleEn": "Bus that runs on electricity taken from cables above the street."
+},
+"t5e94b9a0ff": {
+"ex": [
+{
+"es": "Delante de mí va un camión.",
+"en": "A lorry is driving in front of me.",
+"form": "camión"
+},
+{
+"es": "Cuando adelantas a un camión, debes dejar suficiente espacio lateral.",
+"en": "When you overtake a lorry, you must leave enough lateral space.",
+"form": "camión"
+}
+],
+"simpleEn": "A motor vehicle for transporting goods, with the cab and the load on the same chassis.",
+"exampleEn": "Definitions. Truck: a vehicle with four wheels or more that is used to transport goods."
+},
+"ta57897ac7a": {
+"ex": [
+{
+"es": "Mi vecino conduce un furgón blanco.",
+"en": "My neighbour drives a white large van.",
+"form": "furgón"
+},
+{
+"es": "El furgón transporta las mercancías de la fábrica hasta la tienda.",
+"en": "The large van carries the goods from the factory to the shop.",
+"form": "furgón"
+}
+],
+"simpleEn": "An enclosed vehicle for carrying goods. The small van is smaller than the large van.",
+"exampleEn": "Large van or small van. A vehicle with four or more wheels used to transport goods."
+},
+"td6acdcb431": {
+"ex": [
+{
+"es": "Una máquina automotriz trabaja en el campo.",
+"en": "A self-propelled machine works in the countryside.",
+"form": "máquina automotriz"
+},
+{
+"es": "En las obras, una máquina automotriz excava y mueve la tierra.",
+"en": "On building sites, a self-propelled machine digs and moves the earth.",
+"form": "máquina automotriz"
+}
+],
+"simpleEn": "A special vehicle with its own engine that is used to do a job, not to transport.",
+"exampleEn": "Definitions. Self-propelled machine. A vehicle with four or more wheels used to do work in the countryside and in construction."
+},
+"t897e4412b6": {
+"ex": [
+{
+"es": "Un tractor lleva una máquina remolcada.",
+"en": "A tractor is pulling a towed machine.",
+"form": "máquina remolcada"
+},
+{
+"es": "La máquina remolcada no tiene motor y necesita otro vehículo que tire de ella.",
+"en": "The towed machine has no motor and needs another vehicle to pull it.",
+"form": "máquina remolcada"
+}
+],
+"simpleEn": "A special vehicle without a motor that has to be pulled by another vehicle.",
+"exampleEn": "Agricultural trailer: a vehicle for doing work in the countryside."
+},
+"tb99796ff3b": {
+"ex": [
+{
+"es": "Mi moto tiene poca cilindrada.",
+"en": "My motorbike has a small engine displacement.",
+"form": "cilindrada"
+},
+{
+"es": "Una moto con mayor cilindrada suele consumir más combustible que otra pequeña.",
+"en": "A motorbike with a larger engine displacement usually uses more fuel than a small one.",
+"form": "cilindrada"
+}
+],
+"simpleEn": "A measure used to calculate the power of an engine. The bigger the displacement, the more power.",
+"exampleEn": "The bigger the engine displacement, the greater its power."
+},
+"t24fe8006fb": {
+"ex": [
+{
+"es": "El niño va en el asiento trasero.",
+"en": "The child travels in the back seat.",
+"form": "asiento"
+},
+{
+"es": "Antes de arrancar, el conductor debe ajustar el asiento y los espejos.",
+"en": "Before starting, the driver must adjust the seat and the mirrors.",
+"form": "asiento"
+}
+],
+"simpleEn": "Place where a person sits inside the vehicle.",
+"exampleEn": "Definitions Motorcycles with sidecar They are three-wheeled motorcycles that have a seat beside so that another person can sit."
+},
+"t80e7fccb57": {
+"ex": [
+{
+"es": "Mi coche está al lado de la acera.",
+"en": "My car is next to the pavement.",
+"form": "al lado de"
+},
+{
+"es": "El ciclista circula al lado de la fila de coches aparcados.",
+"en": "The cyclist rides beside the row of parked cars.",
+"form": "al lado de"
+}
+],
+"simpleEn": "Very close, to the right or to the left of something."
+},
+"t9d99597ac0": {
+"ex": [
+{
+"es": "El motor tiene quince kilovatios de potencia.",
+"en": "The engine has fifteen kilowatts of power.",
+"form": "kilovatios"
+},
+{
+"es": "La potencia del motor de una moto se mide en kilovatios.",
+"en": "The power of a motorcycle engine is measured in kilowatts.",
+"form": "kilovatios"
+}
+],
+"simpleEn": "A unit used to measure the maximum power that a device can have.",
+"exampleEn": "The maximum power the engine can have is 15 kilowatts."
+},
+"tb7ca79d3f8": {
+"ex": [
+{
+"es": "Lleva por lo menos cuatro ruedas.",
+"en": "It has at least four wheels.",
+"form": "por lo menos"
+},
+{
+"es": "Para circular, debes llevar por lo menos un seguro obligatorio en vigor.",
+"en": "To drive, you must have at least a compulsory insurance policy in force.",
+"form": "por lo menos"
+}
+],
+"simpleEn": "As a minimum, not less than that amount.",
+"exampleEn": "It has at least four wheels."
+},
+"tfe1cca264c": {
+"ex": [
+{
+"es": "La carrocería de mi coche es roja.",
+"en": "The bodywork of my car is red.",
+"form": "carrocería"
+},
+{
+"es": "Tras el choque, la carrocería del coche quedó muy dañada por delante.",
+"en": "After the crash, the car's bodywork was badly damaged at the front.",
+"form": "carrocería"
+}
+],
+"simpleEn": "The metal part that covers most of the parts of a vehicle.",
+"exampleEn": "Definitions. Car-derived vehicle: a motor vehicle with the bodywork of a passenger car, but used to carry goods instead of people."
+},
+"t9978c637aa": {
+"ex": [
+{
+"es": "Este camión lleva muchas mercancías.",
+"en": "This lorry carries a lot of goods.",
+"form": "mercancías"
+},
+{
+"es": "El conductor debe sujetar bien las mercancías para que no se muevan.",
+"en": "The driver must secure the goods well so that they do not move.",
+"form": "mercancías"
+}
+],
+"simpleEn": "Things that are transported to be sold or used.",
+"exampleEn": "Definitions: car-derived van: car with the bodywork of a passenger car, but used to carry goods instead of people."
+},
+"te84a35fd2c": {
+"ex": [
+{
+"es": "Ese tractocamión lleva un semirremolque enorme.",
+"en": "That tractor unit is pulling a huge semi-trailer.",
+"form": "tractocamión"
+},
+{
+"es": "En la autopista, un tractocamión grande tarda más en frenar que un turismo.",
+"en": "On the motorway, a large tractor unit takes longer to stop than a passenger car.",
+"form": "tractocamión"
+}
+],
+"simpleEn": "Motor vehicle prepared to pull a semi-trailer.",
+"exampleEn": "Definitions Tractor unit Vehicle used to haul the semi-trailer."
+},
+"t3888323208": {
+"ex": [
+{
+"es": "Ese conjunto de vehículos es muy largo.",
+"en": "That vehicle combination is very long.",
+"form": "conjunto de vehículos"
+},
+{
+"es": "Al adelantar un conjunto de vehículos, necesitas más espacio y más tiempo.",
+"en": "When overtaking a vehicle combination, you need more space and more time.",
+"form": "conjunto de vehículos"
+}
+],
+"simpleEn": "A motor vehicle plus one or more trailers, joined together and travelling together.",
+"exampleEn": "Combination of vehicles: a vehicle made up of a motor vehicle and a trailer or semi-trailer hitched or joined to it."
+},
+"t43fd4e56fc": {
+"ex": [
+{
+"es": "Ese tren de carretera es muy largo.",
+"en": "That road train is very long.",
+"form": "tren de carretera"
+},
+{
+"es": "El conductor de un tren de carretera necesita más espacio para adelantar.",
+"en": "The driver of a road train needs more room to overtake.",
+"form": "tren de carretera"
+}
+],
+"simpleEn": "A lorry with a trailer hitched to it.",
+"exampleEn": "All motor vehicles if the owner lives in Spain, except: trains and trams."
+},
+"t43de363921": {
+"ex": [
+{
+"es": "Un vehículo articulado es muy largo.",
+"en": "An articulated lorry is very long.",
+"form": "vehículo articulado"
+},
+{
+"es": "El conductor de un vehículo articulado necesita más espacio para girar en curvas.",
+"en": "The driver of an articulated lorry needs more space to turn on bends.",
+"form": "vehículo articulado"
+}
+],
+"simpleEn": "A tractor unit joined to a semi-trailer.",
+"exampleEn": "Safety devices in the vehicle, Topic 6."
+},
+"t6cc3233fca": {
+"ex": [
+{
+"es": "Esta configuración euromodular es muy larga.",
+"en": "This euro-modular combination is very long.",
+"form": "configuración euromodular"
+},
+{
+"es": "Una configuración euromodular necesita una autorización especial para circular por las carreteras.",
+"en": "A euro-modular combination needs special authorisation to travel on the roads.",
+"form": "configuración euromodular"
+}
+],
+"simpleEn": "A combination of vehicles that is longer and heavier than normal, allowed with special authorisation.",
+"exampleEn": "Euro-modular combination."
+},
+"tbff6b81be1": {
+"ex": [
+{
+"es": "Sujeta bien el manillar con ambas manos.",
+"en": "Hold the handlebars firmly with both hands.",
+"form": "manillar"
+},
+{
+"es": "El ciclista gira el manillar a la derecha para tomar la curva.",
+"en": "The cyclist turns the handlebars to the right to take the bend.",
+"form": "manillar"
+}
+],
+"simpleEn": "Bar held with the hands to steer a motorbike or a bicycle."
+},
+"t1b5902c079": {
+"ex": [
+{
+"es": "Este camión transporta cargas pesadas por carretera.",
+"en": "This lorry carries heavy loads by road.",
+"form": "cargas pesadas"
+},
+{
+"es": "Si llevas cargas pesadas, debes repartirlas bien y sujetarlas con firmeza.",
+"en": "If you carry heavy loads, you must spread them well and secure them firmly.",
+"form": "cargas pesadas"
+}
+],
+"simpleEn": "Goods that weigh a lot.",
+"exampleEn": "It is used to transport or haul materials and heavy loads."
+},
+"t1682983503": {
+"ex": [
+{
+"es": "En la obra trabaja un tractor de obras.",
+"en": "A works tractor is operating at the construction site.",
+"form": "tractor de obras"
+},
+{
+"es": "Cuidado: un tractor de obras puede salir despacio a la calzada.",
+"en": "Careful: a works tractor may pull out slowly onto the carriageway.",
+"form": "tractor de obras"
+}
+],
+"simpleEn": "A special motor vehicle that is used on construction sites.",
+"exampleEn": "Watch video. The tractor is used mainly in farm work (agricultural tractor) and in construction (works tractor)."
+},
+"t6400a4cf62": {
+"ex": [
+{
+"es": "El agricultor maneja un motocultor.",
+"en": "The farmer operates a walking tractor.",
+"form": "motocultor"
+},
+{
+"es": "El motocultor trabaja en el campo y el agricultor camina detrás.",
+"en": "The walking tractor works in the field and the farmer walks behind it.",
+"form": "motocultor"
+}
+],
+"simpleEn": "A two-wheeled agricultural machine. The person operating it walks behind it.",
+"exampleEn": "Walking tractor. A small vehicle that has an engine and wheels."
+},
+"t1e87563434": {
+"ex": [
+{
+"es": "Los peatones pueden ir andando por la acera.",
+"en": "Pedestrians can walk along the pavement.",
+"form": "ir andando"
+},
+{
+"es": "Fuera de poblado, los peatones deben ir andando por la izquierda de la vía.",
+"en": "Outside built-up areas, pedestrians must walk on the left side of the road.",
+"form": "ir andando"
+}
+],
+"simpleEn": "To move on foot, without riding on anything."
+},
+"t0c271a81e2": {
+"ex": [
+{
+"es": "Ese tractor lleva un remolque agrícola.",
+"en": "That tractor is pulling an agricultural trailer.",
+"form": "remolque agrícola"
+},
+{
+"es": "El agricultor carga la cosecha en el remolque agrícola y sale al camino.",
+"en": "The farmer loads the harvest onto the agricultural trailer and sets off along the track.",
+"form": "remolque agrícola"
+}
+],
+"simpleEn": "A trailer used in the countryside to carry crops or tools.",
+"exampleEn": "Agricultural trailer: a vehicle for doing work in the countryside."
+},
+"tf55b22369e": {
+"ex": [
+{
+"es": "El tranvía circula por raíles.",
+"en": "The tram runs on rails.",
+"form": "tranvía"
+},
+{
+"es": "Los peatones deben esperar en la acera hasta que pase el tranvía.",
+"en": "Pedestrians must wait on the pavement until the tram has passed.",
+"form": "tranvía"
+}
+],
+"simpleEn": "Vehicle that runs on rails along the street and carries people.",
+"exampleEn": "All motor vehicles if the owner lives in Spain, except: trains and trams."
+},
+"te533e8e532": {
+"ex": [
+{
+"es": "Mi hijo conduce un ciclomotor por el pueblo.",
+"en": "My son rides a moped around the village.",
+"form": "ciclomotor"
+},
+{
+"es": "Para llevar un ciclomotor, el conductor debe usar siempre el casco.",
+"en": "To ride a moped, the rider must always wear the helmet.",
+"form": "ciclomotor"
+}
+],
+"simpleEn": "Vehicle with two or three wheels and a small engine, which does not exceed 45 kilometres per hour.",
+"exampleEn": "Definitions Moped Vehicles with two, three or four wheels."
+},
+"tae5cabf403": {
+"ex": [
+{
+"es": "Existen vehículos no considerados a motor.",
+"en": "There are vehicles not legally considered motor vehicles.",
+"form": "vehículos no considerados a motor"
+},
+{
+"es": "Las sillas de ruedas eléctricas son vehículos no considerados a motor según la ley.",
+"en": "Electric wheelchairs are vehicles not considered motor vehicles under the law.",
+"form": "vehículos no considerados a motor"
+}
+],
+"simpleEn": "Motorised devices that the law does not treat as motor vehicles, such as electric wheelchairs.",
+"exampleEn": "Safety devices in the vehicle. Topic 6."
+},
+"t4ca546890f": {
+"ex": [
+{
+"es": "Uso una bicicleta de pedales con pedaleo asistido.",
+"en": "I use a pedal-assisted electric bicycle.",
+"form": "bicicleta de pedales con pedaleo asistido"
+},
+{
+"es": "El motor de una bicicleta de pedales con pedaleo asistido ayuda al ciclista.",
+"en": "The motor of a pedal-assisted electric bicycle helps the cyclist.",
+"form": "bicicleta de pedales con pedaleo asistido"
+}
+],
+"simpleEn": "A bicycle with a small motor that only helps when the person pedals.",
+"exampleEn": "Other vehicles without an engine, with an engine, with an engine. Watch video. Vehicles without an engine. Vehicles without an engine. Animal-drawn vehicle. Cycle and bicycle. Trailer. Semi-trailer. 6"
+},
+"td87ffbb9ca": {
+"ex": [
+{
+"es": "Hay un puesto de peaje cerca.",
+"en": "There is a toll booth nearby.",
+"form": "puesto"
+},
+{
+"es": "Al llegar al puesto de socorro, el conductor pide ayuda por el accidente.",
+"en": "On reaching the first-aid post, the driver asks for help about the accident.",
+"form": "puesto"
+}
+],
+"simpleEn": "A fixed place where a service is provided. For example, a first-aid post or a toll booth.",
+"exampleEn": "If you discover while driving that the mirrors are badly positioned, you must stop the vehicle and adjust them properly."
+},
+"t8ae3dca06a": {
+"ex": [
+{
+"es": "Este coche puede alcanzar mucha velocidad.",
+"en": "This car can reach a high speed.",
+"form": "alcanzar"
+},
+{
+"es": "Un turismo no debe alcanzar más de 120 kilómetros por hora en autovía.",
+"en": "A passenger car must not reach more than 120 kilometres per hour on a dual carriageway.",
+"form": "alcanzar"
+}
+],
+"simpleEn": "To get as far as a certain amount or a certain place."
+},
+"tf0030bb348": {
+"ex": [
+{
+"es": "Mi hermana usa un patinete eléctrico.",
+"en": "My sister uses an electric scooter.",
+"form": "patinete eléctrico"
+},
+{
+"es": "El conductor de un patinete eléctrico no puede circular por la acera.",
+"en": "The rider of an electric scooter cannot ride on the pavement.",
+"form": "patinete eléctrico"
+}
+],
+"simpleEn": "Vehicle for one or two people with an electric motor and a speed between 6 and 25 kilometres per hour. It cannot travel on the pavement or on interurban roads.",
+"exampleEn": "For example, the electric scooter."
+},
+"tc8bdb64e95": {
+"ex": [
+{
+"es": "El conductor tiene los mandos al alcance.",
+"en": "The driver has the controls within reach.",
+"form": "mandos"
+},
+{
+"es": "En el coche de autoescuela hay mandos añadidos para el profesor.",
+"en": "In the driving-school car there are extra controls for the instructor.",
+"form": "mandos"
+}
+],
+"simpleEn": "The parts the driver uses to handle the vehicle: steering wheel, pedals, gear lever, lights.",
+"exampleEn": "It is also the person who has control of the controls added to driving-school vehicles to learn to drive."
+},
+"tc248cc7cc9": {
+"ex": [
+{
+"es": "El peatón camina por la acera.",
+"en": "The pedestrian walks along the pavement.",
+"form": "acera"
+},
+{
+"es": "Los peatones deben caminar por la acera siempre que sea posible.",
+"en": "Pedestrians must walk on the pavement whenever possible.",
+"form": "acera"
+}
+],
+"simpleEn": "The part of the street, higher than the carriageway, where pedestrians walk.",
+"exampleEn": "Definitions. Pedestrian: a person who walks along the pavement and the road."
+},
+"td4d18b2cec": {
+"ex": [
+{
+"es": "Una madre empuja el cochecito de niño.",
+"en": "A mother pushes the pram.",
+"form": "cochecito de niño"
+},
+{
+"es": "Quien empuja un cochecito de niño por la acera es peatón.",
+"en": "Someone who pushes a pram along the pavement is a pedestrian.",
+"form": "cochecito de niño"
+}
+],
+"simpleEn": "A small trolley without an engine for carrying a baby. The person pushing it is a pedestrian.",
+"exampleEn": "Pedestrians also include people who: drag or push a pram, a wheelchair or any small vehicle without an engine."
+},
+"t403783d168": {
+"ex": [
+{
+"es": "Ella empuja una silla de ruedas.",
+"en": "She is pushing a wheelchair.",
+"form": "silla de ruedas"
+},
+{
+"es": "Los peatones con silla de ruedas pueden usar el paso de peatones.",
+"en": "Pedestrians in a wheelchair can use the pedestrian crossing.",
+"form": "silla de ruedas"
+}
+],
+"simpleEn": "A chair with wheels for a person who cannot walk.",
+"exampleEn": "Pedestrians also include people who: ■ Pull or push a pram, a wheelchair or any small vehicle without a motor."
+},
+"tdec97106e4": {
+"ex": [
+{
+"es": "El cinturón siempre está puesto al conducir.",
+"en": "The seat belt is always fastened when driving.",
+"form": "está puesto"
+},
+{
+"es": "Antes de salir, el freno de mano ya no debe estar puesto.",
+"en": "Before setting off, the handbrake must no longer be on.",
+"form": "estar puesto"
+}
+],
+"simpleEn": "To be placed in its position. For example, the seat belt fastened or the handbrake on.",
+"exampleEn": "Vehicle holder: the person who has the vehicle registered in their name in the relevant official register."
+},
+"t8b04d9cccb": {
+"ex": [
+{
+"es": "Siempre llevo el permiso de conducción conmigo.",
+"en": "I always carry my driving licence with me.",
+"form": "permiso de conducción"
+},
+{
+"es": "Para conducir un coche necesitas tener en vigor el permiso de conducción.",
+"en": "To drive a car you need to have a valid driving licence.",
+"form": "permiso de conducción"
+}
+],
+"simpleEn": "Document that says a person may drive and which vehicles they may drive.",
+"exampleEn": "The points-based driving licence"
+},
+"tdd4b9a9533": {
+"ex": [
+{
+"es": "Llevo el permiso de circulación en la guantera.",
+"en": "I keep the vehicle registration document in the glove box.",
+"form": "permiso de circulación"
+},
+{
+"es": "Todo coche matriculado debe tener su permiso de circulación en regla.",
+"en": "Every registered car must have its vehicle registration document in order.",
+"form": "permiso de circulación"
+}
+],
+"simpleEn": "Vehicle document, not the person's. It says who the owner is and what the registration number is.",
+"exampleEn": "Vehicle registration document ■ Which vehicles must have a registration document?"
+},
+"tfa0569b1f5": {
+"ex": [
+{
+"es": "El seguro puede cubrir los daños.",
+"en": "The insurance can cover the damage.",
+"form": "cubrir"
+},
+{
+"es": "El seguro obligatorio debe cubrir los daños que el vehículo causa a terceros.",
+"en": "Compulsory insurance must cover the damage the vehicle causes to third parties.",
+"form": "cubrir"
+}
+],
+"simpleEn": "To protect something. The insurance covers the damage that the vehicle causes.",
+"exampleEn": "To cover the surface of roads and streets with asphalt and other materials that allow vehicles and people to pass more safely."
+},
+"tcbdb4ffbef": {
+"ex": [
+{
+"es": "Yo pido ayuda al agente.",
+"en": "I ask the officer for help.",
+"form": "pido"
+},
+{
+"es": "Si necesitas ayuda en la carretera, puedes pedir auxilio llamando al 112.",
+"en": "If you need help on the road, you can ask for assistance by calling 112.",
+"form": "pedir"
+}
+],
+"simpleEn": "To tell someone to give you something or do something for you.",
+"exampleEn": "Documentation. When you need to adapt the vehicle in order to drive, you must apply for a special permit and make the necessary changes to the vehicle."
+},
+"t6999ea7572": {
+"ex": [
+{
+"es": "Agarra el volante con las dos manos.",
+"en": "Hold the steering wheel with both hands.",
+"form": "volante"
+},
+{
+"es": "Antes de arrancar, ajusta el asiento y la posición del volante.",
+"en": "Before starting the car, adjust the seat and the position of the steering wheel.",
+"form": "volante"
+}
+],
+"simpleEn": "A wheel that you hold with your hands to steer the car.",
+"exampleEn": "For example, fitting controls on the steering wheel for people with a leg disability and difficulty using the car's pedals."
+},
+"tae963764ed": {
+"ex": [
+{
+"es": "Esta persona con discapacidad usa una plaza reservada.",
+"en": "This person with a disability uses a reserved space.",
+"form": "discapacidad"
+},
+{
+"es": "Las personas con discapacidad pueden aparcar en plazas reservadas si muestran su tarjeta.",
+"en": "People with a disability can park in reserved spaces if they display their card.",
+"form": "discapacidad"
+}
+],
+"simpleEn": "The situation of a person who has difficulty moving, seeing, hearing or understanding.",
+"exampleEn": "Vehicles for people with reduced mobility. They are built for use by people who have a physical disability."
+},
+"te28cc99394": {
+"ex": [
+{
+"es": "Cumples todos los requisitos para examinarte.",
+"en": "You meet all the requirements to take the exam.",
+"form": "requisitos"
+},
+{
+"es": "Para obtener el permiso debes cumplir los requisitos de edad y salud.",
+"en": "To get the licence you must meet the age and health requirements.",
+"form": "requisitos"
+}
+],
+"simpleEn": "Conditions that must be met in order to do something.",
+"exampleEn": "Driving licence: document that authorises a person to drive and ensures that they meet the requirements to do so."
+},
+"t1bed1a7c30": {
+"ex": [
+{
+"es": "Espera hasta que los peatones alcancen la acera.",
+"en": "Wait until the pedestrians reach the pavement.",
+"form": "alcancen"
+},
+{
+"es": "Reduce la velocidad cuando los vehículos alcancen la zona de obras.",
+"en": "Slow down when the vehicles reach the roadworks area.",
+"form": "alcancen"
+}
+],
+"simpleEn": "Form of the verb alcanzar used after que, cuando or siempre que."
+},
+"t8c35a91a5a": {
+"ex": [
+{
+"es": "Esa falta grave tiene multa.",
+"en": "That serious offence carries a fine.",
+"form": "falta grave"
+},
+{
+"es": "Conducir sin cinturón de seguridad se considera una falta grave y se multa.",
+"en": "Driving without a seat belt is considered a serious offence and is fined.",
+"form": "falta grave"
+}
+],
+"simpleEn": "A major offence. It is punished with a fine and sometimes with loss of points.",
+"exampleEn": "You will lose some or all of these points if you commit a serious or very serious offence."
+},
+"t2f0e4e0881": {
+"ex": [
+{
+"es": "No uses el móvil mientras conduces.",
+"en": "Do not use your mobile phone while you drive.",
+"form": "mientras"
+},
+{
+"es": "El conductor debe mantener la atención en la vía mientras circula.",
+"en": "The driver must keep their attention on the road while driving.",
+"form": "mientras"
+}
+],
+"simpleEn": "At the same time as something else happens.",
+"exampleEn": "For example, using the mobile phone while you drive."
+},
+"te48d30149b": {
+"ex": [
+{
+"es": "Mi coche tiene una matrícula nueva.",
+"en": "My car has a new number plate.",
+"form": "matrícula"
+},
+{
+"es": "La policía puede identificar el vehículo gracias a su matrícula visible y limpia.",
+"en": "The police can identify the vehicle thanks to its visible, clean number plate.",
+"form": "matrícula"
+}
+],
+"simpleEn": "A set of letters and numbers that identify vehicles. Each vehicle has a different number plate.",
+"exampleEn": "Vehicle registration document: a document confirming that a vehicle has a registration number and is authorised to be driven."
+},
+"t52744c8c4e": {
+"ex": [
+{
+"es": "Voy a la Jefatura de Tráfico mañana.",
+"en": "I am going to the Provincial Traffic Office tomorrow.",
+"form": "Jefatura de Tráfico"
+},
+{
+"es": "Para renovar el carné, pide cita en la Jefatura de Tráfico de tu provincia.",
+"en": "To renew your licence, book an appointment at the Provincial Traffic Office in your province.",
+"form": "Jefatura de Tráfico"
+}
+],
+"simpleEn": "The DGT office in each province where vehicle and licence paperwork is done.",
+"exampleEn": "The holder of a vehicle must report any change in their details to the Provincial Traffic Office."
+},
+"t5db4f0cea4": {
+"ex": [
+{
+"es": "Este coche tiene muchas averías.",
+"en": "This car has a lot of faults.",
+"form": "averías"
+},
+{
+"es": "Una revisión regular ayuda a prevenir averías graves en el motor.",
+"en": "A regular check helps to prevent serious breakdowns in the engine.",
+"form": "averías"
+}
+],
+"simpleEn": "Problems that make the vehicle not work properly.",
+"exampleEn": "See video. Vehicle inspection card (ITV): document that shows that a vehicle has no faults and is in good condition to operate."
+},
+"t12249b920f": {
+"ex": [
+{
+"es": "El agente escribe un informe del accidente.",
+"en": "The officer writes a report on the accident.",
+"form": "informe"
+},
+{
+"es": "La aseguradora pide un informe detallado después de un accidente de tráfico.",
+"en": "The insurer asks for a detailed report after a traffic accident.",
+"form": "informe"
+}
+],
+"simpleEn": "Written document that explains what has happened or what has been checked."
+},
+"t3e8d5dfc67": {
+"ex": [
+{
+"es": "Llevo el coche al taller.",
+"en": "I take the car to the garage.",
+"form": "taller"
+},
+{
+"es": "Si los frenos fallan, debes llevar el vehículo a un taller.",
+"en": "If the brakes fail, you must take the vehicle to a garage.",
+"form": "taller"
+}
+],
+"simpleEn": "A place where vehicles are repaired.",
+"exampleEn": "You must take it to a garage so that they can repair it."
+},
+"t3a62211992": {
+"ex": [
+{
+"es": "Voy a comprobar las luces.",
+"en": "I am going to check the lights.",
+"form": "comprobar"
+},
+{
+"es": "Antes de salir, debes comprobar la presión de los neumáticos.",
+"en": "Before setting off, you must check the tyre pressure.",
+"form": "comprobar"
+}
+],
+"simpleEn": "To look at something to find out whether it is fine or whether it is true.",
+"exampleEn": "Once repaired, you must take it for a new inspection to check that it can now be driven."
+},
+"t7256588bbf": {
+"ex": [
+{
+"es": "Todo coche necesita un seguro de responsabilidad civil.",
+"en": "Every car needs third-party liability insurance.",
+"form": "seguro de responsabilidad civil"
+},
+{
+"es": "Si causas un accidente, el seguro de responsabilidad civil paga los daños.",
+"en": "If you cause an accident, third-party liability insurance pays for the damage.",
+"form": "seguro de responsabilidad civil"
+}
+],
+"simpleEn": "Compulsory insurance that pays for the damage your vehicle causes to other people.",
+"exampleEn": "This insurance is called third-party liability insurance."
+},
+"t22e9377883": {
+"ex": [
+{
+"es": "Estos juguetes con motor no son vehículos.",
+"en": "These motorised toys are not vehicles.",
+"form": "juguetes con motor"
+},
+{
+"es": "Los juguetes con motor no necesitan seguro porque no son vehículos de motor.",
+"en": "Motorised toys do not need insurance because they are not motor vehicles.",
+"form": "juguetes con motor"
+}
+],
+"simpleEn": "Small motorised devices for playing. They are not considered motor vehicles."
+},
+"tf37ae6f46d": {
+"ex": [
+{
+"es": "Esa farola ilumina la calle.",
+"en": "That streetlight lights up the street.",
+"form": "farola"
+},
+{
+"es": "Por la noche, la farola ayuda a ver a los peatones.",
+"en": "At night, the streetlight helps you see pedestrians.",
+"form": "farola"
+}
+],
+"simpleEn": "Tall pole with a light that lights up the street.",
+"exampleEn": "For example, repairing a streetlight if you crash into it."
+},
+"tb0cad273c8": {
+"ex": [
+{
+"es": "Frena para no chocar con el coche.",
+"en": "Brake so as not to crash into the car.",
+"form": "chocar"
+},
+{
+"es": "Si no mantienes la distancia, puedes chocar con el vehículo de delante.",
+"en": "If you do not keep your distance, you can collide with the vehicle in front.",
+"form": "chocar"
+}
+],
+"simpleEn": "To hit hard against another vehicle or against an object.",
+"exampleEn": "In this way, the system warns the driver behind so that he has more time to brake and try not to crash into it."
+},
+"t28866665cc": {
+"ex": [
+{
+"es": "Frena para no atropellar al peatón.",
+"en": "Brake so as not to run over the pedestrian.",
+"form": "atropellar"
+},
+{
+"es": "A mayor velocidad, mayor es el riesgo de atropellar a un peatón.",
+"en": "The higher the speed, the greater the risk of running over a pedestrian.",
+"form": "atropellar"
+}
+],
+"simpleEn": "When a vehicle passes over a person or an animal, or hits them.",
+"exampleEn": "If a pedestrian is run over, they will have a better chance of surviving if the vehicle is travelling at low speed."
+},
+"t57597c2123": {
+"ex": [
+{
+"es": "Su mal comportamiento causa peligro en la vía.",
+"en": "His bad conduct causes danger on the road.",
+"form": "mal comportamiento"
+},
+{
+"es": "El mal comportamiento de un conductor puede provocar un accidente.",
+"en": "A driver's improper conduct can cause an accident.",
+"form": "mal comportamiento"
+}
+],
+"simpleEn": "A way of acting that does not respect the rules or other people.",
+"exampleEn": "However, the insurance does not cover damage to another person if that person is the one behaving badly."
+},
+"t94caee7559": {
+"ex": [
+{
+"es": "Hoy hay un huracán en la costa.",
+"en": "There is a hurricane on the coast today.",
+"form": "huracán"
+},
+{
+"es": "Con un huracán, es peligroso conducir porque el viento mueve los vehículos.",
+"en": "In a hurricane, it is dangerous to drive because the wind moves the vehicles.",
+"form": "huracán"
+}
+],
+"simpleEn": "A very strong and dangerous wind.",
+"exampleEn": "For example, a traffic accident caused by a hurricane or a fire."
+},
+"t6006f801de": {
+"ex": [
+{
+"es": "Hay un incendio cerca de la carretera.",
+"en": "There is a fire near the road.",
+"form": "incendio"
+},
+{
+"es": "Si ves un incendio en tu coche, para y sal enseguida.",
+"en": "If you see a fire in your car, stop and get out straight away.",
+"form": "incendio"
+}
+],
+"simpleEn": "A big fire that burns things and is dangerous.",
+"exampleEn": "For example, a traffic accident caused by a hurricane or a fire."
+},
+"t1a1b93a07e": {
+"ex": [
+{
+"es": "Un golpe fuerte causa lesiones graves.",
+"en": "A hard blow causes serious injuries.",
+"form": "lesiones"
+},
+{
+"es": "El cinturón de seguridad reduce las lesiones en caso de accidente.",
+"en": "The seat belt reduces injuries in the event of an accident.",
+"form": "lesiones"
+}
+],
+"simpleEn": "Damage to a person's body.",
+"exampleEn": "The injuries that the driver of the insured vehicle suffers in an accident."
+},
+"tacc9df0f57": {
+"ex": [
+{
+"es": "El motorista lleva el casco abrochado.",
+"en": "The motorcyclist is wearing the helmet fastened.",
+"form": "casco"
+},
+{
+"es": "El motorista siempre debe llevar el casco bien abrochado en la carretera.",
+"en": "The motorcyclist must always wear the helmet properly fastened on the road.",
+"form": "casco"
+}
+],
+"simpleEn": "Hard protection for the head. It is mandatory and must be approved and fastened.",
+"exampleEn": "■ Damage to people who do not wear a helmet if it is mandatory to wear one."
+},
+"tabe1ebcc70": {
+"ex": [
+{
+"es": "Recibo una multa por exceso de velocidad.",
+"en": "I get a fine for speeding.",
+"form": "multa"
+},
+{
+"es": "Si conduces sin seguro obligatorio, el propietario debe pagar una multa.",
+"en": "If you drive without compulsory insurance, the owner must pay a fine.",
+"form": "multa"
+}
+],
+"simpleEn": "Money you have to pay for not following a rule.",
+"exampleEn": "The owner of the vehicle has to pay a fine."
+},
+"t1aa8c828a9": {
+"ex": [
+{
+"es": "La somnolencia es peligrosa al volante.",
+"en": "Drowsiness is dangerous at the wheel.",
+"form": "somnolencia"
+},
+{
+"es": "Si sientes somnolencia mientras conduces, debes parar y descansar un rato.",
+"en": "If you feel drowsy while driving, you must stop and rest for a while.",
+"form": "somnolencia"
+}
+],
+"simpleEn": "A very strong urge to sleep. It causes microsleeps and distractions.",
+"exampleEn": "Feeling sleepy (drowsiness). Many traffic accidents are related to driving while sleepy."
+},
+"t0184a1aa8e": {
+"ex": [
+{
+"es": "Tu estado de ánimo influye al volante.",
+"en": "Your mood affects you at the wheel.",
+"form": "estado de ánimo"
+},
+{
+"es": "Si tu estado de ánimo es nervioso, conviene descansar antes de conducir.",
+"en": "If your mood is nervous, it is best to rest before driving.",
+"form": "estado de ánimo"
+}
+],
+"simpleEn": "How a person feels inside: calm, angry, sad or nervous.",
+"exampleEn": "For example, your ability to see well, your mood and the time you take to react to unexpected events on the road."
+},
+"tb9646a4170": {
+"ex": [
+{
+"es": "No conduzcas deprisa en la niebla.",
+"en": "Do not drive quickly in fog.",
+"form": "deprisa"
+},
+{
+"es": "Si conduces deprisa en una curva cerrada, puedes perder el control.",
+"en": "If you drive quickly on a sharp bend, you can lose control.",
+"form": "deprisa"
+}
+],
+"simpleEn": "Doing things very fast, in a hurry."
+},
+"t7bd4b69037": {
+"ex": [
+{
+"es": "El semáforo está en rojo.",
+"en": "The traffic light is red.",
+"form": "semáforo"
+},
+{
+"es": "Cuando el semáforo se pone en ámbar, debes detenerte si puedes.",
+"en": "When the traffic light turns amber, you must stop if you can.",
+"form": "semáforo"
+}
+],
+"simpleEn": "Device with red, amber and green lights that regulates the passage of vehicles and pedestrians.",
+"exampleEn": "For example, the time that passes between seeing a red traffic light and stopping the car."
+},
+"t96d0bbd5af": {
+"ex": [
+{
+"es": "Tras conducir mucho, tengo los brazos dormidos.",
+"en": "After driving a lot, my arms are numb.",
+"form": "brazos dormidos"
+},
+{
+"es": "Si notas los brazos dormidos durante el viaje, haz una parada para descansar.",
+"en": "If you notice numb arms during the journey, make a stop to rest.",
+"form": "brazos dormidos"
+}
+],
+"simpleEn": "Arms that lose feeling from staying in the same position for a long time.",
+"exampleEn": "■ Feeling of having numb arms."
+},
+"t0a9be55b50": {
+"ex": [
+{
+"es": "Los camiones suben más lento.",
+"en": "Lorries go uphill more slowly.",
+"form": "más lento"
+},
+{
+"es": "Si bebes alcohol, reaccionas más lento ante cualquier peligro.",
+"en": "If you drink alcohol, you react more slowly to any danger.",
+"form": "más lento"
+}
+],
+"simpleEn": "Going at a lower speed than another.",
+"exampleEn": "The driver's condition. You make slower movements."
+},
+"t1f3e424b2f": {
+"ex": [
+{
+"es": "Conduzco de madrugada con mucho cuidado.",
+"en": "I drive in the small hours with great care.",
+"form": "madrugada"
+},
+{
+"es": "Por la madrugada hay poco tráfico, pero aumenta el riesgo de sueño.",
+"en": "In the small hours there is little traffic, but the risk of sleepiness increases.",
+"form": "madrugada"
+}
+],
+"simpleEn": "The first hours of the day, when it is still dark. This is when there is most risk of sleepiness at the wheel.",
+"exampleEn": "Driving in the small hours or at midday, after eating."
+},
+"ta7209db3d4": {
+"ex": [
+{
+"es": "Veo borroso con la lluvia.",
+"en": "I see blurred in the rain.",
+"form": "borroso"
+},
+{
+"es": "Si ves borroso de noche, debes ir al oculista antes de conducir.",
+"en": "If you see blurred at night, you must go to the eye doctor before driving.",
+"form": "borroso"
+}
+],
+"simpleEn": "Not seen clearly, with poorly defined edges.",
+"exampleEn": "■ Being more sensitive to light or seeing blurred."
+},
+"t914b07373a": {
+"ex": [
+{
+"es": "Si estás inquieto, no conduzcas así.",
+"en": "If you are restless, do not drive like that.",
+"form": "inquieto"
+},
+{
+"es": "Un conductor inquieto o irritable toma peores decisiones y aumenta el riesgo.",
+"en": "A restless or irritable driver makes worse decisions and increases the risk.",
+"form": "inquieto"
+}
+],
+"simpleEn": "Not able to stay calm or still.",
+"exampleEn": "Being restless or irritable."
+},
+"tdddefbec1e": {
+"ex": [
+{
+"es": "La policía mide la alcoholemia.",
+"en": "The police measure the blood alcohol level.",
+"form": "alcoholemia"
+},
+{
+"es": "Un conductor novel debe tener una tasa de alcoholemia más baja que otros.",
+"en": "A novice driver must have a lower blood alcohol rate than others.",
+"form": "alcoholemia"
+}
+],
+"simpleEn": "Amount of alcohol in the blood or in the exhaled air.",
+"exampleEn": "Blood alcohol level: blood alcohol content is the total amount of alcohol in the blood after drinking."
+},
+"t79b819d2e3": {
+"ex": [
+{
+"es": "Mi hermana está embarazada y usa cinturón.",
+"en": "My sister is pregnant and wears a seat belt.",
+"form": "embarazada"
+},
+{
+"es": "Una conductora embarazada debe llevar el cinturón con la banda bajo el vientre.",
+"en": "A pregnant driver must wear the seat belt with the strap below the belly.",
+"form": "embarazada"
+}
+],
+"simpleEn": "Woman who is going to have a baby. She must wear the seat belt, with the strap below the belly.",
+"exampleEn": "For example, being pregnant, stress or having an illness."
+},
+"td90b5cbcb6": {
+"ex": [
+{
+"es": "Un buen comportamiento evita accidentes.",
+"en": "Good behaviour prevents accidents.",
+"form": "comportamiento"
+},
+{
+"es": "El comportamiento del conductor influye mucho en la seguridad de todos.",
+"en": "The driver's behaviour greatly affects everyone's safety.",
+"form": "comportamiento"
+}
+],
+"simpleEn": "The way a person acts.",
+"exampleEn": "However, the insurance does not cover damage to another person if that person is the one behaving badly."
+},
+"te7769625cb": {
+"ex": [
+{
+"es": "El agente me pide soplar en un dispositivo.",
+"en": "The officer asks me to blow into a device.",
+"form": "soplar en un dispositivo"
+},
+{
+"es": "Si el agente lo ordena, debes soplar en un dispositivo para medir el alcohol.",
+"en": "If the officer orders it, you must blow into a device to measure alcohol.",
+"form": "soplar en un dispositivo"
+}
+],
+"simpleEn": "To blow air from your mouth into a device that measures alcohol.",
+"exampleEn": "To detect whether a person has been drinking alcohol, the traffic officer asks them to blow into a device that measures the amount of alcohol in their blood."
+},
+"t0597fbf2c4": {
+"ex": [
+{
+"es": "Algunos analgésicos producen sueño al conducir.",
+"en": "Some painkillers cause drowsiness when driving.",
+"form": "analgésicos"
+},
+{
+"es": "Antes de conducir, lee el prospecto de los analgésicos que tomas.",
+"en": "Before driving, read the leaflet of the painkillers you take.",
+"form": "analgésicos"
+}
+],
+"simpleEn": "Medicines that take away pain. They can affect driving.",
+"exampleEn": "Possible effects. Painkillers. Helps to... Drowsiness."
+},
+"t47ff7dbb46": {
+"ex": [
+{
+"es": "Algunos antitusígenos dan sueño al conductor.",
+"en": "Some cough suppressants make the driver sleepy.",
+"form": "antitusígenos"
+},
+{
+"es": "Antes de conducir, lee el prospecto de los antitusígenos porque pueden producir somnolencia.",
+"en": "Before driving, read the leaflet of cough suppressants because they can cause drowsiness.",
+"form": "antitusígenos"
+}
+],
+"simpleEn": "Medicines for coughs. Some make you drowsy.",
+"exampleEn": "Cough suppressants: to calm a cough."
+},
+"tec6dc30057": {
+"ex": [
+{
+"es": "Algunos psicofármacos causan mucho sueño.",
+"en": "Some psychotropic medicines cause a lot of drowsiness.",
+"form": "psicofármacos"
+},
+{
+"es": "Antes de conducir, pregunta al médico si tus psicofármacos afectan a la conducción.",
+"en": "Before driving, ask the doctor whether your psychotropic medicines affect your driving.",
+"form": "psicofármacos"
+}
+],
+"simpleEn": "Medicines that act on the mind, such as tranquillisers. They greatly affect driving.",
+"exampleEn": "Psychotropic medicines. Treat. Drowsiness."
+},
+"tea672fff22": {
+"ex": [
+{
+"es": "Algunos medicamentos producen mareos al conducir.",
+"en": "Some medicines cause dizziness when driving.",
+"form": "mareos"
+},
+{
+"es": "Si sientes mareos mientras conduces, debes detenerte en un lugar seguro.",
+"en": "If you feel dizzy while driving, you must stop in a safe place.",
+"form": "mareos"
+}
+],
+"simpleEn": "Feeling that everything is spinning and that you might lose your balance.",
+"exampleEn": "On the contrary, eating very little can cause dizziness."
+},
+"tc5fc2431cd": {
+"ex": [
+{
+"es": "Mi calzado es cómodo para conducir.",
+"en": "My footwear is comfortable for driving.",
+"form": "calzado"
+},
+{
+"es": "Debes llevar un calzado que sujete bien el pie en los pedales.",
+"en": "You must wear footwear that holds your foot firmly on the pedals.",
+"form": "calzado"
+}
+],
+"simpleEn": "What you wear on your feet. It must hold the foot firmly so that you can use the pedals.",
+"exampleEn": "Footwear must be comfortable and light so that you can use the pedals better."
+},
+"tbb0e8e1253": {
+"ex": [
+{
+"es": "El motorista lleva un traje de piel.",
+"en": "The motorcyclist wears a leather suit.",
+"form": "traje de piel"
+},
+{
+"es": "Un traje de piel protege al motorista si sufre una caída.",
+"en": "A leather suit protects the motorcyclist if he has a fall.",
+"form": "traje de piel"
+}
+],
+"simpleEn": "Leather clothing that protects the body on a motorcycle if there is a fall."
+},
+"t2fc507c09e": {
+"ex": [
+{
+"es": "Lleva el cinturón bien ajustado.",
+"en": "Wear the seat belt properly fitted.",
+"form": "ajustado"
+},
+{
+"es": "El cinturón debe ir ajustado al cuerpo y sin ninguna holgura.",
+"en": "The seat belt must fit snugly against the body with no slack.",
+"form": "ajustado"
+}
+],
+"simpleEn": "Fitting close to the body, not loose.",
+"exampleEn": "This suit must be well fitted to your body."
+},
+"t8973b2bd71": {
+"ex": [
+{
+"es": "El motorista lleva guantes de piel.",
+"en": "The motorcyclist is wearing leather gloves.",
+"form": "guantes de piel"
+},
+{
+"es": "En moto, usa guantes de piel con protección para cuidar tus manos.",
+"en": "On a motorbike, wear leather gloves with protection to look after your hands.",
+"form": "guantes de piel"
+}
+],
+"simpleEn": "Leather gloves that protect the hands on a motorcycle.",
+"exampleEn": "Leather gloves with protection."
+},
+"t04dfd62f36": {
+"ex": [
+{
+"es": "Me duele el tobillo derecho.",
+"en": "My right ankle hurts.",
+"form": "tobillo"
+},
+{
+"es": "Un calzado firme sujeta bien el tobillo mientras conduces la moto.",
+"en": "Firm footwear supports the ankle well while you ride the motorbike.",
+"form": "tobillo"
+}
+],
+"simpleEn": "Part of the body that joins the foot to the leg.",
+"exampleEn": "Sturdy boots that support the foot and the ankle."
+},
+"t64b057dfc0": {
+"ex": [
+{
+"es": "Un escaparate bonito puede distraer al conductor.",
+"en": "A pretty shop window can distract the driver.",
+"form": "escaparate"
+},
+{
+"es": "En la ciudad, mirar un escaparate mientras conduces es peligroso y distrae.",
+"en": "In town, looking at a shop window while driving is dangerous and distracting.",
+"form": "escaparate"
+}
+],
+"simpleEn": "Large glass of a shop where products can be seen. It distracts the driver in town.",
+"exampleEn": "For example, picking up the mobile phone or looking at a shop window."
+},
+"tfbe09e3470": {
+"ex": [
+{
+"es": "Hoy las señales están escondidas por los árboles.",
+"en": "Today the signs are hidden by the trees.",
+"form": "señales están escondidas"
+},
+{
+"es": "Si las señales están escondidas, el conductor debe circular con más precaución.",
+"en": "If the signs are hidden, the driver must drive with more caution.",
+"form": "señales están escondidas"
+}
+],
+"simpleEn": "They cannot be seen well because trees, vehicles or other objects cover them.",
+"exampleEn": "Traffic signs. Topic 9."
+},
+"t051f85aa04": {
+"ex": [
+{
+"es": "La luz puede deslumbrar al conductor.",
+"en": "The light can dazzle the driver.",
+"form": "deslumbrar"
+},
+{
+"es": "No debes deslumbrar a otros conductores con las luces de largo alcance.",
+"en": "You must not dazzle other drivers with your main beam headlights.",
+"form": "deslumbrar"
+}
+],
+"simpleEn": "To bother another person's eyes with a very strong light, so that they can no longer see well.",
+"exampleEn": "Some lights can dazzle other drivers when they are used wrongly."
+},
+"tc7db6f35cb": {
+"ex": [
+{
+"es": "Debes parar en el semáforo rojo.",
+"en": "You must stop at the red traffic light.",
+"form": "parar"
+},
+{
+"es": "Al ver al peatón cruzar, el conductor tiene que parar el coche.",
+"en": "On seeing the pedestrian crossing, the driver has to stop the car.",
+"form": "parar"
+}
+],
+"simpleEn": "To immobilise the vehicle for less than two minutes without getting out of it.",
+"exampleEn": "The steps you must take if a tyre punctures while you are driving are: ■ Reduce speed gradually until the vehicle stops."
+},
+"t1b3b89e706": {
+"ex": [
+{
+"es": "Hay que cuidar el medioambiente al conducir.",
+"en": "You must look after the environment when driving.",
+"form": "cuidar"
+},
+{
+"es": "Conducir de forma suave ayuda a cuidar el medioambiente y ahorra combustible.",
+"en": "Driving smoothly helps to look after the environment and saves fuel.",
+"form": "cuidar"
+}
+],
+"simpleEn": "To attend to something or someone so that it is well.",
+"exampleEn": "Preventive and efficient driving. Shared vehicles. Another measure to look after the environment is the use of shared vehicles."
+},
+"t0ae3e3b68e": {
+"ex": [
+{
+"es": "Este dispositivo avisa del peligro.",
+"en": "This device warns of danger.",
+"form": "dispositivo"
+},
+{
+"es": "El coche lleva un dispositivo que avisa si el conductor se duerme.",
+"en": "The car has a device that warns if the driver falls asleep.",
+"form": "dispositivo"
+}
+],
+"simpleEn": "Apparatus that performs a specific function.",
+"exampleEn": "Safety devices in the vehicle. Topic 6."
+},
+"tdfafa5191b": {
+"ex": [
+{
+"es": "Las ruedas del coche empiezan a rodar.",
+"en": "The wheels of the car start to roll.",
+"form": "rodar"
+},
+{
+"es": "Un vehículo con neumáticos en mal estado no debe rodar por la carretera.",
+"en": "A vehicle with tyres in poor condition must not run on the road.",
+"form": "rodar"
+}
+],
+"simpleEn": "To move by turning on the wheels.",
+"exampleEn": "Cycle Vehicle with two or more wheels that has pedals."
+},
+"ta0219003cb": {
+"ex": [
+{
+"es": "Tienes la bolsa, colócala en el maletero.",
+"en": "You have the bag, put it in the boot.",
+"form": "colócala"
+},
+{
+"es": "Si usas una silla infantil, colócala bien sujeta en el asiento trasero.",
+"en": "If you use a child seat, place it firmly secured on the back seat.",
+"form": "colócala"
+}
+],
+"simpleEn": "Command form of the verb colocar: put that thing in its place.",
+"exampleEn": "Place it somewhere where you can see it without taking your eyes off the road."
+},
+"t7a4673d77b": {
+"ex": [
+{
+"es": "Mi hermano viaja en el asiento delantero.",
+"en": "My brother travels in the front seat.",
+"form": "delantero"
+},
+{
+"es": "Los faros de la parte delantera del coche iluminan la calzada.",
+"en": "The headlights at the front of the car light up the carriageway.",
+"form": "delantera"
+}
+],
+"simpleEn": "Located at the front.",
+"exampleEn": "A safety device that is fitted at the front of a car and at the sides to protect the passengers in the event of an accident."
+},
+"tbce4c0161a": {
+"ex": [
+{
+"es": "El aceite puede estropear el motor.",
+"en": "Oil can damage the engine.",
+"form": "estropear"
+},
+{
+"es": "Un golpe fuerte contra el bordillo puede estropear el neumático de tu coche.",
+"en": "A hard knock against the kerb can damage your car's tyre.",
+"form": "estropear"
+}
+],
+"simpleEn": "To make something stop working properly.",
+"exampleEn": "In particular objects that can damage the road, make it harder for vehicles to pass or cause an accident."
+},
+"t52df06ead5": {
+"ex": [
+{
+"es": "El choque causó daños en el coche.",
+"en": "The crash caused damage to the car.",
+"form": "daños"
+},
+{
+"es": "El seguro obligatorio cubre los daños que causas a otras personas.",
+"en": "Compulsory insurance covers the damage you cause to other people.",
+"form": "daños"
+}
+],
+"simpleEn": "Harm caused to things. If people are injured, it is called injuries.",
+"exampleEn": "The damage your vehicle causes to any object."
+},
+"t78297e8041": {
+"ex": [
+{
+"es": "Debes evitar frenar de golpe.",
+"en": "You must avoid braking suddenly.",
+"form": "evitar"
+},
+{
+"es": "Para evitar un accidente, mantén siempre la distancia de seguridad con el coche delantero.",
+"en": "To avoid an accident, always keep a safe distance from the car in front.",
+"form": "evitar"
+}
+],
+"simpleEn": "To do what is necessary so that something does not happen.",
+"exampleEn": "The driver's condition. How can you avoid fatigue and drowsiness?"
+},
+"tc36713f9c5": {
+"ex": [
+{
+"es": "Conduce con cuidado, sobre todo de noche.",
+"en": "Drive carefully, especially at night.",
+"form": "sobre todo"
+},
+{
+"es": "Hay que extremar la precaución, sobre todo cuando llueve o hay niebla.",
+"en": "You must take extra care, above all when it rains or there is fog.",
+"form": "sobre todo"
+}
+],
+"simpleEn": "More than anything else.",
+"exampleEn": "See video The tractor is used above all in field work (agricultural tractor) and in construction (construction tractor)."
+},
+"t61b5ae5fe8": {
+"ex": [
+{
+"es": "Espera con el coche parado del todo.",
+"en": "Wait with the car completely stationary.",
+"form": "parado del todo"
+},
+{
+"es": "Debes abrir la puerta solo cuando el vehículo esté parado del todo.",
+"en": "You must open the door only when the vehicle is completely stationary.",
+"form": "parado del todo"
+}
+],
+"simpleEn": "Without any movement.",
+"exampleEn": "Driving with the vehicle doors open, or opening them before the vehicle has come to a complete stop."
+},
+"t2e0e89b820": {
+"ex": [
+{
+"es": "Hay que bajarse del vehículo con calma.",
+"en": "You have to get out of the vehicle calmly.",
+"form": "bajarse del vehículo"
+},
+{
+"es": "Antes de bajarse del vehículo, el conductor debe mirar si viene otro coche.",
+"en": "Before getting out of the vehicle, the driver must check whether another car is coming.",
+"form": "bajarse del vehículo"
+}
+],
+"simpleEn": "To leave the vehicle and put your feet on the ground.",
+"exampleEn": "Opening the doors and getting out of the vehicle before making sure there is no danger to you or to other vehicles and pedestrians."
+},
+"t01c7b6a3d8": {
+"ex": [
+{
+"es": "No uses auriculares al conducir.",
+"en": "Do not use headphones when driving.",
+"form": "auriculares"
+},
+{
+"es": "Está prohibido conducir con auriculares conectados a un reproductor de música.",
+"en": "It is prohibited to drive with headphones connected to a music player.",
+"form": "auriculares"
+}
+],
+"simpleEn": "Devices worn in the ears to listen to sound. Using them while driving is prohibited.",
+"exampleEn": "Obligations of drivers and pedestrians. ■ Using headphones connected to the mobile phone or another device to listen to music or any kind of sound."
+},
+"tce767d53c9": {
+"ex": [
+{
+"es": "Uso dispositivos de manos libres en el coche.",
+"en": "I use hands-free devices in the car.",
+"form": "dispositivos de manos libres"
+},
+{
+"es": "Los dispositivos de manos libres están permitidos, pero también distraen al conductor.",
+"en": "Hands-free devices are allowed, but they also distract the driver.",
+"form": "dispositivos de manos libres"
+}
+],
+"simpleEn": "Systems for talking on the phone without holding the mobile in your hand. They are allowed, but they distract.",
+"exampleEn": "However, hands-free devices are also dangerous because the person driving gives part of their attention to the conversation and not to the road."
+},
+"t58cf8bf351": {
+"ex": [
+{
+"es": "Paramos en la gasolinera para repostar combustible.",
+"en": "We stop at the petrol station to refuel.",
+"form": "repostar combustible"
+},
+{
+"es": "Antes de repostar combustible debes apagar el motor y no fumar.",
+"en": "Before refuelling you must switch off the engine and not smoke.",
+"form": "repostar combustible"
+}
+],
+"simpleEn": "To put petrol, diesel or gas into the vehicle's tank.",
+"exampleEn": "Putting fuel into the vehicle when the engine is running, the lights are on or the radio is switched on."
+},
+"t091fd3fba3": {
+"ex": [
+{
+"es": "Mi instructor enseña conducción defensiva a los alumnos.",
+"en": "My instructor teaches defensive driving to the students.",
+"form": "conducción defensiva"
+},
+{
+"es": "Con la conducción defensiva, el conductor prevé los errores de los demás.",
+"en": "With defensive driving, the driver anticipates the mistakes of others.",
+"form": "conducción defensiva"
+}
+],
+"simpleEn": "Way of driving that thinks ahead about the mistakes others may make, to avoid accidents.",
+"exampleEn": "Preventive and efficient driving Points annex."
+},
+"t6e569f79bd": {
+"ex": [
+{
+"es": "El coche necesita combustible para circular.",
+"en": "The car needs fuel to run.",
+"form": "combustible"
+},
+{
+"es": "Al repostar, debes apagar el motor antes de echar combustible al depósito.",
+"en": "When refuelling, you must switch off the engine before putting fuel in the tank.",
+"form": "combustible"
+}
+],
+"simpleEn": "A liquid or gas that the engine burns in order to run.",
+"exampleEn": "Putting fuel into the vehicle while the engine is running, the lights are on or the radio is switched on."
+},
+"ta141c69965": {
+"ex": [
+{
+"es": "Los imprevistos ocurren en la carretera.",
+"en": "Unexpected events happen on the road.",
+"form": "imprevistos"
+},
+{
+"es": "Para reaccionar ante los imprevistos, el conductor necesita mantener la atención.",
+"en": "To react to unexpected events, the driver needs to stay alert.",
+"form": "imprevistos"
+}
+],
+"simpleEn": "Things that happen suddenly and had not been thought of.",
+"exampleEn": "For example, your ability to see well, your state of mind and the time you take to react to unexpected events on the road."
+},
+"teffbdafad8": {
+"ex": [
+{
+"es": "Mira antes de cruzar la calle.",
+"en": "Look before crossing the street.",
+"form": "cruzar"
+},
+{
+"es": "Los peatones deben cruzar por el paso de peatones si hay uno cerca.",
+"en": "Pedestrians must cross at the pedestrian crossing if there is one nearby.",
+"form": "cruzar"
+}
+],
+"simpleEn": "To go from one side of the road to the other.",
+"exampleEn": "Watch video. When crossing the road or the street ■ Cross in a straight line without stopping until you reach the other pavement."
+},
+"tb9219fa0be": {
+"ex": [
+{
+"es": "Un coche viene por detrás muy rápido.",
+"en": "A car is coming from behind very fast.",
+"form": "por detrás"
+},
+{
+"es": "Antes de frenar, mira el retrovisor para ver quién viene por detrás.",
+"en": "Before braking, look in the mirror to see who is coming from behind.",
+"form": "por detrás"
+}
+],
+"simpleEn": "At the back side.",
+"exampleEn": "These unexpected events can arise in front, behind and at the sides of your vehicle."
+},
+"t1dcd74d938": {
+"ex": [
+{
+"es": "Un ciclista pasa por delante.",
+"en": "A cyclist passes in front.",
+"form": "por delante"
+},
+{
+"es": "Si ves un peligro por delante, reduce la velocidad con tiempo.",
+"en": "If you see a hazard ahead, slow down in good time.",
+"form": "por delante"
+}
+],
+"simpleEn": "On the front side.",
+"exampleEn": "For example, it is dangerous to open the car door without looking, because at that moment a bicycle may pass in front and you could cause an accident."
+},
+"t5112e3112a": {
+"ex": [
+{
+"es": "Hay árboles a los lados de la carretera.",
+"en": "There are trees at the sides of the road.",
+"form": "a los lados de"
+},
+{
+"es": "Las señales de peligro suelen colocarse a los lados de la calzada.",
+"en": "Warning signs are usually placed at the sides of the carriageway.",
+"form": "a los lados de"
+}
+],
+"simpleEn": "To the right and to the left of something."
+},
+"td3cb9d5464": {
+"ex": [
+{
+"es": "Van a hacer obras en la carretera.",
+"en": "They are going to carry out roadworks on the road.",
+"form": "hacer obras"
+},
+{
+"es": "Cuando hacen obras en la vía, las señales tienen fondo amarillo.",
+"en": "When they carry out roadworks on the road, the signs have a yellow background.",
+"form": "hacen obras"
+}
+],
+"simpleEn": "To work on the road to repair or change it. It is signposted with yellow-background signs.",
+"exampleEn": "Definitions. Special vehicles: they are used to do specific jobs or services."
+},
+"t5af3c19749": {
+"ex": [
+{
+"es": "Mi hijo usa patines en el parque.",
+"en": "My son uses roller skates in the park.",
+"form": "patines"
+},
+{
+"es": "Quien camina con patines no eléctricos se considera peatón en la vía.",
+"en": "Someone who moves on non-electric roller skates is considered a pedestrian on the road.",
+"form": "patines"
+}
+],
+"simpleEn": "Shoes with wheels. Whoever uses them is considered a pedestrian.",
+"exampleEn": "This rule must also be followed by pedestrians who wear roller skates, skateboards or other similar non-electric devices."
+},
+"tbbfd02423d": {
+"ex": [
+{
+"es": "Los niños juegan con monopatines.",
+"en": "The children play with skateboards.",
+"form": "monopatines"
+},
+{
+"es": "Quien usa monopatines sin motor se considera peatón según las normas de tráfico.",
+"en": "Anyone who uses non-motorised skateboards is considered a pedestrian under the traffic rules.",
+"form": "monopatines"
+}
+],
+"simpleEn": "A board with wheels. Whoever uses it is considered a pedestrian.",
+"exampleEn": "This rule must also be followed by pedestrians who wear roller skates, skateboards or other similar non-electric devices."
+},
+"tcd9b6d8a9a": {
+"ex": [
+{
+"es": "La bicicleta circula por el arcén.",
+"en": "The bicycle is riding on the hard shoulder.",
+"form": "arcén"
+},
+{
+"es": "Si tu coche se avería, detente fuera de la calzada, en el arcén.",
+"en": "If your car breaks down, stop off the carriageway, on the hard shoulder.",
+"form": "arcén"
+}
+],
+"simpleEn": "A strip of the road next to the carriageway, outside it. It is not for driving on, except in the cases the rules state.",
+"exampleEn": "Livestock and pack animals will always go along the right-hand hard shoulder."
+},
+"t65f11fc093": {
+"ex": [
+{
+"es": "El sol puede brillar mucho.",
+"en": "The sun can shine very brightly.",
+"form": "brillar"
+},
+{
+"es": "Con el sol bajo, el asfalto mojado puede brillar y deslumbrar al conductor.",
+"en": "With the sun low, wet asphalt can glare and dazzle the driver.",
+"form": "brillar"
+}
+],
+"simpleEn": "To give off a lot of light or reflect it."
+},
+"t0a7ff6b91c": {
+"ex": [
+{
+"es": "Hay dos glorietas en esta avenida.",
+"en": "There are two roundabouts on this avenue.",
+"form": "glorietas"
+},
+{
+"es": "En las glorietas, los conductores deben circular con precaución y ceder el paso.",
+"en": "At roundabouts, drivers must proceed with caution and give way.",
+"form": "glorietas"
+}
+],
+"simpleEn": "Circular square where several streets cross and you drive around a centre.",
+"exampleEn": "■ It goes around squares or roundabouts."
+},
+"t842b720f70": {
+"ex": [
+{
+"es": "Mi coche tiene cinco plazas.",
+"en": "My car has five seats.",
+"form": "plazas"
+},
+{
+"es": "El número de plazas autorizadas indica cuántas personas pueden viajar en el vehículo.",
+"en": "The number of authorised seats shows how many people can travel in the vehicle.",
+"form": "plazas"
+}
+],
+"simpleEn": "An open space in the city; also each of the authorised seats in a vehicle.",
+"exampleEn": "Number of seats the vehicle has."
+},
+"t09f74d2493": {
+"ex": [
+{
+"es": "Esta travesía cruza un pueblo pequeño.",
+"en": "This through-road crosses a small village.",
+"form": "travesía"
+},
+{
+"es": "En una travesía, el conductor debe respetar el límite de velocidad.",
+"en": "On a through-road, the driver must respect the speed limit.",
+"form": "travesía"
+}
+],
+"simpleEn": "A section of road that passes through a built-up area. It is not considered an urban road.",
+"exampleEn": "Through-road. A road that crosses a built-up area."
+},
+"ta0a22dd355": {
+"ex": [
+{
+"es": "Viajamos por la autopista esta mañana.",
+"en": "We are travelling on the motorway this morning.",
+"form": "autopista"
+},
+{
+"es": "En una autopista no pueden circular bicicletas ni peatones por la calzada.",
+"en": "On a motorway, bicycles and pedestrians cannot use the carriageway.",
+"form": "autopista"
+}
+],
+"simpleEn": "A road only for motor vehicles, with separate carriageways for each direction and no level junctions. Neighbouring properties have no access to it.",
+"exampleEn": "■ On motorways and dual carriageways."
+},
+"tb962c281fc": {
+"ex": [
+{
+"es": "Mi padre conduce por la autovía.",
+"en": "My father drives along the dual carriageway.",
+"form": "autovía"
+},
+{
+"es": "En una autovía, los coches no pueden circular en sentido contrario.",
+"en": "On a dual carriageway, cars cannot travel in the opposite direction.",
+"form": "autovía"
+}
+],
+"simpleEn": "A road similar to a motorway, but the properties alongside can have limited access.",
+"exampleEn": "On motorways and dual carriageways."
+},
+"t9729ce359f": {
+"ex": [
+{
+"es": "Hay ganado en la carretera.",
+"en": "There is livestock on the road.",
+"form": "ganado"
+},
+{
+"es": "Si encuentras ganado en la calzada, reduce la velocidad y mantén la calma.",
+"en": "If you come across livestock on the carriageway, slow down and stay calm.",
+"form": "ganado"
+}
+],
+"simpleEn": "Group of animals raised by people to produce meat, milk, wool or other products.",
+"exampleEn": "Livestock and pack animals will always travel on the right-hand hard shoulder."
+},
+"t756ec50c65": {
+"ex": [
+{
+"es": "Una manada de vacas cruza la carretera.",
+"en": "A herd of cows is crossing the road.",
+"form": "manada"
+},
+{
+"es": "Los pastores deben llevar la manada por el lado derecho de la vía.",
+"en": "The herders must lead the herd along the right-hand side of the road.",
+"form": "manada"
+}
+],
+"simpleEn": "Group of large animals that go together.",
+"exampleEn": "Animals travelling in a herd or flock will also go on the right-hand side of the road, taking up as little space as possible."
+},
+"t19b782c341": {
+"ex": [
+{
+"es": "Un rebaño cruza la carretera despacio.",
+"en": "A flock is crossing the road slowly.",
+"form": "rebaño"
+},
+{
+"es": "Si ves un rebaño en la vía, reduce la velocidad y pasa con cuidado.",
+"en": "If you see a flock on the road, reduce your speed and pass carefully.",
+"form": "rebaño"
+}
+],
+"simpleEn": "A group of sheep or goats that move together, led by a shepherd.",
+"exampleEn": "Animals travelling in a herd or flock must also keep to the right-hand side of the road, taking up as little space as possible."
+},
+"td0d02c6ec9": {
+"ex": [
+{
+"es": "Mi coche tiene sistemas de alumbrado modernos.",
+"en": "My car has modern lighting systems.",
+"form": "sistemas de alumbrado"
+},
+{
+"es": "Los sistemas de alumbrado deben funcionar bien antes de salir de viaje.",
+"en": "The lighting systems must work properly before setting off on a trip.",
+"form": "sistemas de alumbrado"
+}
+],
+"simpleEn": "The set of lights on the vehicle for seeing and being seen.",
+"exampleEn": "Active safety elements. Lighting systems. They are the various lights on the vehicle."
+},
+"t5e204bc25b": {
+"ex": [
+{
+"es": "Los frenos del coche funcionan bien.",
+"en": "The car's brakes work well.",
+"form": "frenos"
+},
+{
+"es": "Si los frenos hacen ruido, debes llevar el coche al taller.",
+"en": "If the brakes make a noise, you must take the car to the garage.",
+"form": "frenos"
+}
+],
+"simpleEn": "Parts used to reduce speed and stop the vehicle.",
+"exampleEn": "For example, brakes, wheels and the lighting system."
+},
+"te39e587b56": {
+"ex": [
+{
+"es": "El reposacabezas protege el cuello del conductor.",
+"en": "The head restraint protects the driver's neck.",
+"form": "reposacabezas"
+},
+{
+"es": "Ajusta el reposacabezas a la altura de tu cabeza antes de salir.",
+"en": "Adjust the head restraint to the height of your head before setting off.",
+"form": "reposacabezas"
+}
+],
+"simpleEn": "A part at the top of the seat that protects the neck in a crash from behind.",
+"exampleEn": "For example, seat belt, airbag and head restraint."
+},
+"tee1bd2b291": {
+"ex": [
+{
+"es": "Mira bien a tu alrededor.",
+"en": "Look carefully around you.",
+"form": "a tu alrededor"
+},
+{
+"es": "Antes de arrancar, observa a tu alrededor para detectar peatones y ciclistas.",
+"en": "Before setting off, look around you to spot pedestrians and cyclists.",
+"form": "a tu alrededor"
+}
+],
+"simpleEn": "In all the space that surrounds you."
+},
+"tcac9c0c19e": {
+"ex": [
+{
+"es": "Los faros del coche iluminan la calle.",
+"en": "The car headlamps light up the street.",
+"form": "faros"
+},
+{
+"es": "Antes de viajar de noche, comprueba que los faros funcionan correctamente.",
+"en": "Before travelling at night, check that the headlamps work properly.",
+"form": "faros"
+}
+],
+"simpleEn": "Large lights at the front of the vehicle used to see the road."
+},
+"t41db928403": {
+"ex": [
+{
+"es": "Mi coche tiene activación automática del alumbrado.",
+"en": "My car has automatic lighting activation.",
+"form": "activación automática del alumbrado"
+},
+{
+"es": "Con la activación automática del alumbrado, las luces se encienden al llegar la oscuridad.",
+"en": "With automatic lighting activation, the lights come on when darkness falls.",
+"form": "activación automática del alumbrado"
+}
+],
+"simpleEn": "A system that switches the lights on only when it is dark outside."
+},
+"t95e3659dc3": {
+"ex": [
+{
+"es": "Debo encender las luces ahora.",
+"en": "I must switch on the lights now.",
+"form": "encender"
+},
+{
+"es": "Al entrar en un túnel, debes encender la luz de cruce.",
+"en": "When entering a tunnel, you must switch on the dipped beam.",
+"form": "encender"
+}
+],
+"simpleEn": "To make a light or a device start working.",
+"exampleEn": "Watch video. The reasons are: lack of attention on the road while you look for the cigarette and light it."
+},
+"t4e51c92c0c": {
+"ex": [
+{
+"es": "Al llegar, debes apagar el motor.",
+"en": "On arriving, you must switch off the engine.",
+"form": "apagar"
+},
+{
+"es": "Al salir del túnel, el conductor puede apagar las luces de cruce.",
+"en": "On leaving the tunnel, the driver can switch off the dipped beam headlights.",
+"form": "apagar"
+}
+],
+"simpleEn": "To make a light or a device stop working.",
+"exampleEn": "You must keep them on until another sign tells you that you can switch them off."
+},
+"ta8eeed17c7": {
+"ex": [
+{
+"es": "Mi coche tiene luces adaptativas modernas.",
+"en": "My car has modern adaptive headlights.",
+"form": "luces adaptativas"
+},
+{
+"es": "Las luces adaptativas ajustan la intensidad del haz según las necesidades de cada momento.",
+"en": "Adaptive headlights adjust the intensity of the beam according to the needs of each moment.",
+"form": "luces adaptativas"
+}
+],
+"simpleEn": "Headlights that change the shape of the light by themselves according to speed and the road.",
+"exampleEn": "Adaptive headlights: a system that adjusts the intensity of the lights and where they shine depending on the needs of each moment."
+},
+"t8c141fa9b4": {
+"ex": [
+{
+"es": "Mi coche tiene luces angulares.",
+"en": "My car has cornering lights.",
+"form": "luces angulares"
+},
+{
+"es": "En curvas cerradas, las luces angulares iluminan el lateral de la vía.",
+"en": "On sharp bends, the cornering lights light up the side of the road.",
+"form": "luces angulares"
+}
+],
+"simpleEn": "Lights that light up the side when the vehicle turns.",
+"exampleEn": "Vehicle lighting system. Topic 8."
+},
+"t68984c8a70": {
+"ex": [
+{
+"es": "Pongo una marcha corta en la bajada.",
+"en": "I put it in a low gear on the downhill.",
+"form": "marcha"
+},
+{
+"es": "En una pendiente larga, conviene bajar de marcha para que el motor frene.",
+"en": "On a long slope, it is a good idea to change down so the engine brakes.",
+"form": "marcha"
+}
+],
+"simpleEn": "Each of the positions of the gearbox. Long gears use less fuel.",
+"exampleEn": "If driving in low gears (1st or 2nd) the engine brakes the vehicle more."
+},
+"t870882e72c": {
+"ex": [
+{
+"es": "En las cuestas largas, el motor trabaja mucho.",
+"en": "On long hills, the engine works hard.",
+"form": "cuestas largas"
+},
+{
+"es": "Al bajar cuestas largas, conviene usar el freno motor para no sobrecalentar los frenos.",
+"en": "When going down long hills, it is best to use engine braking so as not to overheat the brakes.",
+"form": "cuestas largas"
+}
+],
+"simpleEn": "Stretches of road that go up or down over a long distance.",
+"exampleEn": "It is recommended to use engine braking when going down long hills."
+},
+"t531712dd99": {
+"ex": [
+{
+"es": "Mi coche tiene sistema antibloqueo de frenos.",
+"en": "My car has an anti-lock braking system.",
+"form": "sistema antibloqueo de frenos"
+},
+{
+"es": "El sistema antibloqueo de frenos ayuda a mantener el control al frenar fuerte.",
+"en": "The anti-lock braking system helps you keep control when braking hard.",
+"form": "sistema antibloqueo de frenos"
+}
+],
+"simpleEn": "A system that stops the wheels from locking when braking hard, so that you can keep steering the vehicle.",
+"exampleEn": "Safety devices in the vehicle. Anti-lock braking system (ABS). A device that prevents the wheels from locking when braking."
+},
+"tbd5c9a1a6b": {
+"ex": [
+{
+"es": "Mi coche tiene frenado autónomo de emergencia.",
+"en": "My car has autonomous emergency braking.",
+"form": "frenado autónomo de emergencia"
+},
+{
+"es": "El frenado autónomo de emergencia ayuda a evitar choques con el vehículo de delante.",
+"en": "Autonomous emergency braking helps to avoid collisions with the vehicle in front.",
+"form": "frenado autónomo de emergencia"
+}
+],
+"simpleEn": "A system that brakes by itself if it detects that a collision is about to happen.",
+"exampleEn": "Autonomous emergency braking (AEB). A system that uses a radar to calculate the distance there is and there should be between your vehicle and the one in front."
+},
+"t4965d1dba7": {
+"ex": [
+{
+"es": "Mi coche tiene aviso de frenada de emergencia.",
+"en": "My car has an emergency stop signal.",
+"form": "aviso de frenada de emergencia"
+},
+{
+"es": "Con el aviso de frenada de emergencia, las luces parpadean al frenar con fuerza.",
+"en": "With the emergency stop signal, the lights flash when braking hard.",
+"form": "aviso de frenada de emergencia"
+}
+],
+"simpleEn": "A system that makes the brake lights or hazard lights flash to warn those behind of hard braking.",
+"exampleEn": "P-35 Warning of a danger different from all the previous ones."
+},
+"tc28e71c2ae": {
+"ex": [
+{
+"es": "Hizo una frenada de emergencia.",
+"en": "He made an emergency stop.",
+"form": "frenada de emergencia"
+},
+{
+"es": "Tras la frenada de emergencia, el coche se detuvo justo antes del peatón.",
+"en": "After the emergency braking, the car stopped just before the pedestrian.",
+"form": "frenada de emergencia"
+}
+],
+"simpleEn": "Braking with all your strength because of a sudden danger.",
+"exampleEn": "Autonomous emergency braking (AEB): system that uses a radar to calculate the distance there is, and there should be, between your vehicle and the one in front of you."
+},
+"t21865fd334": {
+"ex": [
+{
+"es": "El motor puede calentarse en verano.",
+"en": "The engine can overheat in summer.",
+"form": "calentarse"
+},
+{
+"es": "Si el freno empieza a calentarse demasiado, frena peor en las bajadas.",
+"en": "If the brake starts to heat up too much, it brakes worse on descents.",
+"form": "calentarse"
+}
+],
+"simpleEn": "To rise a lot in temperature.",
+"exampleEn": "Do not use the brake too much because it will heat up and brake worse."
+},
+"t868a2747b1": {
+"ex": [
+{
+"es": "Ante peligro, puedes pisar a fondo el freno.",
+"en": "In the face of danger, you can brake hard.",
+"form": "pisar a fondo el freno"
+},
+{
+"es": "Con ABS, en una emergencia debes pisar a fondo el freno sin soltarlo.",
+"en": "With ABS, in an emergency you must press the brake pedal hard without releasing it.",
+"form": "pisar a fondo el freno"
+}
+],
+"simpleEn": "To press the brake pedal all the way down with full force."
+},
+"tb8b9dd1121": {
+"ex": [
+{
+"es": "Debes pisar el pedal del freno.",
+"en": "You must press the brake pedal.",
+"form": "pisar"
+},
+{
+"es": "Para parar el coche, el conductor debe pisar el freno con firmeza.",
+"en": "To stop the car, the driver must press the brake firmly.",
+"form": "pisar"
+}
+],
+"simpleEn": "To press something with your foot.",
+"exampleEn": "Safety devices in the vehicle. To make an emergency stop in a vehicle without ABS, you must press the brake pedal hard and all the way down until you notice the wheel starting to lock."
+},
+"tfa0670fd9c": {
+"ex": [
+{
+"es": "Debes soltar el freno de mano.",
+"en": "You must release the handbrake.",
+"form": "soltar"
+},
+{
+"es": "Para arrancar, hay que soltar poco a poco el pedal del embrague.",
+"en": "To pull away, you have to release the clutch pedal little by little.",
+"form": "soltar"
+}
+],
+"simpleEn": "To stop pressing or holding something.",
+"exampleEn": "Problem. Possible solution. Release the brake pedal. The brakes so that they cool down."
+},
+"t422dc39da1": {
+"ex": [
+{
+"es": "La llanta de la rueda está dañada.",
+"en": "The wheel rim is damaged.",
+"form": "llanta"
+},
+{
+"es": "El neumático se monta sobre la llanta, y ambos deben estar en buen estado.",
+"en": "The tyre is fitted onto the wheel rim, and both must be in good condition.",
+"form": "llanta"
+}
+],
+"simpleEn": "The rigid, metal part of the wheel, on which the tyre is fitted."
+},
+"t6698e136a8": {
+"ex": [
+{
+"es": "Este neumático está muy gastado.",
+"en": "This tyre is very worn.",
+"form": "neumático"
+},
+{
+"es": "Debes cambiar el neumático si el dibujo tiene menos de 1,6 milímetros.",
+"en": "You must change the tyre if the tread has less than 1.6 millimetres.",
+"form": "neumático"
+}
+],
+"simpleEn": "Rubber part that surrounds the rim, touches the ground and provides grip. The legal minimum tread depth is 1.6 mm.",
+"exampleEn": "See video. The rim and the tyre of a wheel must be compatible with each other so that the tyre fits the rim properly."
+},
+"t3e818e6bd5": {
+"ex": [
+{
+"es": "El tamaño del camión es enorme.",
+"en": "The size of the lorry is enormous.",
+"form": "tamaño"
+},
+{
+"es": "Debes elegir el tamaño correcto de la silla infantil para tu hijo.",
+"en": "You must choose the correct size of child seat for your son.",
+"form": "tamaño"
+}
+],
+"simpleEn": "How big or small something is.",
+"exampleEn": "When you stop stretching it, it returns to its original size."
+},
+"t292e31bdb3": {
+"ex": [
+{
+"es": "Las piezas deben tener características de calidad.",
+"en": "Parts must have quality specifications.",
+"form": "características de calidad"
+},
+{
+"es": "Los neumáticos y las piezas de repuesto deben cumplir unas características de calidad.",
+"en": "Tyres and spare parts must meet certain quality specifications.",
+"form": "características de calidad"
+}
+],
+"simpleEn": "Conditions that a part must meet in order to be safe.",
+"exampleEn": "That is why it is very important that they meet certain quality specifications."
+},
+"td0a3e7c56d": {
+"ex": [
+{
+"es": "El neumático tiene ampollas en el lateral.",
+"en": "The tyre has bulges on the sidewall.",
+"form": "ampollas"
+},
+{
+"es": "Si ves ampollas en un neumático, debes cambiarlo cuanto antes.",
+"en": "If you see bulges on a tyre, you must replace it as soon as possible.",
+"form": "ampollas"
+}
+],
+"simpleEn": "Bumps that appear on the side of the tyre. They are dangerous and mean the tyre must be replaced.",
+"exampleEn": "Watch video. Watch video. They must not have bulges, deformations or splits."
+},
+"t22fe74e2e9": {
+"ex": [
+{
+"es": "Revisa si el neumático tiene roturas.",
+"en": "Check whether the tyre has splits.",
+"form": "roturas"
+},
+{
+"es": "Un cinturón con roturas no protege bien a los ocupantes del vehículo.",
+"en": "A seat belt with splits does not protect the occupants of the vehicle well.",
+"form": "roturas"
+}
+],
+"simpleEn": "Places where the material has broken.",
+"exampleEn": "Watch video. Watch video. They must not have blisters, deformations or splits."
+},
+"t4b06f959c3": {
+"ex": [
+{
+"es": "El neumático tiene grietas en el lateral.",
+"en": "The tyre has cracks on the side.",
+"form": "grietas"
+},
+{
+"es": "Un casco con grietas no protege bien y conviene cambiarlo.",
+"en": "A helmet with cracks does not protect well and should be replaced.",
+"form": "grietas"
+}
+],
+"simpleEn": "Thin open lines on the surface of a part.",
+"exampleEn": "Nor should any of its layers be peeling off, or have exposed cables or cracks."
+},
+"tabaf1dbb8a": {
+"ex": [
+{
+"es": "La banda de rodadura está desgastada.",
+"en": "The tyre tread is worn.",
+"form": "banda de rodadura"
+},
+{
+"es": "Los surcos de la banda de rodadura ayudan a expulsar el agua.",
+"en": "The grooves of the tyre tread help to push out the water.",
+"form": "banda de rodadura"
+}
+],
+"simpleEn": "Part of the tyre that touches the ground and carries the pattern with the grooves.",
+"exampleEn": "The part of the tyre that is in contact with the road is called the tread."
+},
+"t744fd9d675": {
+"ex": [
+{
+"es": "Cada ranura del neumático saca el agua.",
+"en": "Each groove of the tyre drains the water away.",
+"form": "ranura"
+},
+{
+"es": "La profundidad de cada ranura debe ser de al menos 1,6 milímetros.",
+"en": "The depth of each groove must be at least 1.6 millimetres.",
+"form": "ranura"
+}
+],
+"simpleEn": "Long hollow in the tyre tread. It helps drain water and avoid aquaplaning.",
+"exampleEn": "The tread band of passenger cars must have grooves at least 1.6 millimetres deep."
+},
+"t50d27bd56e": {
+"ex": [
+{
+"es": "Las pastillas de freno pueden desgastarse.",
+"en": "Brake pads can wear out.",
+"form": "desgastarse"
+},
+{
+"es": "Los neumáticos suelen desgastarse más rápido si la presión es incorrecta.",
+"en": "Tyres tend to wear out faster if the pressure is incorrect.",
+"form": "desgastarse"
+}
+],
+"simpleEn": "To lose material little by little through use."
+},
+"tc3ecf40986": {
+"ex": [
+{
+"es": "El suelo está mojado hoy.",
+"en": "The ground is wet today.",
+"form": "mojado"
+},
+{
+"es": "Con el asfalto mojado, el coche tarda más en frenar.",
+"en": "With wet tarmac, the car takes longer to brake.",
+"form": "mojado"
+}
+],
+"simpleEn": "Covered in water. With a wet carriageway, grip is lost.",
+"exampleEn": "The vehicle is more likely to skid. The vehicle vibrates more when the ground, because the tyres, is wet."
+},
+"t008f940b87": {
+"ex": [
+{
+"es": "Con lluvia, el coche puede patinar.",
+"en": "In the rain, the car can skid.",
+"form": "patinar"
+},
+{
+"es": "Si frenas de golpe sobre suelo mojado, las ruedas pueden patinar.",
+"en": "If you brake hard on wet ground, the wheels can skid.",
+"form": "patinar"
+}
+],
+"simpleEn": "When the wheels slide on the ground without gripping.",
+"exampleEn": "The vehicle is more likely to skid. The vehicle vibrates more when the ground is wet because the tyres..."
+},
+"tfa925d60bf": {
+"ex": [
+{
+"es": "El suelo está mojado después de llover.",
+"en": "The ground is wet after the rain.",
+"form": "suelo"
+},
+{
+"es": "Con el suelo mojado, la distancia de frenado aumenta bastante.",
+"en": "With a wet road surface, the braking distance increases a lot.",
+"form": "suelo"
+}
+],
+"simpleEn": "The surface on which the vehicle rests.",
+"exampleEn": "The road surface is in poor condition."
+},
+"t277c80152e": {
+"ex": [
+{
+"es": "Hay piedrecillas en el arcén.",
+"en": "There is gravel on the hard shoulder.",
+"form": "piedrecillas"
+},
+{
+"es": "Sobre las piedrecillas sueltas, la adherencia de los neumáticos disminuye mucho.",
+"en": "On loose gravel, the grip of the tyres decreases a lot.",
+"form": "piedrecillas"
+}
+],
+"simpleEn": "Small loose stones on the road. They cause a loss of grip.",
+"exampleEn": "they cannot absorb the small stones and other elements."
+},
+"tefee60e991": {
+"ex": [
+{
+"es": "Llevo una rueda de galleta en el maletero.",
+"en": "I carry a space-saver spare wheel in the boot.",
+"form": "rueda de galleta"
+},
+{
+"es": "Con la rueda de galleta, debes circular despacio y por poco tiempo.",
+"en": "With the space-saver spare wheel, you must drive slowly and only for a short time.",
+"form": "rueda de galleta"
+}
+],
+"simpleEn": "Narrower, smaller spare wheel. It can only be used for a short distance and at low speed.",
+"exampleEn": "It is called a space-saver spare wheel."
+},
+"t1496077f69": {
+"ex": [
+{
+"es": "Hoy hago el equilibrado de las ruedas.",
+"en": "Today I am doing the wheel balancing.",
+"form": "equilibrado de las ruedas"
+},
+{
+"es": "Si el volante vibra, conviene revisar el equilibrado de las ruedas en el taller.",
+"en": "If the steering wheel vibrates, it is advisable to check the wheel balancing at the garage.",
+"form": "equilibrado de las ruedas"
+}
+],
+"simpleEn": "Adjustment of the weight of the wheel. If it is wrong, the steering wheel vibrates and the tyres wear unevenly."
+},
+"t6fab0628d8": {
+"ex": [
+{
+"es": "Mi coche tiene control de tracción.",
+"en": "My car has traction control.",
+"form": "control de tracción"
+},
+{
+"es": "Con lluvia, el control de tracción ayuda a salir sin patinar.",
+"en": "In rain, traction control helps you pull away without skidding.",
+"form": "control de tracción"
+}
+],
+"simpleEn": "A system that stops the driving wheels from spinning when accelerating."
+},
+"t37dd730fef": {
+"ex": [
+{
+"es": "Un golpe brusco puede dañar el coche.",
+"en": "A sudden impact can damage the car.",
+"form": "golpe brusco"
+},
+{
+"es": "El cinturón protege a los ocupantes en caso de golpe brusco.",
+"en": "The seat belt protects the occupants in the event of a sudden impact.",
+"form": "golpe brusco"
+}
+],
+"simpleEn": "A strong, sudden impact, for example against a kerb.",
+"exampleEn": "To protect everyone travelling in a vehicle in the event of a sudden impact or if the vehicle overturns."
+},
+"tca608fbfc7": {
+"ex": [
+{
+"es": "El cinturón no debe quedar flojo.",
+"en": "The seat belt must not be left loose.",
+"form": "flojo"
+},
+{
+"es": "Si el cinturón queda flojo, no protege bien en caso de choque.",
+"en": "If the seat belt is loose, it does not protect well in a crash.",
+"form": "flojo"
+}
+],
+"simpleEn": "Not properly tightened or properly fastened.",
+"exampleEn": "It must not be too loose or too tight, so that you can move easily."
+},
+"tf49bb5b9cd": {
+"ex": [
+{
+"es": "El cinturón debe ir apretado.",
+"en": "The seat belt must be tight.",
+"form": "apretado"
+},
+{
+"es": "Lleva el casco bien apretado para que no se mueva en una caída.",
+"en": "Wear the helmet fastened tightly so that it does not move in a fall.",
+"form": "apretado"
+}
+],
+"simpleEn": "Held firmly, with no slack.",
+"exampleEn": "It should be neither too loose nor too tight so that you can move easily."
+},
+"t8718f6adff": {
+"ex": [
+{
+"es": "La cinta del cinturón debe estar plana.",
+"en": "The seat belt strap must lie flat.",
+"form": "cinta"
+},
+{
+"es": "Si la cinta se retuerce, el cinturón no protege bien al pasajero.",
+"en": "If the strap gets twisted, the belt does not protect the passenger well.",
+"form": "cinta"
+}
+],
+"simpleEn": "Fabric band of the seat belt.",
+"exampleEn": "Safety devices in the vehicle Strap It must pass over the collarbone, thoracic between the shoulder and the neck, and go down the centre of the chest."
+},
+"t658dc04ba2": {
+"ex": [
+{
+"es": "El cinturón no debe ir retorcido.",
+"en": "The seat belt must not be twisted.",
+"form": "retorcido"
+},
+{
+"es": "Antes de arrancar, comprueba que el cinturón de seguridad no está retorcido.",
+"en": "Before setting off, check that the seat belt is not twisted.",
+"form": "retorcido"
+}
+],
+"simpleEn": "Folded over on itself. The seat belt must not be twisted.",
+"exampleEn": "Check that it is not caught or twisted in any of its parts."
+},
+"t6a1d134306": {
+"ex": [
+{
+"es": "Pisa el pedal de embrague a fondo.",
+"en": "Press the clutch pedal all the way down.",
+"form": "pedal de embrague"
+},
+{
+"es": "Para cambiar de marcha, el conductor pisa el pedal de embrague.",
+"en": "To change gear, the driver presses the clutch pedal.",
+"form": "pedal de embrague"
+}
+],
+"simpleEn": "The pedal on the left. It is used to disconnect the engine from the wheels when changing gear.",
+"exampleEn": "Vehicle elements and rules for using them. Clutch pedal. It is a mechanism that allows the gearbox to choose the speed you want to use and connect it to the engine."
+},
+"t576a495205": {
+"ex": [
+{
+"es": "La caja de cambios está averiada.",
+"en": "The gearbox is broken.",
+"form": "caja de cambios"
+},
+{
+"es": "Con la caja de cambios manual, debes pisar el embrague para cambiar de marcha.",
+"en": "With a manual gearbox, you must press the clutch to change gear.",
+"form": "caja de cambios"
+}
+],
+"simpleEn": "The part that lets you choose the gear and pass the engine's power to the wheels.",
+"exampleEn": "Vehicle elements and rules for using them. Clutch pedal: a mechanism that allows the gearbox to choose the speed you want to use and connect it with the engine."
+},
+"td9ccfa2260": {
+"ex": [
+{
+"es": "Al aparcar, pongo el freno de mano.",
+"en": "When parking, I put on the handbrake.",
+"form": "freno de mano"
+},
+{
+"es": "Si aparcas en una cuesta, debes dejar puesto el freno de mano.",
+"en": "If you park on a slope, you must leave the handbrake on.",
+"form": "freno de mano"
+}
+],
+"simpleEn": "A brake that keeps the vehicle stationary when it is parked.",
+"exampleEn": "If you cannot downshift, gently pull the handbrake lever."
+},
+"t0cafb56439": {
+"ex": [
+{
+"es": "Enciende el limpiaparabrisas si llueve.",
+"en": "Switch on the windscreen wiper if it rains.",
+"form": "limpiaparabrisas"
+},
+{
+"es": "No uses el limpiaparabrisas en seco porque puede rayar el cristal.",
+"en": "Do not use the windscreen wiper on a dry screen because it can scratch the glass.",
+"form": "limpiaparabrisas"
+}
+],
+"simpleEn": "Arm with a rubber blade that wipes water off the windscreen. It must not be used on a dry screen.",
+"exampleEn": "Windscreen wiper, windscreen washer, heated rear window, rear-view mirror. Windscreen wiper: keeps the front glass of the vehicle clean."
+},
+"t1dce2d5b2b": {
+"ex": [
+{
+"es": "El lavaparabrisas limpia el cristal delantero.",
+"en": "The windscreen washer cleans the front glass.",
+"form": "lavaparabrisas"
+},
+{
+"es": "Con lluvia o barro, usa el lavaparabrisas para ver mejor la carretera.",
+"en": "In rain or mud, use the windscreen washer to see the road better.",
+"form": "lavaparabrisas"
+}
+],
+"simpleEn": "System that sprays liquid onto the windscreen to clean it.",
+"exampleEn": "Windscreen wiper Windscreen washer Heated rear window Rear-view mirror Windscreen wiper Keeps the vehicle's front glass clean."
+},
+"t825d1c33bd": {
+"ex": [
+{
+"es": "Regula los retrovisores antes de salir.",
+"en": "Adjust the mirrors before setting off.",
+"form": "retrovisores"
+},
+{
+"es": "Debes mirar los retrovisores con frecuencia para controlar el tráfico de atrás.",
+"en": "You must check the mirrors often to keep track of the traffic behind.",
+"form": "retrovisores"
+}
+],
+"simpleEn": "Mirrors that let you see what is happening behind and to the sides. They are adjusted with the vehicle stationary.",
+"exampleEn": "Mirrors: mirrors that allow the driver to see better what is happening at the sides and behind the vehicle."
+},
+"tfebf818a64": {
+"ex": [
+{
+"es": "Lleva los codos pegados al cuerpo.",
+"en": "Keep your elbows close to your body.",
+"form": "codos"
+},
+{
+"es": "Al conducir, mantén los codos cerca del cuerpo para tener más control.",
+"en": "When driving, keep your elbows close to your body to have more control.",
+"form": "codos"
+}
+],
+"simpleEn": "The joint that connects the upper arm with the forearm.",
+"exampleEn": "Keeping your elbows tucked in."
+},
+"t1ebfa77be4": {
+"ex": [
+{
+"es": "Conduce sin llevar los brazos estirados.",
+"en": "Drive without keeping your arms stretched out.",
+"form": "estirados"
+},
+{
+"es": "Los brazos no deben ir estirados del todo al agarrar el volante.",
+"en": "Your arms should not be fully stretched when gripping the steering wheel.",
+"form": "estirados"
+}
+],
+"simpleEn": "Fully extended, not bent. Your arms should not be fully stretched out at the steering wheel.",
+"exampleEn": "■ Having your arms completely stretched out."
+},
+"te0756d310b": {
+"ex": [
+{
+"es": "Para salir del garaje, uso la marcha atrás.",
+"en": "To leave the garage, I use reverse.",
+"form": "marcha atrás"
+},
+{
+"es": "La marcha atrás solo se usa como maniobra complementaria y en tramos cortos.",
+"en": "Reversing is only used as a complementary manoeuvre and over short stretches.",
+"form": "marcha atrás"
+}
+],
+"simpleEn": "Movement of the vehicle backwards. As a complementary manoeuvre it must not exceed 15 metres.",
+"exampleEn": "Vehicle elements and rules for using them. Watch video. Reversing camera and 360-degree camera. The reversing camera is located at the back of the vehicle."
+},
+"tad3c38b8e2": {
+"ex": [
+{
+"es": "Mi coche lleva asistente de aparcamiento.",
+"en": "My car has a parking assistant.",
+"form": "asistente de aparcamiento"
+},
+{
+"es": "El asistente de aparcamiento avisa de los obstáculos cuando maniobras despacio.",
+"en": "The parking assistant warns of obstacles when you manoeuvre slowly.",
+"form": "asistente de aparcamiento"
+}
+],
+"simpleEn": "System that helps you park by warning of obstacles or by turning the steering wheel by itself.",
+"exampleEn": "Parking assistant: system to help the driver to park or to leave the parking space."
+},
+"t40b5c3808f": {
+"ex": [
+{
+"es": "Enciende la luz de corto alcance de noche.",
+"en": "Switch on the dipped headlights at night.",
+"form": "luz de corto alcance"
+},
+{
+"es": "En los túneles, el conductor debe llevar la luz de corto alcance encendida.",
+"en": "In tunnels, the driver must have the dipped headlights on.",
+"form": "luz de corto alcance"
+}
+],
+"simpleEn": "Light that lights the road without dazzling others. It is mandatory at night, in tunnels and underpasses.",
+"exampleEn": "Dipped headlight or low beam 2."
+},
+"t5a941f24f0": {
+"ex": [
+{
+"es": "Mi coche lleva una luz de posición roja.",
+"en": "My car has a red position light.",
+"form": "luz de posición"
+},
+{
+"es": "La luz de posición delantera es blanca e indica la anchura del vehículo.",
+"en": "The front position light is white and shows the width of the vehicle.",
+"form": "luz de posición"
+}
+],
+"simpleEn": "Lights that show the presence and width of the vehicle: white at the front and red at the rear.",
+"exampleEn": "Front position light. 1."
+},
+"t585aa98a22": {
+"ex": [
+{
+"es": "Apaga la luz de largo alcance aquí.",
+"en": "Switch off the main beam here.",
+"form": "luz de largo alcance"
+},
+{
+"es": "Debes quitar la luz de largo alcance si viene otro coche.",
+"en": "You must switch off the main beam if another car is coming.",
+"form": "luz de largo alcance"
+}
+],
+"simpleEn": "A light that shines much further. It can only be used if it does not dazzle anyone."
+},
+"td189465265": {
+"ex": [
+{
+"es": "Con niebla, uso la luz antiniebla.",
+"en": "In fog, I use the fog light.",
+"form": "luz antiniebla"
+},
+{
+"es": "La luz antiniebla trasera se usa solo con niebla densa o lluvia intensa.",
+"en": "The rear fog light is used only in dense fog or heavy rain.",
+"form": "luz antiniebla"
+}
+],
+"simpleEn": "A special light for seeing in fog. The front one is optional; the rear one is only used in dense fog, very heavy rain or heavy snowfall.",
+"exampleEn": "Rear fog light 4."
+},
+"t2d2005dec8": {
+"ex": [
+{
+"es": "Las luces de gálibo indican la anchura.",
+"en": "The clearance lights show the width.",
+"form": "gálibo"
+},
+{
+"es": "Los vehículos de más de 2,10 metros de ancho deben llevar luces de gálibo.",
+"en": "Vehicles more than 2.10 metres wide must have clearance lights.",
+"form": "gálibo"
+}
+],
+"simpleEn": "The maximum width or height of a vehicle. The clearance light marks the width and is compulsory on vehicles over 2.10 m.",
+"exampleEn": "Clearance lights: they serve to clearly indicate the total width of the vehicle."
+},
+"t4d6d146f84": {
+"ex": [
+{
+"es": "La bicicleta lleva un catadióptrico rojo.",
+"en": "The bicycle has a red reflector.",
+"form": "catadióptrico"
+},
+{
+"es": "De noche, el catadióptrico refleja la luz de los faros de otros vehículos.",
+"en": "At night, the reflector reflects the light from the headlights of other vehicles.",
+"form": "catadióptrico"
+}
+],
+"simpleEn": "Part that gives off no light of its own: it only sends back the light that reaches it. White at the front, yellow at the sides and red at the rear.",
+"exampleEn": "See video. Reflector: it is a device that reflects the external light of other vehicles."
+},
+"t3ad7e5389f": {
+"ex": [
+{
+"es": "La luz de frenado es roja.",
+"en": "The brake light is red.",
+"form": "luz de frenado"
+},
+{
+"es": "Si falla la luz de frenado, los de atrás no ven que frenas.",
+"en": "If the brake light fails, those behind do not see that you are braking.",
+"form": "luz de frenado"
+}
+],
+"simpleEn": "Red light at the back that comes on when the service brake is pressed.",
+"exampleEn": "Vehicle lighting system Brake light Indicates that the vehicle is braking."
+},
+"tfbb8e2885a": {
+"ex": [
+{
+"es": "Se enciende la luz de marcha atrás.",
+"en": "The reversing light comes on.",
+"form": "luz de marcha atrás"
+},
+{
+"es": "La luz de marcha atrás es blanca y avisa a los demás conductores.",
+"en": "The reversing light is white and warns the other drivers.",
+"form": "luz de marcha atrás"
+}
+],
+"simpleEn": "A white light that warns that the vehicle is going to move backwards.",
+"exampleEn": "Vehicle lighting system. Reversing light: it lights up the road from the back of the vehicle to warn that the vehicle is going to move backwards."
+},
+"t382ad881a2": {
+"ex": [
+{
+"es": "El agente muestra una bandera roja.",
+"en": "The officer shows a red flag.",
+"form": "bandera"
+},
+{
+"es": "Si ves una bandera roja, los vehículos no pueden pasar por esa carretera.",
+"en": "If you see a red flag, vehicles cannot pass along that road.",
+"form": "bandera"
+}
+],
+"simpleEn": "A coloured cloth used by an officer to regulate traffic: red = carriageway closed, green = open, yellow = take extreme care.",
+"exampleEn": "Signals from a vehicle. Red flag. Vehicles cannot drive along that road."
+},
+"t5d312af89f": {
+"ex": [
+{
+"es": "Las señales de balizamiento marcan las obras.",
+"en": "The delineation devices mark the roadworks.",
+"form": "señales de balizamiento"
+},
+{
+"es": "Respeta las señales de balizamiento porque avisan de obras o peligros en la vía.",
+"en": "Respect the delineation devices because they warn of roadworks or hazards on the road.",
+"form": "señales de balizamiento"
+}
+],
+"simpleEn": "Elements such as cones, panels, bollards or barriers that channel traffic or warn of an obstacle.",
+"exampleEn": "Delineation devices: lights, signs and devices to make roadworks stand out."
+},
+"t3d2a289f34": {
+"ex": [
+{
+"es": "Con luz roja fija, el conductor se detiene.",
+"en": "With a steady red light, the driver stops.",
+"form": "luz roja fija"
+},
+{
+"es": "Ante una luz roja fija, los conductores deben parar en la línea.",
+"en": "At a steady red light, drivers must stop at the line.",
+"form": "luz roja fija"
+}
+],
+"simpleEn": "A traffic-light signal that forbids passing.",
+"exampleEn": "Steady red light. Yellow lights, steady or flashing: they forbid passing through the space between the lights."
+},
+"t01051165fc": {
+"ex": [
+{
+"es": "Pon el intermitente antes de girar.",
+"en": "Put the indicator on before turning.",
+"form": "intermitente"
+},
+{
+"es": "Debes avisar con el intermitente antes de cambiar de carril en la autovía.",
+"en": "You must signal with the indicator before changing lanes on the dual carriageway.",
+"form": "intermitente"
+}
+],
+"simpleEn": "Light that switches on and off again and again. Indicators are amber in colour and warn of turns and lateral movements.",
+"exampleEn": "Steady red light. Yellow lights, steady or flashing: they forbid passage through the space between the lights."
+},
+"ta82b0baa83": {
+"ex": [
+{
+"es": "Sigue la flecha para salir de aquí.",
+"en": "Follow the arrow to get out of here.",
+"form": "flecha"
+},
+{
+"es": "En el semáforo, una flecha verde permite girar solo hacia ese lado.",
+"en": "At the traffic light, a green arrow allows turning only towards that side.",
+"form": "flecha"
+}
+],
+"simpleEn": "Pointed-shaped sign that indicates a direction. At a traffic light, it limits the meaning of the light to the movement it shows.",
+"exampleEn": "Traffic signs Black arrow The vehicle can only go to the side indicated by the arrow."
+},
+"t5c3972ca3d": {
+"ex": [
+{
+"es": "En el semáforo veo un aspa roja.",
+"en": "I see a red cross on the signal.",
+"form": "aspa"
+},
+{
+"es": "Si el semáforo del carril muestra un aspa roja, no puedes ocupar ese carril.",
+"en": "If the lane signal shows a red cross, you cannot use that lane.",
+"form": "aspa"
+}
+],
+"simpleEn": "A red cross-shaped signal on a lane signal. It forbids using that lane.",
+"exampleEn": "Meaning of its lights. A red light in the shape of a cross: that lane may not be used."
+},
+"t8dc4a321fc": {
+"ex": [
+{
+"es": "Hay que obedecer las señales.",
+"en": "You have to obey the signs.",
+"form": "obedecer"
+},
+{
+"es": "Todos los conductores y peatones deben obedecer las señales de circulación.",
+"en": "All drivers and pedestrians must obey traffic signs.",
+"form": "obedecer"
+}
+],
+"simpleEn": "To do what a sign, an officer or a rule orders.",
+"exampleEn": "All drivers and pedestrians must obey the instructions of traffic signs."
+},
+"taab76853bf": {
+"ex": [
+{
+"es": "Los coches circulan por la calzada.",
+"en": "Cars drive along the carriageway.",
+"form": "calzada"
+},
+{
+"es": "Los peatones no deben caminar por la calzada si hay acera.",
+"en": "Pedestrians must not walk on the carriageway if there is a pavement.",
+"form": "calzada"
+}
+],
+"simpleEn": "The part of the road on which vehicles travel. It does not include the hard shoulder or the pavement."
+},
+"td46df91137": {
+"ex": [
+{
+"es": "El tren cruza el paso a nivel.",
+"en": "The train crosses the level crossing.",
+"form": "paso a nivel"
+},
+{
+"es": "Antes de un paso a nivel, debes reducir la velocidad y extremar la atención.",
+"en": "Before a level crossing, you must reduce speed and be extra attentive.",
+"form": "paso a nivel"
+}
+],
+"simpleEn": "A place where the road crosses a railway line at the same level.",
+"exampleEn": "Flashing lights. They are placed before a level crossing or a bridge."
+},
+"t47c4987b3d": {
+"ex": [
+{
+"es": "Este puente es más estrecho.",
+"en": "This bridge is narrower.",
+"form": "más estrecho"
+},
+{
+"es": "En un túnel más estrecho debes reducir la velocidad y circular con cuidado.",
+"en": "In a narrower tunnel you must reduce your speed and drive carefully.",
+"form": "más estrecho"
+}
+],
+"simpleEn": "That has less width.",
+"exampleEn": "P-17 The carriageway becomes narrower."
+},
+"ta6b5930791": {
+"ex": [
+{
+"es": "Con lluvia, la moto puede resbalar.",
+"en": "In the rain, the motorcycle can slip.",
+"form": "resbalar"
+},
+{
+"es": "Las líneas pintadas de la calzada pueden resbalar cuando el suelo está mojado.",
+"en": "The painted lines on the carriageway can be slippery when the ground is wet.",
+"form": "resbalar"
+}
+],
+"simpleEn": "To slide without gripping on a surface.",
+"exampleEn": "Motorcycle drivers must pay special attention to the road lines when it rains because they can slip on them."
+},
+"t15e48ea1f4": {
+"ex": [
+{
+"es": "El muelle de la suspensión absorbe golpes.",
+"en": "The suspension spring absorbs bumps.",
+"form": "muelle"
+},
+{
+"es": "Si un muelle de la suspensión está roto, el coche pierde estabilidad.",
+"en": "If a suspension spring is broken, the car loses stability.",
+"form": "muelle"
+}
+],
+"simpleEn": "A spiral metal part that absorbs shocks in the suspension. Outside the vehicle, a muelle is also a place in a port.",
+"exampleEn": "P-9a and P-10a: there is a level crossing, opening bridge or quay about 300 metres ahead."
+},
+"t4e99fc4798": {
+"ex": [
+{
+"es": "La calzada está deslizante por el hielo.",
+"en": "The carriageway is slippery because of the ice.",
+"form": "deslizante"
+},
+{
+"es": "Con la calzada deslizante, debes reducir la velocidad y frenar suavemente.",
+"en": "With a slippery carriageway, you must reduce your speed and brake gently.",
+"form": "deslizante"
+}
+],
+"simpleEn": "A surface on which the wheels slip easily.",
+"exampleEn": "P-34. A section of the carriageway is very slippery because of ice or snow."
+},
+"tb7912b1441": {
+"ex": [
+{
+"es": "Debes ceder el paso al peatón.",
+"en": "You must give way to the pedestrian.",
+"form": "ceder el paso"
+},
+{
+"es": "En la glorieta, debes ceder el paso a los vehículos que ya circulan.",
+"en": "At the roundabout, you must give way to the vehicles already circulating.",
+"form": "ceder el paso"
+}
+],
+"simpleEn": "To let another road user go first, without forcing them to brake or change direction.",
+"exampleEn": "One or two yellow lights. They oblige you to give way to vehicles coming from the right and from the left."
+},
+"t5fc99f40f9": {
+"ex": [
+{
+"es": "Paramos en el puesto de peaje.",
+"en": "We stop at the toll booth.",
+"form": "puesto de peaje"
+},
+{
+"es": "Al llegar al puesto de peaje, reduce la velocidad y prepara el pago.",
+"en": "On reaching the toll booth, reduce your speed and get the payment ready.",
+"form": "puesto de peaje"
+}
+],
+"simpleEn": "A place where you pay to use a motorway.",
+"exampleEn": "For example, a toll booth on the motorway or a police post."
+},
+"t3f75fa9615": {
+"ex": [
+{
+"es": "Este camión es más ancho.",
+"en": "This lorry is wider.",
+"form": "más ancho"
+},
+{
+"es": "Un vehículo más ancho que el carril necesita autorización especial para circular.",
+"en": "A vehicle wider than the lane needs special authorisation to travel.",
+"form": "más ancho"
+}
+],
+"simpleEn": "That has more width.",
+"exampleEn": "R-204 No entry for vehicles that are wider than the measurement shown on the sign."
+},
+"td7efbf71f9": {
+"ex": [
+{
+"es": "Voy a adelantar al camión lento.",
+"en": "I am going to overtake the slow lorry.",
+"form": "adelantar"
+},
+{
+"es": "Para adelantar con seguridad, comprueba que no viene ningún coche de frente.",
+"en": "To overtake safely, check that no car is coming towards you.",
+"form": "adelantar"
+}
+],
+"simpleEn": "To pass another vehicle that is moving. Normally done on the left.",
+"exampleEn": "They have no priority to pass or overtake."
+},
+"tdc4a1a6ef6": {
+"ex": [
+{
+"es": "No aparques delante de un vado.",
+"en": "Do not park in front of a dropped kerb.",
+"form": "vado"
+},
+{
+"es": "Está prohibido estacionar delante de un vado señalizado porque impide la entrada de vehículos.",
+"en": "It is forbidden to park in front of a signposted dropped kerb because it blocks vehicles from entering.",
+"form": "vado"
+}
+],
+"simpleEn": "A vehicle entrance that crosses the pavement. Parking in front of a signposted vado is forbidden.",
+"exampleEn": "R-308e: No parking in front of a vehicle entrance."
+},
+"t73fb7c4444": {
+"ex": [
+{
+"es": "Llevo cadenas para la nieve en el maletero.",
+"en": "I carry snow chains in the boot.",
+"form": "cadenas para la nieve"
+},
+{
+"es": "En la montaña, puede ser obligatorio poner cadenas para la nieve.",
+"en": "In the mountains, it may be compulsory to fit snow chains.",
+"form": "cadenas para la nieve"
+}
+],
+"simpleEn": "Chains that are fitted to the wheels to grip on snow or ice.",
+"exampleEn": "R-412. Obligation to fit snow chains to the vehicle in order to continue driving."
+},
+"t5746e1f5c7": {
+"ex": [
+{
+"es": "La velocidad aconsejada aparece en un panel.",
+"en": "The advisory speed appears on a panel.",
+"form": "aconsejada"
+},
+{
+"es": "En la curva, es mejor respetar la velocidad aconsejada que indica el panel azul.",
+"en": "On the bend, it is best to respect the advisory speed shown on the blue panel.",
+"form": "aconsejada"
+}
+],
+"simpleEn": "Recommended, but not compulsory. The advisory speed is shown on a square blue panel.",
+"exampleEn": "S-7 Maximum advisory speed."
+},
+"t054c14c221": {
+"ex": [
+{
+"es": "Esta calzada de único sentido es muy estrecha.",
+"en": "This one-way carriageway is very narrow.",
+"form": "calzada de único sentido"
+},
+{
+"es": "En una calzada de único sentido, todos los vehículos circulan en la misma dirección.",
+"en": "On a one-way carriageway, all vehicles travel in the same direction.",
+"form": "calzada de único sentido"
+}
+],
+"simpleEn": "A carriageway on which you can only travel in one direction.",
+"exampleEn": "Traffic signs, S-11 One-way carriageway."
+},
+"t49ddd2635b": {
+"ex": [
+{
+"es": "Este tramo de carretera tiene curvas.",
+"en": "This stretch of road has bends.",
+"form": "tramo"
+},
+{
+"es": "En un tramo con obras, debes respetar el límite de velocidad señalizado.",
+"en": "On a section with roadworks, you must respect the signposted speed limit.",
+"form": "tramo"
+}
+],
+"simpleEn": "Part of a road between two points.",
+"exampleEn": "P-31 There is heavy traffic on a stretch of the road."
+},
+"t5eeadc6413": {
+"ex": [
+{
+"es": "Este puerto de montaña tiene muchas curvas.",
+"en": "This mountain pass has many bends.",
+"form": "puerto de montaña"
+},
+{
+"es": "En invierno, el puerto de montaña puede cerrarse por la nieve.",
+"en": "In winter, the mountain pass can be closed because of snow.",
+"form": "puerto de montaña"
+}
+],
+"simpleEn": "Stretch of road that climbs and descends a mountain, with many bends and slopes.",
+"exampleEn": "For example, it does not cover repairing the door of a garage that a driver breaks when entering his brother's house."
+},
+"t3ea9fc0bfd": {
+"ex": [
+{
+"es": "Voy a cambiar de sentido aquí.",
+"en": "I am going to turn round here.",
+"form": "cambiar de sentido"
+},
+{
+"es": "En una autovía no puedes cambiar de sentido fuera de los lugares habilitados.",
+"en": "On a dual carriageway you cannot turn round outside the designated places.",
+"form": "cambiar de sentido"
+}
+],
+"simpleEn": "A manoeuvre to start travelling in the opposite direction. It is forbidden on motorways and dual carriageways except in designated places.",
+"exampleEn": "R-303: No left turn and no U-turn."
+},
+"t490babda4b": {
+"ex": [
+{
+"es": "Hay un puesto de socorro cerca.",
+"en": "There is a first-aid post nearby.",
+"form": "puesto de socorro"
+},
+{
+"es": "Una señal azul indica dónde está el puesto de socorro más cercano.",
+"en": "A blue sign shows where the nearest first-aid post is.",
+"form": "puesto de socorro"
+}
+],
+"simpleEn": "A signposted place where you can get medical help.",
+"exampleEn": "Signs that give information about services. S-100. First-aid post where emergency treatment can be given."
+},
+"t5845843087": {
+"ex": [
+{
+"es": "No debes atravesar una línea continua.",
+"en": "You must not cross a solid line.",
+"form": "atravesar"
+},
+{
+"es": "El peatón espera para atravesar la calle cuando el semáforo está en verde.",
+"en": "The pedestrian waits to cross the street when the light is green.",
+"form": "atravesar"
+}
+],
+"simpleEn": "To go from one side of something to the other.",
+"exampleEn": "Road lines and markings. White lines and markings. Solid line. This line prohibits drivers from: ■ Crossing the line."
+},
+"t3df04e4f84": {
+"ex": [
+{
+"es": "La plataforma de la carretera incluye los arcenes.",
+"en": "The platform of the road includes the hard shoulders.",
+"form": "plataforma"
+},
+{
+"es": "Una obra puede reducir la plataforma de la carretera durante varios meses.",
+"en": "Roadworks can reduce the platform of the road for several months.",
+"form": "plataforma"
+}
+],
+"simpleEn": "The area of the road formed by the carriageway and the hard shoulders together.",
+"exampleEn": "Watch video. Trailer: a platform with wheels that is hitched to a motor vehicle, by means of an axle, to carry loads."
+},
+"tccf0a1aee1": {
+"ex": [
+{
+"es": "Circula por el carril derecho.",
+"en": "Drive in the right-hand lane.",
+"form": "carril"
+},
+{
+"es": "Para adelantar, debes cambiar al carril izquierdo si hay espacio suficiente.",
+"en": "To overtake, you must move into the left-hand lane if there is enough space.",
+"form": "carril"
+}
+],
+"simpleEn": "Longitudinal strip of the carriageway, wide enough for one line of vehicles.",
+"exampleEn": "Leaving the road and entering the opposite lane because of paying attention to the conversation."
+},
+"t338092be9e": {
+"ex": [
+{
+"es": "Hay un cambio de rasante cerca.",
+"en": "There is a crest in the road nearby.",
+"form": "rasante"
+},
+{
+"es": "No adelantes en un cambio de rasante porque no ves lo que viene.",
+"en": "Do not overtake at a brow of a hill because you cannot see what is coming.",
+"form": "rasante"
+}
+],
+"simpleEn": "Line the road follows when going up or down. At a change of gradient you cannot see what is on the other side.",
+"exampleEn": "The road Gradient It is the slope of the road."
+},
+"tb3d9c24091": {
+"ex": [
+{
+"es": "En la autovía hay una mediana verde.",
+"en": "On the dual carriageway there is a green central reservation.",
+"form": "mediana"
+},
+{
+"es": "Nunca debes circular por la mediana, ni siquiera para adelantar a otro coche.",
+"en": "You must never drive on the central reservation, not even to overtake another car.",
+"form": "mediana"
+}
+],
+"simpleEn": "A strip of land that separates the two carriageways of opposite directions and is not for driving on.",
+"exampleEn": "The road. Central reservation: space between two separate platforms on which vehicles do not travel."
+},
+"t9e4f74fce4": {
+"ex": [
+{
+"es": "Veo la zona de frenado de emergencia.",
+"en": "I can see the runaway vehicle escape ramp.",
+"form": "zona de frenado de emergencia"
+},
+{
+"es": "El camión sin frenos entra en la zona de frenado de emergencia para parar.",
+"en": "The lorry with no brakes enters the runaway vehicle escape ramp in order to stop.",
+"form": "zona de frenado de emergencia"
+}
+],
+"simpleEn": "An area prepared beside the road, usually on a downhill stretch, so that a vehicle that has lost its brakes can stop.",
+"exampleEn": "Emergency braking area. A part of the road prepared for vehicles whose brakes fail to stop."
+},
+"tb843f8b0e6": {
+"ex": [
+{
+"es": "Hay un apartadero junto a la calzada.",
+"en": "There is a lay-by next to the carriageway.",
+"form": "apartadero"
+},
+{
+"es": "El conductor puede parar en el apartadero para dejar pasar a otros vehículos.",
+"en": "The driver can stop in the lay-by to let other vehicles pass.",
+"form": "apartadero"
+}
+],
+"simpleEn": "A widened area beside the carriageway where a vehicle can pull aside and stop safely.",
+"exampleEn": "Lay-by: a part of the carriageway that widens so that vehicles that need to can stop without affecting the other vehicles using that carriageway."
+},
+"t2b06dbc3c3": {
+"ex": [
+{
+"es": "El peatón espera en la isleta.",
+"en": "The pedestrian waits on the traffic island.",
+"form": "isleta"
+},
+{
+"es": "Los coches deben rodear la isleta por el lado marcado en la calzada.",
+"en": "Cars must go round the traffic island on the side marked on the carriageway.",
+"form": "isleta"
+}
+],
+"simpleEn": "A raised or painted area within the carriageway that separates streams of traffic or protects pedestrians.",
+"exampleEn": "The road. Island: an area of the carriageway, slightly raised or painted, that serves to guide traffic."
+},
+"t9b1d52a213": {
+"ex": [
+{
+"es": "No debes estacionar sobre el cebreado.",
+"en": "You must not park on the hatched marking.",
+"form": "cebreado"
+},
+{
+"es": "Las franjas oblicuas del cebreado indican una zona donde no debes circular.",
+"en": "The diagonal stripes of the hatched marking show an area where you must not drive.",
+"form": "cebreado"
+}
+],
+"simpleEn": "Road marking painted with diagonal stripes. It shows an area where you must not drive or park.",
+"exampleEn": "The parallel white lines that form the traffic island are called hatching."
+},
+"t528f7a8a45": {
+"ex": [
+{
+"es": "Los coches no entran en la zona peatonal.",
+"en": "Cars do not enter the pedestrian zone.",
+"form": "zona peatonal"
+},
+{
+"es": "Los vehículos no pueden aparcar en la zona peatonal del centro de la ciudad.",
+"en": "Vehicles cannot park in the pedestrian zone in the city centre.",
+"form": "zona peatonal"
+}
+],
+"simpleEn": "Part of the road reserved for pedestrians.",
+"exampleEn": "The road Pedestrian zone Part of the road reserved for the movement of pedestrians."
+},
+"t5261a35e4f": {
+"ex": [
+{
+"es": "Salimos del poblado por la carretera.",
+"en": "We leave the built-up area along the road.",
+"form": "poblado"
+},
+{
+"es": "Dentro del poblado, la velocidad máxima suele ser menor que en carretera.",
+"en": "Inside the built-up area, the maximum speed is usually lower than on the open road.",
+"form": "poblado"
+}
+],
+"simpleEn": "An area with buildings where entrances and exits are marked with built-up area entry and exit signs. Inside it, speed limits and many rules change.",
+"exampleEn": "Built-up area: spaces where there are buildings."
+},
+"td88f79bee6": {
+"ex": [
+{
+"es": "Los coches circulan en sentido contrario.",
+"en": "The cars travel in the opposite direction.",
+"form": "sentido"
+},
+{
+"es": "Nunca debes circular en sentido contrario por una autovía.",
+"en": "You must never drive in the wrong direction on a dual carriageway.",
+"form": "sentido"
+}
+],
+"simpleEn": "The direction in which vehicles travel along a carriageway or a lane.",
+"exampleEn": "The driver's state. Losing concentration or having senseless thoughts."
+},
+"tf83492bc35": {
+"ex": [
+{
+"es": "No debes entorpecer el tráfico.",
+"en": "You must not obstruct the traffic.",
+"form": "entorpecer"
+},
+{
+"es": "Parar en medio de la calzada puede entorpecer la circulación de los demás.",
+"en": "Stopping in the middle of the carriageway can hinder the traffic of others.",
+"form": "entorpecer"
+}
+],
+"simpleEn": "To bother others or make it harder for them to pass."
+},
+"t323348206a": {
+"ex": [
+{
+"es": "Hago una maniobra para aparcar el coche.",
+"en": "I make a manoeuvre to park the car.",
+"form": "maniobra"
+},
+{
+"es": "Antes de cada maniobra, debes mirar los retrovisores y señalizar con el intermitente.",
+"en": "Before every manoeuvre, you must check the mirrors and signal with the indicator.",
+"form": "maniobra"
+}
+],
+"simpleEn": "A movement or action you make when driving a vehicle.",
+"exampleEn": "The driver must pay close attention to make sure those movements can be done safely, and can stop the manoeuvre at any moment."
+},
+"t608946a409": {
+"ex": [
+{
+"es": "Al acercarse al cruce, reduce la velocidad.",
+"en": "When approaching the junction, reduce your speed.",
+"form": "acercarse"
+},
+{
+"es": "Es peligroso acercarse demasiado al vehículo que va delante.",
+"en": "It is dangerous to get too close to the vehicle in front.",
+"form": "acercarse"
+}
+],
+"simpleEn": "To go towards something until you are near."
+},
+"t1f3e3eebad": {
+"ex": [
+{
+"es": "Cuidado con los bordillos al aparcar.",
+"en": "Be careful with the kerbs when parking.",
+"form": "bordillos"
+},
+{
+"es": "Al aparcar en la ciudad, evita rozar las ruedas con los bordillos.",
+"en": "When parking in town, avoid scraping the wheels against the kerbs.",
+"form": "bordillos"
+}
+],
+"simpleEn": "Stone or cement edge that separates the pavement from the carriageway.",
+"exampleEn": "■ Some kerbs are too high."
+},
+"t30844f2ea3": {
+"ex": [
+{
+"es": "Con lluvia, la distancia de detención aumenta.",
+"en": "In the rain, the stopping distance increases.",
+"form": "distancia de detención"
+},
+{
+"es": "A más velocidad, mayor es la distancia de detención del vehículo.",
+"en": "The higher the speed, the greater the vehicle's stopping distance.",
+"form": "distancia de detención"
+}
+],
+"simpleEn": "The sum of the reaction distance plus the braking distance.",
+"exampleEn": "Types of distance: reaction distance, braking distance, stopping distance, lateral clearance, safety distance. 243"
+},
+"t884473cb1b": {
+"ex": [
+{
+"es": "Evita el frenado brusco en la carretera.",
+"en": "Avoid harsh braking on the road.",
+"form": "frenado brusco"
+},
+{
+"es": "Mantén la distancia de seguridad por si hay un frenado brusco.",
+"en": "Keep a safe distance in case there is sudden braking.",
+"form": "frenado brusco"
+}
+],
+"simpleEn": "To brake suddenly and with great force.",
+"exampleEn": "Watch video. Safety distance. The minimum space you must leave from the vehicle in front so as not to crash in the event of sudden and unexpected braking."
+},
+"tcdd86d1871": {
+"ex": [
+{
+"es": "Está prohibido sobrepasar el límite de velocidad.",
+"en": "It is prohibited to exceed the speed limit.",
+"form": "sobrepasar"
+},
+{
+"es": "Para sobrepasar a otro vehículo más lento, debes hacerlo con seguridad.",
+"en": "To pass another, slower vehicle, you must do so safely.",
+"form": "sobrepasar"
+}
+],
+"simpleEn": "To go past the front of something or to exceed a limit.",
+"exampleEn": "Watch video. Overtaking other vehicles. Overtaking is the manoeuvre of passing other vehicles that are travelling more slowly."
+},
+"t191dc0965a": {
+"ex": [
+{
+"es": "Un adelantamiento mal hecho es peligroso.",
+"en": "A badly done overtaking manoeuvre is dangerous.",
+"form": "mal hecho"
+},
+{
+"es": "Un giro mal hecho puede provocar un accidente en la intersección.",
+"en": "A badly done turn can cause an accident at the junction.",
+"form": "mal hecho"
+}
+],
+"simpleEn": "Done in an incorrect way.",
+"exampleEn": "However, insurance does not cover damage to another person if it is that person who behaves badly."
+},
+"tb9e9e826b5": {
+"ex": [
+{
+"es": "Cambié de sentido en la raqueta.",
+"en": "I turned round at the turnaround loop.",
+"form": "raqueta"
+},
+{
+"es": "Para cambiar de sentido, puedes usar la raqueta que hay en la carretera.",
+"en": "To change direction, you can use the turnaround loop on the road.",
+"form": "raqueta"
+}
+],
+"simpleEn": "Half-circle detour on the road for changing direction or turning round without crossing the carriageway.",
+"exampleEn": "If there is a place on the road adapted as a turnaround loop or similar element, the change must be made there, but if there is a sign, you must follow what the sign indicates."
+},
+"t44089f4d8f": {
+"ex": [
+{
+"es": "El coche lleva dos chalecos reflectantes.",
+"en": "The car carries two high-visibility vests.",
+"form": "chalecos reflectantes"
+},
+{
+"es": "Al salir del coche en carretera, debes ponerte uno de los chalecos reflectantes.",
+"en": "When getting out of the car on the road, you must put on one of the high-visibility vests.",
+"form": "chalecos reflectantes"
+}
+],
+"simpleEn": "Brightly coloured garment that must be put on when leaving the vehicle on an interurban road. It must be accessible from inside.",
+"exampleEn": "Before leaving the vehicle, you must put on the yellow vests that all drivers must carry in their vehicles."
+},
+"t760f2478db": {
+"ex": [
+{
+"es": "Pon un calzo en la rueda.",
+"en": "Put a chock against the wheel.",
+"form": "calzo"
+},
+{
+"es": "Si dejas el camión en una cuesta, coloca un calzo junto a la rueda.",
+"en": "If you leave the lorry on a slope, place a chock next to the wheel.",
+"form": "calzo"
+}
+],
+"simpleEn": "A wedge placed in front of or behind a wheel so that the vehicle does not move."
+},
+"t1db454fb1b": {
+"ex": [
+{
+"es": "La rueda se inclina hacia afuera.",
+"en": "The wheel leans outwards.",
+"form": "afuera"
+},
+{
+"es": "En las curvas, el cuerpo se mueve hacia afuera por la fuerza centrífuga.",
+"en": "On bends, your body moves outwards because of centrifugal force.",
+"form": "afuera"
+}
+],
+"simpleEn": "On the outer side.",
+"exampleEn": "On downhill slopes, the wheel leans outwards."
+},
+"tbed492334d": {
+"ex": [
+{
+"es": "No aparques en doble fila.",
+"en": "Do not park double-parked.",
+"form": "en doble fila"
+},
+{
+"es": "Un coche aparcado en doble fila bloquea el tráfico y está prohibido.",
+"en": "A car parked double-parked blocks the traffic and is prohibited.",
+"form": "en doble fila"
+}
+],
+"simpleEn": "Parked next to another vehicle that is already parked by the kerb. It is prohibited.",
+"exampleEn": "■ A vehicle is double-parked and the driver has gone away."
+},
+"te5c4913c7a": {
+"ex": [
+{
+"es": "Cerca del colegio, conduzco despacio.",
+"en": "Near the school, I drive slowly.",
+"form": "despacio"
+},
+{
+"es": "Con lluvia fuerte, conviene conducir despacio y aumentar la distancia de seguridad.",
+"en": "In heavy rain, it is best to drive slowly and increase the safety distance.",
+"form": "despacio"
+}
+],
+"simpleEn": "With little speed.",
+"exampleEn": "Alcohol is eliminated more slowly when we sleep."
+},
+"te902ee592d": {
+"ex": [
+{
+"es": "Usa el cinturón aunque vayas cerca.",
+"en": "Wear your seat belt even if you are going nearby.",
+"form": "aunque"
+},
+{
+"es": "Debes adaptar la velocidad a la lluvia aunque circules por debajo del límite.",
+"en": "You must adapt your speed to the rain even if you are driving below the limit.",
+"form": "aunque"
+}
+],
+"simpleEn": "Word that introduces something that does not prevent the other. Example: you must adapt your speed even if you are driving below the limit.",
+"exampleEn": "Definitions. Habitual driver: person who usually drives a vehicle, even if they are not the registered owner."
+},
+"t072ddb7247": {
+"ex": [
+{
+"es": "Esa cañada cruza el campo.",
+"en": "That drovers' road crosses the countryside.",
+"form": "cañada"
+},
+{
+"es": "Si ves un cartel de cañada, puede haber ganado cruzando el camino.",
+"en": "If you see a drovers' road sign, there may be livestock crossing the track.",
+"form": "cañada"
+}
+],
+"simpleEn": "Path created for animals to pass along.",
+"exampleEn": "And below a sign that says drovers' road."
+},
+"t60b59ae831": {
+"ex": [
+{
+"es": "Los camiones de bomberos van con prisa.",
+"en": "Fire engines are in a hurry.",
+"form": "camiones de bomberos"
+},
+{
+"es": "Debes dejar paso a los camiones de bomberos que llevan la sirena activada.",
+"en": "You must give way to fire engines that have their siren on.",
+"form": "camiones de bomberos"
+}
+],
+"simpleEn": "Priority vehicles of the fire service.",
+"exampleEn": "These vehicles are: police cars, fire engines, civil protection vehicles, rescue vehicles and ambulances."
+},
+"t5d2f6f3cc8": {
+"ex": [
+{
+"es": "Hay zonas estrechas en esta carretera.",
+"en": "There are narrow sections on this road.",
+"form": "zonas estrechas"
+},
+{
+"es": "En las zonas estrechas sin señales, tiene preferencia quien entra primero.",
+"en": "In narrow sections without signs, whoever enters first has priority.",
+"form": "zonas estrechas"
+}
+],
+"simpleEn": "Sections where the carriageway is not wide and two vehicles may not fit.",
+"exampleEn": "Narrow sections without signs. If there are no signs for passing through a narrow section, the vehicle that entered the narrow section first has priority."
+},
+"t20dd6cba41": {
+"ex": [
+{
+"es": "Aparco el coche en cuesta.",
+"en": "I park the car on a slope.",
+"form": "en cuesta"
+},
+{
+"es": "Si estacionas en cuesta, debes dejar una marcha puesta y las ruedas giradas.",
+"en": "If you park on a slope, you should leave a gear engaged and the wheels turned.",
+"form": "en cuesta"
+}
+],
+"simpleEn": "On a stretch of road that goes up or down."
+},
+"t44e4e1dc33": {
+"ex": [
+{
+"es": "Los objetos sueltos son peligrosos en un choque.",
+"en": "Loose objects are dangerous in a crash.",
+"form": "sueltos"
+},
+{
+"es": "Los animales no pueden viajar sueltos dentro del coche mientras conduces.",
+"en": "Animals cannot travel loose inside the car while you drive.",
+"form": "sueltos"
+}
+],
+"simpleEn": "Not fastened and able to move. Loose objects inside the vehicle are dangerous in a crash.",
+"exampleEn": "Transporting people and loads. Animals can never travel loose in the vehicle."
+},
+"t1c1e730f17": {
+"ex": [
+{
+"es": "La carga no debe tapar las luces.",
+"en": "The load must not cover the lights.",
+"form": "tapar"
+},
+{
+"es": "No puedes tapar la matrícula con la carga ni con el portabicicletas.",
+"en": "You cannot cover the number plate with the load or with the bike rack.",
+"form": "tapar"
+}
+],
+"simpleEn": "To put something in front of another thing so that it cannot be seen. The load must not cover the lights or the number plate.",
+"exampleEn": "Road accidents: cover the injured with clothing or thin blankets so that they keep their body temperature."
+},
+"t42a9c2072a": {
+"ex": [
+{
+"es": "Mi coche tiene portaequipajes en el techo.",
+"en": "My car has a roof rack on the roof.",
+"form": "portaequipajes"
+},
+{
+"es": "Si llevas bicicletas en el portaequipajes, la carga debe ir bien sujeta.",
+"en": "If you carry bicycles on the roof rack, the load must be well secured.",
+"form": "portaequipajes"
+}
+],
+"simpleEn": "Support on the roof of the vehicle for carrying luggage. It is also called baca.",
+"exampleEn": "Objects carried in a vehicle must be placed in the boot."
+},
+"t10a4940290": {
+"ex": [
+{
+"es": "La carga no debe sobresalir mucho.",
+"en": "The load must not stick out much.",
+"form": "sobresalir"
+},
+{
+"es": "Por detrás, la carga puede sobresalir un diez por ciento de la longitud.",
+"en": "At the rear, the load may stick out ten per cent of the length.",
+"form": "sobresalir"
+}
+],
+"simpleEn": "To stick out beyond the edge of the vehicle. At the rear, the load may only stick out 10% of the length, or 15% if it is indivisible.",
+"exampleEn": "That is, it cannot protrude beyond the vehicle."
+},
+"tc1c2738b93": {
+"ex": [
+{
+"es": "El camión va muy lento.",
+"en": "The lorry is going very slowly.",
+"form": "lento"
+},
+{
+"es": "Los vehículos lentos deben dejar pasar a los que vienen detrás.",
+"en": "Slow vehicles must let those coming up behind pass.",
+"form": "lentos"
+}
+],
+"simpleEn": "Moving at low speed.",
+"exampleEn": "They work faster or slower depending on the amount of rain falling on the vehicle."
+},
+"tc42f0473e7": {
+"ex": [
+{
+"es": "El conductor novel pone una placa L.",
+"en": "The novice driver puts on an L plate.",
+"form": "placa"
+},
+{
+"es": "Los conductores noveles deben llevar una placa con la letra L en el coche.",
+"en": "Novice drivers must display a plate with the letter L on the car.",
+"form": "placa"
+}
+],
+"simpleEn": "A plate fitted to the vehicle to give some information. For example, the novice driver's L plate or the V-20 panel for a projecting load.",
+"exampleEn": "Novice drivers must carry in the car a rectangular green plate with a white letter L."
+},
+"t010f4e96b0": {
+"ex": [
+{
+"es": "Con hielo, el coche puede derrapar.",
+"en": "On ice, the car can skid.",
+"form": "derrapar"
+},
+{
+"es": "Es fácil derrapar si tomas la curva a demasiada velocidad.",
+"en": "It is easy to skid if you take the bend too fast.",
+"form": "derrapar"
+}
+],
+"simpleEn": "When the wheels lose grip and the vehicle slides sideways.",
+"exampleEn": "Driving safely. Skidding on bends. Skidding happens mostly on bends."
+},
+"t84e217c48d": {
+"ex": [
+{
+"es": "Hoy hace mucho viento en la autopista.",
+"en": "Today it is very windy on the motorway.",
+"form": "viento"
+},
+{
+"es": "Con viento lateral fuerte, sujeta el volante con las dos manos.",
+"en": "In a strong crosswind, hold the steering wheel with both hands.",
+"form": "viento"
+}
+],
+"simpleEn": "Moving air. In a crosswind you must hold the steering wheel firmly.",
+"exampleEn": "Traffic signs. P-29 There is a strong side wind."
+},
+"tf6d5da7d14": {
+"ex": [
+{
+"es": "Hay mucho polvo en el camino.",
+"en": "There is a lot of dust on the track.",
+"form": "polvo"
+},
+{
+"es": "Con tanto polvo en el aire, el conductor ve peor la carretera.",
+"en": "With so much dust in the air, the driver sees the road worse.",
+"form": "polvo"
+}
+],
+"simpleEn": "Very fine earth in the air. It reduces visibility.",
+"exampleEn": "■ They make noise, give off dust or smoke."
+},
+"td7f70740d2": {
+"ex": [
+{
+"es": "Hay hielo en la calzada hoy.",
+"en": "There is ice on the carriageway today.",
+"form": "hielo"
+},
+{
+"es": "Con hielo en la carretera, la distancia de frenado aumenta mucho.",
+"en": "With ice on the road, the braking distance increases greatly.",
+"form": "hielo"
+}
+],
+"simpleEn": "Frozen water on the carriageway. It greatly increases braking distance.",
+"exampleEn": "They remove the ice and the vapours that form on this glass so that you can see well."
+},
+"t8b92c38ae0": {
+"ex": [
+{
+"es": "Hoy hay nieve en la carretera.",
+"en": "There is snow on the road today.",
+"form": "nieve"
+},
+{
+"es": "Con nieve en la calzada, el conductor debe conducir con mucha precaución.",
+"en": "With snow on the carriageway, the driver must drive with great caution.",
+"form": "nieve"
+}
+],
+"simpleEn": "Frozen water that falls in flakes and builds up on the carriageway.",
+"exampleEn": "Difficulties with the weather: rain, fog, snow or too much heat."
+},
+"tb4d2e6fe4d": {
+"ex": [
+{
+"es": "Con lluvia, el suelo resbala más.",
+"en": "In the rain, the ground is more slippery.",
+"form": "lluvia"
+},
+{
+"es": "Cuando hay lluvia intensa, debes aumentar la distancia de seguridad con el vehículo delantero.",
+"en": "When there is heavy rain, you must increase the safe distance from the vehicle in front.",
+"form": "lluvia"
+}
+],
+"simpleEn": "Water that falls from the clouds. The first drops are the most dangerous.",
+"exampleEn": "■ Difficulties with the weather: rain, fog, snow or too much heat."
+},
+"tc5ed3bf4c8": {
+"ex": [
+{
+"es": "Hay badenes cerca de la escuela.",
+"en": "There are dips in the road near the school.",
+"form": "badenes"
+},
+{
+"es": "Los badenes obligan a reducir la velocidad para no dañar el vehículo.",
+"en": "Dips in the road force you to reduce speed so as not to damage the vehicle.",
+"form": "badenes"
+}
+],
+"simpleEn": "A raising or sinking of the road surface to force vehicles to reduce speed.",
+"exampleEn": "There are speed humps, dips, or the road is in poor condition."
+},
+"t35ef08eb0a": {
+"ex": [
+{
+"es": "Debes rascar el hielo del parabrisas.",
+"en": "You must scrape the ice off the windscreen.",
+"form": "rascar"
+},
+{
+"es": "En un badén muy alto, el coche puede rascar los bajos contra el suelo.",
+"en": "On a very high speed bump, the car can scrape its underside against the ground.",
+"form": "rascar"
+}
+],
+"simpleEn": "To rub hard against a surface, for example the underside of the vehicle against the ground.",
+"exampleEn": "In these situations, before you start driving, you must: scrape the ice off all the windows, without scratching them."
+},
+"t05340cc529": {
+"ex": [
+{
+"es": "El tubo de escape está roto.",
+"en": "The exhaust pipe is broken.",
+"form": "tubo de escape"
+},
+{
+"es": "Un tubo de escape en mal estado puede hacer mucho ruido.",
+"en": "An exhaust pipe in poor condition can make a lot of noise.",
+"form": "tubo de escape"
+}
+],
+"simpleEn": "Pipe at the back of cars to expel the gases the engine produces.",
+"exampleEn": "Also, when the filter is very dirty or broken, black fuel smoke may come out of the exhaust pipe."
+},
+"t8e8ac404dc": {
+"ex": [
+{
+"es": "Revisa el circuito de encendido en el taller.",
+"en": "Have the ignition circuit checked at the garage.",
+"form": "circuito de encendido"
+},
+{
+"es": "Si el motor no arranca, puede fallar el circuito de encendido o la batería.",
+"en": "If the engine does not start, the ignition circuit or the battery may be faulty.",
+"form": "circuito de encendido"
+}
+],
+"simpleEn": "The part of the electrical system that produces the spark so that the petrol engine starts.",
+"exampleEn": "This system has several parts: battery, charging circuit, ignition circuit, lighting circuit. Battery: provides the energy needed to start the engine."
+},
+"t374d7ce23d": {
+"ex": [
+{
+"es": "El circuito de carga falla hoy.",
+"en": "The charging circuit is failing today.",
+"form": "circuito de carga"
+},
+{
+"es": "Si el circuito de carga falla, la batería se queda sin energía.",
+"en": "If the charging circuit fails, the battery runs out of energy.",
+"form": "circuito de carga"
+}
+],
+"simpleEn": "The part of the electrical system that recharges the battery while the engine is running. It includes the alternator.",
+"exampleEn": "Charging circuit. It is responsible for carrying electric current to the battery and to all the systems that need it while the vehicle's engine is running."
+},
+"tc34067f4dd": {
+"ex": [
+{
+"es": "El circuito de iluminación enciende las luces.",
+"en": "The lighting circuit switches on the lights.",
+"form": "circuito de iluminación"
+},
+{
+"es": "Si falla el circuito de iluminación, las luces del coche no se encienden bien.",
+"en": "If the lighting circuit fails, the car's lights do not come on properly.",
+"form": "circuito de iluminación"
+}
+],
+"simpleEn": "The part of the electrical system that powers all the vehicle's lights.",
+"exampleEn": "Lighting circuit: it is made up of all the elements that allow the vehicle's lights to be switched on."
+},
+"t202dc23808": {
+"ex": [
+{
+"es": "Saco la varilla indicadora para ver el aceite.",
+"en": "I pull out the dipstick to check the oil.",
+"form": "varilla indicadora"
+},
+{
+"es": "El aceite debe estar entre las marcas de la varilla indicadora.",
+"en": "The oil must be between the marks on the dipstick.",
+"form": "varilla indicadora"
+}
+],
+"simpleEn": "A thin rod used to check the engine oil level. It must stay between the minimum and the maximum.",
+"exampleEn": "The instruments that monitor the oil in the lubrication system are: dipstick."
+},
+"tf478ddb2f0": {
+"ex": [
+{
+"es": "Mide la presión con el manómetro.",
+"en": "Measure the pressure with the pressure gauge.",
+"form": "manómetro"
+},
+{
+"es": "En la gasolinera, el manómetro indica la presión de los neumáticos.",
+"en": "At the petrol station, the pressure gauge shows the pressure of the tyres.",
+"form": "manómetro"
+}
+],
+"simpleEn": "Instrument that measures pressure, for example that of the tyres or of the oil.",
+"exampleEn": "Vehicle mechanics and maintenance: pressure gauge or warning light."
+},
+"t54c383d9b3": {
+"ex": [
+{
+"es": "Un testigo luminoso rojo se enciende.",
+"en": "A red warning light comes on.",
+"form": "testigo luminoso"
+},
+{
+"es": "Si el testigo luminoso del aceite se enciende, debes parar el coche.",
+"en": "If the oil warning light comes on, you must stop the car.",
+"form": "testigo luminoso"
+}
+],
+"simpleEn": "Light on the dashboard that warns of a problem. If the oil pressure one comes on, you must stop as soon as possible.",
+"exampleEn": "Vehicle mechanics and maintenance ■ Gauge or warning light."
+},
+"tb31e5615e4": {
+"ex": [
+{
+"es": "Mide el espesor de las pastillas.",
+"en": "Measure the thickness of the pads.",
+"form": "espesor"
+},
+{
+"es": "Un espesor muy pequeño en las pastillas de freno indica que debes cambiarlas.",
+"en": "A very small thickness in the brake pads shows that you must replace them.",
+"form": "espesor"
+}
+],
+"simpleEn": "How thick something is, for example the brake pads.",
+"exampleEn": "Vehicle mechanics and maintenance. Types of oil. Depending on their thickness. Depending on where they come from. Type of oil. How is it obtained?"
+},
+"t5d438ed39a": {
+"ex": [
+{
+"es": "Abro la tapa del motor.",
+"en": "I open the engine cover.",
+"form": "tapa del motor"
+},
+{
+"es": "Para revisar el aceite, el conductor levanta la tapa del motor.",
+"en": "To check the oil, the driver lifts the engine cover.",
+"form": "tapa del motor"
+}
+],
+"simpleEn": "The part that covers the engine. The coolant tank must not be opened when hot.",
+"exampleEn": "Vehicle mechanics and maintenance. To top up the vehicle with oil you have to lift the engine cover and pour the oil in through the cap located there."
+},
+"t03d7fde7ff": {
+"ex": [
+{
+"es": "El neumático está muy desgastado.",
+"en": "The tyre is very worn out.",
+"form": "desgastado"
+},
+{
+"es": "Con un neumático desgastado, el coche frena peor sobre suelo mojado.",
+"en": "With a worn tyre, the car brakes worse on wet ground.",
+"form": "desgastado"
+}
+],
+"simpleEn": "Having lost material through use and no longer working well.",
+"exampleEn": "Watch video. ■ Look at the tyre tread to make sure it is not very worn."
+},
+"tb4533102cd": {
+"ex": [
+{
+"es": "Los accidentes cuestan muchos recursos al país.",
+"en": "Accidents cost the country many resources.",
+"form": "recursos"
+},
+{
+"es": "Policías y bomberos usan muchos recursos para atender los accidentes de tráfico.",
+"en": "Police officers and firefighters use many resources to attend traffic accidents.",
+"form": "recursos"
+}
+],
+"simpleEn": "The means that you have to do something.",
+"exampleEn": "Traffic accidents. Spending on safety resources. A lot of staff and money must also be invested in the work police officers and firefighters do at accidents."
+},
+"t77aefcfe24": {
+"ex": [
+{
+"es": "Este casco está homologado.",
+"en": "This helmet is type-approved.",
+"form": "homologado"
+},
+{
+"es": "Debes llevar un chaleco reflectante homologado cuando salgas a la calzada.",
+"en": "You must wear an approved reflective vest when you step onto the carriageway.",
+"form": "homologado"
+}
+],
+"simpleEn": "It is officially registered and meets the characteristics set by law.",
+"exampleEn": "This vest must be type-approved to ensure that it meets all the safety standards."
+},
+"t65a53db3ed": {
+"ex": [
+{
+"es": "Debes socorrer a los heridos del accidente.",
+"en": "You must help the injured people from the accident.",
+"form": "socorrer"
+},
+{
+"es": "Después de proteger y avisar, hay que socorrer a las víctimas con cuidado.",
+"en": "After protecting and alerting, you must give assistance to the victims carefully.",
+"form": "socorrer"
+}
+],
+"simpleEn": "To help an injured person. It is the third part of the PAS rule: Protect, Alert, Assist.",
+"exampleEn": "Traffic accidents Protect Alert Assist Protect What must you protect?"
+},
+"t3d7b9b8dc8": {
+"ex": [
+{
+"es": "Hay un herido en la carretera.",
+"en": "There is an injured person on the road.",
+"form": "herido"
+},
+{
+"es": "Si hay un herido tras un accidente, debes avisar a los servicios de emergencia.",
+"en": "If there is an injured person after an accident, you must alert the emergency services.",
+"form": "herido"
+}
+],
+"simpleEn": "A person who has suffered injuries in an accident.",
+"exampleEn": "For example, when you take a seriously injured person to hospital."
+},
+"t000a971c63": {
+"ex": [
+{
+"es": "El herido tiene una hemorragia en la pierna.",
+"en": "The injured person has bleeding in the leg.",
+"form": "hemorragia"
+},
+{
+"es": "Si hay una hemorragia, debes presionar la herida con un paño limpio.",
+"en": "If there is bleeding, you must press the wound with a clean cloth.",
+"form": "hemorragia"
+}
+],
+"simpleEn": "Blood leaving the body. You must try to stop it by applying pressure.",
+"exampleEn": "Check whether they have bleeding, burns or fractures."
+},
+"tca470a7480": {
+"ex": [
+{
+"es": "El fuego puede causar quemaduras graves.",
+"en": "Fire can cause serious burns.",
+"form": "quemaduras"
+},
+{
+"es": "En un accidente, comprueba si el herido tiene hemorragias o quemaduras.",
+"en": "In an accident, check whether the injured person has bleeding or burns.",
+"form": "quemaduras"
+}
+],
+"simpleEn": "Injuries caused by fire, heat or a chemical product.",
+"exampleEn": "Check whether the person has bleeding, burns or fractures."
+},
+"t295464dbfe": {
+"ex": [
+{
+"es": "Pido compulsar una copia del permiso.",
+"en": "I ask to have a copy of the licence certified.",
+"form": "compulsar"
+},
+{
+"es": "Para hacer un trámite, puedes compulsar la copia del documento en una oficina oficial.",
+"en": "To complete a procedure, you can have the copy of the document certified at an official office.",
+"form": "compulsar"
+}
+],
+"simpleEn": "When an official body certifies that the copy of the document is authentic.",
+"en": "to certify (a copy as authentic)"
+},
+"t9c84e3467e": {
+"ex": [
+{
+"es": "Este coche tiene un sensor de lluvia.",
+"en": "This car has a rain sensor.",
+"form": "sensor"
+},
+{
+"es": "El sensor de aparcamiento emite un pitido cuando te acercas a un obstáculo.",
+"en": "The parking sensor beeps when you get close to an obstacle.",
+"form": "sensor"
+}
+],
+"simpleEn": "Devices that pick up information about things that happen outside the vehicle.",
+"en": "sensor"
+},
+"tb2a872d15b": {
+"ex": [
+{
+"es": "El coche tiene un airbag delantero.",
+"en": "The car has a front airbag.",
+"form": "airbag"
+},
+{
+"es": "En un choque fuerte, el airbag se infla y protege a los pasajeros.",
+"en": "In a strong collision, the airbag inflates and protects the passengers.",
+"form": "airbag"
+}
+],
+"simpleEn": "Safety device placed at the front of a car and at the sides to protect passengers in case of an accident.",
+"en": "airbag"
+},
+"t2bd9fc4da9": {
+"ex": [
+{
+"es": "Mi coche tiene faros de xenón.",
+"en": "My car has xenon headlights.",
+"form": "xenón"
+},
+{
+"es": "Los faros de xenón pueden deslumbrar a otros conductores si están mal regulados.",
+"en": "Xenon headlights can dazzle other drivers if they are badly adjusted.",
+"form": "xenón"
+}
+],
+"simpleEn": "A gas that is used in some lighting systems.",
+"en": "xenon"
+},
+"tde3abebf38": {
+"ex": [
+{
+"es": "Entro en la rotonda por la derecha.",
+"en": "I enter the roundabout on the right.",
+"form": "rotonda"
+},
+{
+"es": "En la rotonda, tienen preferencia los vehículos que ya circulan por ella.",
+"en": "At the roundabout, vehicles already travelling on it have priority.",
+"form": "rotonda"
+}
+],
+"simpleEn": "A circular square that is a junction between streets.",
+"en": "roundabout"
+},
+"t5776d472d2": {
+"ex": [
+{
+"es": "La carretera tiene una línea discontinua.",
+"en": "The road has a broken line.",
+"form": "línea discontinua"
+},
+{
+"es": "Con una línea discontinua en tu lado, puedes adelantar si la vía está libre.",
+"en": "With a broken line on your side, you can overtake if the road is clear.",
+"form": "línea discontinua"
+}
+],
+"simpleEn": "A line made up of many smaller lines one after another, with gaps between them.",
+"en": "broken line"
+},
+"t991a90a795": {
+"ex": [
+{
+"es": "Hay una línea transversal antes del cruce.",
+"en": "There is a transverse line before the junction.",
+"form": "línea transversal"
+},
+{
+"es": "Al ver una línea transversal continua, debes detenerte antes de ella.",
+"en": "When you see a continuous transverse line, you must stop before it.",
+"form": "línea transversal"
+}
+],
+"simpleEn": "A line that crosses the road across its width, instead of along its length.",
+"en": "transverse line"
+},
+"t4a618c73e3": {
+"ex": [
+{
+"es": "Van a pavimentar la carretera.",
+"en": "They are going to pave the road.",
+"form": "pavimentar"
+},
+{
+"es": "Los operarios cortan la calzada para pavimentar el tramo dañado de la vía.",
+"en": "The workers close the carriageway to resurface the damaged section of the road.",
+"form": "pavimentar"
+}
+],
+"simpleEn": "To cover the ground of roads and streets with asphalt and other materials that allow vehicles and people to pass more safely.",
+"en": "to pave, to surface (a road)"
+},
+"t62b2edc211": {
+"ex": [
+{
+"es": "Pon la maleta en la baca.",
+"en": "Put the suitcase on the roof rack.",
+"form": "baca"
+},
+{
+"es": "Las bicicletas pueden ir en la baca si están bien sujetas.",
+"en": "Bicycles can go on the roof rack if they are well secured.",
+"form": "baca"
+}
+],
+"simpleEn": "Top part of the vehicle where luggage and other objects can be placed.",
+"en": "roof rack"
+},
+"t2253f4c0a8": {
+"ex": [
+{
+"es": "La víctima sufre un shock tras el accidente.",
+"en": "The victim suffers shock after the accident.",
+"form": "shock"
+},
+{
+"es": "Si el herido está en estado de shock, debes avisar al servicio de emergencias.",
+"en": "If the injured person is in a state of shock, you must call the emergency services.",
+"form": "shock"
+}
+],
+"simpleEn": "Danger to life because the body is not getting the blood it needs.",
+"en": "shock (medical)"
+},
+"t3a2b3d6b0b": {
+"ex": [
+{
+"es": "Los deflectores desvían el aire del coche.",
+"en": "The deflectors divert the air around the car.",
+"form": "deflectores"
+},
+{
+"es": "Mi camión lleva deflectores para reducir el consumo de combustible en carretera.",
+"en": "My lorry has wind deflectors to reduce fuel consumption on the road.",
+"form": "deflectores"
+}
+],
+"simpleEn": "An accessory fitted to the vehicle to divert the air and stop it coming into the interior.",
+"en": "wind deflectors"
+},
+"tc370993641": {
+"ex": [
+{
+"es": "Pon la palanca en punto muerto.",
+"en": "Put the lever in neutral.",
+"form": "punto muerto"
+},
+{
+"es": "Al arrancar el coche, la palanca debe estar en punto muerto.",
+"en": "When starting the car, the lever must be in neutral.",
+"form": "punto muerto"
+}
+],
+"simpleEn": "The gearbox position in which the engine's movement is not transmitted to the wheels.",
+"en": "neutral (gear)"
+},
+"teac561ee6b": {
+"ex": [
+{
+"es": "Hay un radar en esta carretera.",
+"en": "There is a speed camera on this road.",
+"form": "radar"
+},
+{
+"es": "El radar mide la velocidad de los vehículos que pasan por el tramo.",
+"en": "The radar measures the speed of the vehicles passing through the section.",
+"form": "radar"
+}
+],
+"simpleEn": "A system used to detect an object, know how far away it is and how fast it is moving.",
+"en": "radar, speed camera"
+},
+"tb7b1815411": {
+"ex": [
+{
+"es": "Conduce con anticipación y sin prisas.",
+"en": "Drive with anticipation and without rushing.",
+"form": "anticipación"
+},
+{
+"es": "Con anticipación, puedes frenar con calma ante un peligro en la carretera.",
+"en": "With anticipation, you can brake calmly when faced with a hazard on the road.",
+"form": "anticipación"
+}
+],
+"simpleEn": "Being prepared to act promptly and adapt to what other road users do, changing your path or behaviour as a situation develops, in order to avoid dangers or inconvenience.",
+"en": "anticipation"
+},
+"tf97d57f885": {
+"ex": [
+{
+"es": "Este tramo tiene balizamiento reflectante nuevo.",
+"en": "This section has new reflective marking with beacons.",
+"form": "balizamiento"
+},
+{
+"es": "En las obras, el balizamiento ayuda a orientar a los conductores.",
+"en": "At roadworks, the marker posts help to guide drivers.",
+"form": "balizamiento"
+}
+],
+"simpleEn": "Set of elements, fixed or mobile, used to guide traffic or indicate dangerous places in order to improve traffic safety.",
+"en": "marking with beacons / marker posts"
+},
+"t70629dbde4": {
+"ex": [
+{
+"es": "Con hielo, el coche sufre un derrape.",
+"en": "On ice, the car goes into a skid.",
+"form": "derrape"
+},
+{
+"es": "Un derrape puede ocurrir cuando hay agua o hielo en la calzada.",
+"en": "A skid can happen when there is water or ice on the carriageway.",
+"form": "derrape"
+}
+],
+"simpleEn": "Sideways movement of the tyre.",
+"en": "skid"
+},
+"td94b2e38ef": {
+"ex": [
+{
+"es": "La distancia de frenado aumenta con la lluvia.",
+"en": "The braking distance increases in the rain.",
+"form": "distancia de frenado"
+},
+{
+"es": "A mayor velocidad, la distancia de frenado del vehículo es mayor.",
+"en": "The higher the speed, the greater the vehicle's braking distance.",
+"form": "distancia de frenado"
+}
+],
+"simpleEn": "The distance the vehicle travels from when the brake pedal is pressed until the vehicle stops.",
+"en": "braking distance"
+},
+"t0e3196c4ad": {
+"ex": [
+{
+"es": "La distancia de reacción aumenta con el cansancio.",
+"en": "The reaction distance increases with tiredness.",
+"form": "distancia de reacción"
+},
+{
+"es": "A mayor velocidad, la distancia de reacción recorrida es también mayor.",
+"en": "At higher speed, the reaction distance travelled is also greater.",
+"form": "distancia de reacción"
+}
+],
+"simpleEn": "The distance travelled from the moment danger is perceived until the brake pedal is pressed. The time that passes is called reaction time.",
+"en": "reaction distance"
+},
+"tb6e99c5c63": {
+"ex": [
+{
+"es": "La droga es peligrosa para conducir.",
+"en": "Drugs are dangerous when driving.",
+"form": "droga"
+},
+{
+"es": "Conducir después de consumir droga aumenta mucho el riesgo de sufrir un accidente.",
+"en": "Driving after taking drugs greatly increases the risk of having an accident.",
+"form": "droga"
+}
+],
+"simpleEn": "Any substance that, when introduced into a living organism by any route (inhalation, ingestion, intramuscular, intravenous, etc.), is able to act on the central nervous system, causing a physical and/or psychological alteration, the experience of new sensations or a change in a mental state, that is, able to change a person's behaviour, and which also has the capacity to create dependence and tolerance in those who use it. (WHO definition).",
+"en": "drug"
+},
+"t949e1508f5": {
+"ex": [
+{
+"es": "El cansancio es un factor de riesgo.",
+"en": "Tiredness is a risk factor.",
+"form": "factor de riesgo"
+},
+{
+"es": "Conducir con exceso de velocidad es un factor de riesgo muy importante.",
+"en": "Driving at excessive speed is a very important risk factor.",
+"form": "factor de riesgo"
+}
+],
+"simpleEn": "Element, phenomenon, condition, circumstance or human action that increases the probability of an accident occurring.",
+"en": "risk factor"
+},
+"td4ad69aa40": {
+"ex": [
+{
+"es": "Con fatiga, conduces peor y reaccionas tarde.",
+"en": "When tired, you drive worse and react late.",
+"form": "fatiga"
+},
+{
+"es": "Para evitar la fatiga en viajes largos, haz una parada cada dos horas.",
+"en": "To avoid fatigue on long journeys, stop every two hours.",
+"form": "fatiga"
+}
+],
+"simpleEn": "Progressive loss of response capacity associated mainly with prolonged performance of a task.",
+"en": "fatigue"
+},
+"t4e0c82ba48": {
+"ex": [
+{
+"es": "Reduzco la velocidad antes de la glorieta.",
+"en": "I reduce my speed before the roundabout.",
+"form": "glorieta"
+},
+{
+"es": "Dentro de la glorieta, tienen preferencia los vehículos que ya circulan por ella.",
+"en": "Inside the roundabout, vehicles already travelling around it have priority.",
+"form": "glorieta"
+}
+],
+"simpleEn": "A special type of junction in which the roads that meet there are connected by a ring with circular traffic flow around a central island (a more or less circular ring shape).",
+"en": "roundabout"
+},
+"tb195038aa9": {
+"ex": [
+{
+"es": "Reduzco la velocidad en la intersección.",
+"en": "I reduce my speed at the junction.",
+"form": "intersección"
+},
+{
+"es": "En una intersección sin señales, tiene preferencia el vehículo de la derecha.",
+"en": "At a junction without signs, the vehicle coming from the right has priority.",
+"form": "intersección"
+}
+],
+"simpleEn": "A node of the road network in which all possible crossings of the paths of the vehicles using it take place at the same level.",
+"en": "junction, intersection"
+},
+"tf1b7d65881": {
+"ex": [
+{
+"es": "El accidente dejó un muerto.",
+"en": "The accident left one person dead.",
+"form": "muerto"
+},
+{
+"es": "Se considera muerto a quien fallece en el accidente o dentro de treinta días.",
+"en": "Someone is counted as dead if they die in the accident or within thirty days.",
+"form": "muerto"
+}
+],
+"simpleEn": "Any person who, as a result of the accident, dies at the scene or within the following thirty days.",
+"en": "dead; fatality"
+},
+"t0062270879": {
+"ex": [
+{
+"es": "Hay pasos de peatones cerca del colegio.",
+"en": "There are pedestrian crossings near the school.",
+"form": "pasos de peatones"
+},
+{
+"es": "Los conductores deben reducir la velocidad al acercarse a los pasos de peatones.",
+"en": "Drivers must reduce their speed when approaching pedestrian crossings.",
+"form": "pasos de peatones"
+}
+],
+"simpleEn": "Marked places where the paths of vehicles cross those of pedestrians, that is, they are 'special intersections' where the paths cross at the same level, one of them being a pedestrian path.",
+"en": "pedestrian crossings"
+},
+"t5d7d071568": {
+"ex": [
+{
+"es": "Oigo un ruido raro en el motor.",
+"en": "I hear a strange noise in the engine.",
+"form": "ruido"
+},
+{
+"es": "El ruido excesivo dentro del coche puede cansar al conductor y distraerle.",
+"en": "Excessive noise inside the car can tire the driver and distract him.",
+"form": "ruido"
+}
+],
+"simpleEn": "From a physical point of view, noise is a sum of air vibrations that reaches the human body through the ear and, especially when the frequencies are very low, also through the rest of the body.",
+"en": "noise"
+},
+"t85d8c1fb77": {
+"ex": [
+{
+"es": "Los frenos forman parte de la seguridad activa.",
+"en": "The brakes are part of active safety.",
+"form": "seguridad activa"
+},
+{
+"es": "Los neumáticos en buen estado mejoran la seguridad activa del vehículo en carretera.",
+"en": "Tyres in good condition improve the active safety of the vehicle on the road.",
+"form": "seguridad activa"
+}
+],
+"simpleEn": "Set of elements the road must be equipped with to prevent, as far as possible, traffic accidents.",
+"en": "active safety"
+},
+"t64d1f8e4ef": {
+"ex": [
+{
+"es": "Un casco mejora la seguridad pasiva del motorista.",
+"en": "A helmet improves the rider's passive safety.",
+"form": "seguridad pasiva"
+},
+{
+"es": "El cinturón y los reposacabezas forman parte de la seguridad pasiva del vehículo.",
+"en": "The seat belt and head restraints are part of the vehicle's passive safety.",
+"form": "seguridad pasiva"
+}
+],
+"simpleEn": "The set of elements the road must be equipped with so that, once an accident has happened, the harm to people is as small as possible.",
+"en": "passive safety"
+},
+"tb1aae776e7": {
+"ex": [
+{
+"es": "Respeta la velocidad máxima de la vía.",
+"en": "Respect the speed limit of the road.",
+"form": "velocidad máxima"
+},
+{
+"es": "En esta carretera, la velocidad máxima permitida está indicada en una señal.",
+"en": "On this road, the maximum permitted speed is shown on a sign.",
+"form": "velocidad máxima"
+}
+],
+"simpleEn": "The upper speed limit allowed on the road we are driving on, whether by the general traffic rules or by vertical or horizontal signs.",
+"en": "maximum speed, speed limit"
+},
+"tddd5779a15": {
+"ex": [
+{
+"es": "En esta vía rige una velocidad mínima.",
+"en": "A minimum speed applies on this road.",
+"form": "velocidad mínima"
+},
+{
+"es": "Si circulas por debajo de la velocidad mínima, puedes entorpecer a los demás.",
+"en": "If you drive below the minimum speed, you can hold up other road users.",
+"form": "velocidad mínima"
+}
+],
+"simpleEn": "The lowest speed allowed on the road we are travelling on, whether based on the general traffic rules or on vertical or horizontal signs.",
+"en": "minimum speed"
+},
+"t34820bbf66": {
+"ex": [
+{
+"es": "Con niebla, una velocidad inadecuada es peligrosa.",
+"en": "In fog, an inappropriate speed is dangerous.",
+"form": "velocidad inadecuada"
+},
+{
+"es": "Aunque no superes el límite, una velocidad inadecuada puede hacerte perder el control.",
+"en": "Even if you do not exceed the limit, an inappropriate speed can make you lose control.",
+"form": "velocidad inadecuada"
+}
+],
+"simpleEn": "It is a speed that is not adapted to the weather conditions or to the circumstances of the road, the traffic, the vehicle or the driver themselves. Even if this speed is within the limits allowed for the road, it prevents the driver from controlling the vehicle at a given moment or in problematic situations that arise.",
+"en": "inappropriate speed"
+},
+"tf226a6f0b6": {
+"ex": [
+{
+"es": "Elige siempre una velocidad adecuada.",
+"en": "Always choose an appropriate speed.",
+"form": "velocidad adecuada"
+},
+{
+"es": "Con niebla densa, la velocidad adecuada es mucho menor que con buen tiempo.",
+"en": "In dense fog, the appropriate speed is much lower than in good weather.",
+"form": "velocidad adecuada"
+}
+],
+"simpleEn": "It would be the speed that gives us a wide guarantee of being able to control the vehicle in the face of any obstacle or unforeseen event. It is obvious that this appropriate speed must not only refer to the limits we see on the road signs, but also to the condition of the road, of our vehicle and of our own abilities.",
+"en": "appropriate speed"
+},
+"t3288c3544a": {
+"ex": [
+{
+"es": "El conductor ayuda a la víctima del accidente.",
+"en": "The driver helps the victim of the accident.",
+"form": "víctima"
+},
+{
+"es": "Si hay una víctima en la carretera, debes avisar al servicio de emergencias.",
+"en": "If there is a casualty on the road, you must call the emergency services.",
+"form": "víctima"
+}
+],
+"simpleEn": "Any person who is killed or injured as a result of a traffic accident.",
+"en": "victim, casualty"
+}
+}

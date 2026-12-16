@@ -116,7 +116,7 @@ export async function countDue(now = Date.now()) {
 
 /* ------------------------------------------------------------------ attempts */
 export async function logAttempt(a) {
-  await db.attempts.add({ ts: Date.now(), ...a });
+  return db.attempts.add({ ts: Date.now(), ...a });
 }
 
 /* ------------------------------------------------------------------ sessions */

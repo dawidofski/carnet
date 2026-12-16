@@ -3,10 +3,16 @@ import { C } from "../lib/content.js";
 import { db, getCard, putCard, logAttempt, bumpSession, ABILITY_LABEL } from "../lib/db.js";
 import { review, gradeFrom, AGAIN, HARD, GOOD, maturity } from "../lib/fsrs.js";
 import { classifyError, CLASSES } from "../lib/classify.js";
+import { checkTyped } from "../lib/answer.js";
 import * as speech from "../lib/speech.js";
-import { exGrammarPair, exSimpleGloss, exRecognition } from "../lib/session.js";
+import { exGrammarPair, exFor, termExercise, SPACING } from "../lib/session.js";
 
 const XP = { correct: 10, hinted: 6, wrong: 2, newTerm: 5 };
+
+/* A word introduced but not yet tested gets a card straight away, due a few
+   minutes later. Its first test is then scheduled by spacing (in this session)
+   or by the due date (in the next one) — never immediately after the intro. */
+const INTRO_DELAY_MS = 10 * 60000;
 
 export function Player({ exercises, title, onDone, settings, goal = null, examMode = false }) {
   const [queue, setQueue] = useState(exercises);
@@ -17,6 +23,7 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
   const [hinted, setHinted] = useState(false);
   const startedAt = useRef(Date.now());
   const sessionStart = useRef(Date.now());
+  const last = useRef(null);   // { before, after, attemptId, gained } of the last graded answer
 
   const ex = queue[i];
   const total = queue.length;
@@ -43,18 +50,28 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
       seconds=${Math.round((Date.now() - sessionStart.current) / 1000)} onDone=${onDone} />`;
   }
 
+  async function introduce(term) {
+    const card = await getCard("term", term.id, "recognition");
+    if (card.state === "new" && !card.introduced) {
+      await putCard({ ...card, introduced: Date.now(), due: Date.now() + INTRO_DELAY_MS });
+      await bumpSession({ newTerms: 1 });
+    }
+  }
+
   async function answer(correct, payload = {}) {
     const ms = Date.now() - startedAt.current;
     let errInfo = null;
+    last.current = null;
 
+    if (ex.type === "term-intro") await introduce(ex.term);
+
+    let before = null, after = null;
     if (ex.review) {
-      const card = await getCard(ex.review.itemType, ex.review.itemId, ex.review.ability);
-      const wasNew = card.state === "new";
+      before = await getCard(ex.review.itemType, ex.review.itemId, ex.review.ability);
       const grade = payload.grade ?? gradeFrom(correct, ms, hinted, (ex.cost || 12) * 900);
-      const next = review(card, grade, Date.now(),
+      after = review(before, grade, Date.now(),
         { retention: settings.retention, horizonDays: goal?.horizonDays ?? null });
-      await putCard(next);
-      if (wasNew && correct) await bumpSession({ newTerms: ex.type === "term-intro" ? 1 : 0 });
+      await putCard(after);
       await bumpSession({ reviews: 1 });
     }
 
@@ -74,12 +91,14 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
       errorClass: errInfo?.cls || (correct ? null : defaultClass(ex)),
       grammarId: errInfo?.grammar?.[0]?.id || null,
       kind: ex.kind || ex.type,
+      fmt: ex.fmt || ex.type,
       origin: ex.question?.origin || null,
     };
-    await logAttempt(attempt);
+    const attemptId = await logAttempt(attempt);
 
     const gained = correct ? (hinted ? XP.hinted : XP.correct) : XP.wrong;
     await bumpSession({ xp: gained, answered: 1, correct: correct ? 1 : 0, seconds: Math.round(ms / 1000) });
+    last.current = { before, after, attemptId, gained };
 
     setStats((s) => ({
       right: s.right + (correct ? 1 : 0),
@@ -91,13 +110,43 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
     setPhase("feedback");
   }
 
+  /** "My answer was right": for typed English, where synonyms are many. */
+  async function overrideCorrect() {
+    const l = last.current;
+    if (!l || result?.correct) return;
+    if (l.before && ex.review) {
+      const fixed = review(l.before, HARD, Date.now(),
+        { retention: settings.retention, horizonDays: goal?.horizonDays ?? null });
+      await putCard(fixed);
+    }
+    if (l.attemptId) await db.attempts.update(l.attemptId, { correct: true, errorClass: null, overridden: true });
+    await bumpSession({ xp: XP.hinted - l.gained, correct: 1 });
+    setStats((s) => ({
+      ...s, right: s.right + 1, wrong: s.wrong - 1, xp: s.xp + XP.hinted - l.gained,
+      attempts: s.attempts.map((a, k) => (k === s.attempts.length - 1 ? { ...a, correct: true, errorClass: null } : a)),
+    }));
+    setResult({ ...result, correct: true, overridden: true });
+  }
+
   function next() {
-    // On a wrong answer, queue the remediation the classifier asked for,
-    // then re-ask this item later in the session.
+    // On a wrong answer, queue the remediation the classifier asked for and
+    // re-ask the item later — in a different format, and only if enough other
+    // exercises remain to put real distance between the answer just shown
+    // and the retry. Otherwise the card (due again in minutes) brings it back
+    // in the next session.
     if (!examMode && result && !result.correct) {
-      const extra = remediationFor(ex, result.err);
-      const tail = [...queue.slice(i + 1), ...extra, { ...ex, id: ex.id + "-retry", retry: true }];
-      setQueue([...queue.slice(0, i + 1), ...tail]);
+      const extra = ex.retry ? [] : remediationFor(ex, result.err).filter((e) => e && e.wordKey !== ex.wordKey);
+      const rest = [...extra, ...queue.slice(i + 1)];
+      // One retry per item: a retry answered wrong is left to FSRS (due again in
+      // minutes), so a bad day cannot grow the session without end.
+      const retry = ex.retry ? null : retryOf(ex, last.current?.after);
+      const gap = SPACING.MIN_BETWEEN;
+      if (retry && rest.length >= gap) {
+        let at = gap;
+        while (at < rest.length && rest[at - 1]?.wordKey === ex.wordKey) at++;
+        rest.splice(at, 0, retry);
+      }
+      setQueue([...queue.slice(0, i + 1), ...rest]);
     }
     setResult(null);
     setPhase("ask");
@@ -118,8 +167,21 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
           examMode=${examMode} onAnswer=${answer} onHint=${() => setHinted(true)} hinted=${hinted} />
       </div>
       ${phase === "feedback" && html`
-        <${Feedback} ex=${ex} result=${result} onNext=${next} examMode=${examMode} />`}
+        <${Feedback} ex=${ex} result=${result} onNext=${next} examMode=${examMode}
+          onOverride=${overrideCorrect} />`}
     </div>`;
+}
+
+/** A fresh exercise on the same item, in another format where there is one. */
+function retryOf(ex, card) {
+  const seed = "retry" + Date.now();
+  let r = null;
+  if (ex.review?.itemType === "term" && ex.term) {
+    r = exFor(ex.term, "term", ex.review.ability, seed, card, ex.fmt || ex.type);
+  } else if (ex.type !== "term-intro" && ex.type !== "chunk") {
+    r = { ...ex };
+  }
+  return r ? { ...r, id: `${ex.id}-retry-${Date.now()}`, retry: true } : null;
 }
 
 function defaultClass(ex) {
@@ -133,21 +195,14 @@ function defaultClass(ex) {
 /** Build the follow-up exercises the classifier asked for. */
 function remediationFor(ex, err) {
   const out = [];
-  if (!err) {
-    if (ex.term) {
-      const alt = ex.term.simple ? exSimpleGloss(ex.term, "rem") : null;
-      if (alt && alt.id !== ex.id) out.push(alt);
-    }
-    return out;
-  }
+  if (!err) return out;
   if (err.remediation === "grammar" && err.grammar?.length) {
     const g = exGrammarPair(err.grammar[0], "rem");
     if (g) out.push(g);
   }
   if (err.remediation === "vocab" && err.terms?.length) {
-    for (const t of err.terms.slice(0, 2)) {
-      out.push(t.simple ? exSimpleGloss(t, "rem") : exRecognition(t, "rem"));
-    }
+    // Words the learner already met: test them, in the format their card allows.
+    for (const t of err.terms.slice(0, 2)) out.push(termExercise(t, "recognition", { reps: 1, stability: 1 }, "rem"));
   }
   if (err.remediation === "modal") {
     const g = C.grammar.find((x) => x.id === "gpermiso");
@@ -156,7 +211,7 @@ function remediationFor(ex, err) {
       if (p) out.push(p);
     }
   }
-  return out;
+  return out.filter(Boolean);
 }
 
 /* ------------------------------------------------------------- exercises */
@@ -173,23 +228,39 @@ function Exercise(props) {
     case "listen-pick": return html`<${ListenPick} ...${props} />`;
     case "listen-type": return html`<${ListenType} ...${props} />`;
     case "question": return html`<${TheoryQuestion} ...${props} />`;
-    case "comprehension": return html`<${MCQ} ...${props} />`;
+    case "comprehension": return html`<${Comprehension} ...${props} />`;
     case "grammar-pair": return html`<${GrammarDrill} ...${props} />`;
     default: return html`<div class="empty">Ejercicio desconocido.</div>`;
   }
 }
 
-function Kicker({ children }) {
-  return html`<div class="q-kicker">${children}</div>`;
-}
-
+/* Every instruction is shown in Spanish with its English underneath. */
 const KICKER = {
-  recognition: "¿Qué significa?",
-  comprehension: "Comprensión",
-  listening: "Escucha",
-  production: "Escríbelo",
-  contextual: "Pregunta de examen",
+  "term-intro": ["Palabra nueva", "New word"],
+  "mcq-es-en": ["¿Qué significa?", "What does it mean?"],
+  "mcq-en-es": ["¿Cómo se dice en español?", "How do you say it in Spanish?"],
+  "type-es-en": ["¿Qué significa? Escríbelo en inglés", "What does it mean? Type it in English"],
+  "type-en-es": ["Escríbelo en español", "Type it in Spanish"],
+  "mcq-gloss": ["¿Qué significa?", "What does it mean?"],
+  context: ["Palabra en contexto", "Word in context"],
+  "gap-choice": ["Completa la frase", "Complete the sentence"],
+  gap: ["Completa la frase", "Complete the sentence"],
+  "gap-typed": ["Escribe la palabra que falta", "Type the missing word"],
+  "sent-es-en": ["¿Qué significa esta frase?", "What does this sentence mean?"],
+  "sent-en-es": ["Traduce al español", "Translate into Spanish"],
+  order: ["Ordena la frase", "Put the sentence in order"],
+  "order-en": ["Traduce al español", "Translate into Spanish"],
+  chunk: ["Lee y toca las palabras", "Read and tap the words"],
+  "listen-pick": ["¿Qué has oído?", "What did you hear?"],
+  "listen-type": ["Escucha y escribe", "Listen and type"],
+  comprehension: ["Comprensión", "Reading"],
+  grammar: ["Gramática", "Grammar"],
 };
+
+function Kicker({ k, extra }) {
+  const [es, en] = KICKER[k] || KICKER["mcq-es-en"];
+  return html`<div class="q-kicker">${es}${extra ? html` · ${extra}` : ""}<span class="kick-en">${en}</span></div>`;
+}
 
 export const POS = {
   n: "sustantivo", v: "verbo", adj: "adjetivo", adv: "adverbio",
@@ -198,31 +269,60 @@ export const POS = {
 };
 export const posLabel = (p) => (p ? POS[p] || p : "");
 
+/** A Spanish line with an EN button that shows its English underneath. */
+function EnLine({ en, onShow, label = "EN" }) {
+  const [open, setOpen] = useState(false);
+  if (!en) return null;
+  return html`<div class="enline">
+    ${open ? html`<div class="tr-en">${en}</div>`
+      : html`<button class="tr-btn" onClick=${() => { setOpen(true); onShow?.(); }}>${label}</button>`}
+  </div>`;
+}
+
 function TermIntro({ ex, onAnswer, phase }) {
   const t = ex.term;
+  const s0 = t.ex?.[0];
   return html`
     <div>
-      <${Kicker}>Palabra nueva<//>
+      <${Kicker} k="term-intro" />
       <h2 class="q-prompt">${t.es} <${SpeakButton} text=${t.head} /></h2>
       ${t.en && html`<div class="q-sub"><b style="color:var(--accent)">${t.en}</b>${t.pos ? ` · ${posLabel(t.pos)}` : ""}</div>`}
-      ${t.simple && html`<div class="card tight"><div class="tiny">EN ESPAÑOL SENCILLO</div><div>${t.simple}</div></div>`}
+      ${s0 && html`
+        <div class="card tight">
+          <div class="tiny">EJEMPLO · EXAMPLE</div>
+          <div style="margin-top:6px;font-weight:600">${s0.es} <${SpeakButton} text=${s0.es} /></div>
+          <div class="tr-en">${s0.en}</div>
+        </div>`}
+      ${t.simple && html`<div class="card tight"><div class="tiny">EN ESPAÑOL SENCILLO · IN PLAIN SPANISH</div>
+        <div>${t.simple}</div>${t.simpleEn && html`<div class="tr-en">${t.simpleEn}</div>`}</div>`}
       ${t.note && html`<div class="banner warn"><b>Ojo:</b> ${t.note}</div>`}
       ${t.example && html`
         <div class="card tight">
-          <div class="tiny">EJEMPLO DEL MANUAL</div>
+          <div class="tiny">EJEMPLO DEL MANUAL · FROM THE MANUAL</div>
           <div style="margin-top:6px">${t.example}</div>
+          ${t.exampleEn && html`<div class="tr-en">${t.exampleEn}</div>`}
           <div class="srcline">${t.exampleSrc || ""}</div>
         </div>`}
       ${t.conf?.length ? html`<div class="banner info">No lo confundas con: <b>${t.conf.join(", ")}</b></div>` : null}
       ${t.src && html`<div class="srcline">Fuente: ${t.src}</div>`}
       ${phase === "ask" && html`
         <button class="btn primary block" style="margin-top:16px"
-          onClick=${() => onAnswer(true, { grade: GOOD })}>Entendido</button>`}
+          onClick=${() => onAnswer(true, { grade: GOOD })}>Entendido · Got it</button>`}
     </div>`;
+}
+
+/** The sentence with the tested word marked and not tappable; the rest is. */
+function ContextSentence({ es, form }) {
+  const at = es.indexOf(form);
+  if (at < 0) return html`<${TappableSentence} text=${es} />`;
+  return html`<div class="ctx">
+    <${TappableSentence} text=${es.slice(0, at)} inline=${true} /><b class="mark">${form}</b><${TappableSentence} text=${es.slice(at + form.length)} inline=${true} />
+  </div>`;
 }
 
 function MCQ({ ex, phase, result, onAnswer, onHint, hinted }) {
   const [sel, setSel] = useState(null);
+  const [showOptEn, setShowOptEn] = useState(false);
   const locked = phase === "feedback";
   const choose = (k) => {
     if (locked) return;
@@ -231,18 +331,31 @@ function MCQ({ ex, phase, result, onAnswer, onHint, hinted }) {
   };
   return html`
     <div>
-      <${Kicker}>${KICKER[ex.kind] || "¿Qué significa?"}<//>
-      <h2 class="q-prompt">${ex.prompt}</h2>
-      ${ex.sub && html`<div class="q-sub">${ex.sub}</div>`}
+      <${Kicker} k=${ex.fmt || "mcq-es-en"} />
+      ${ex.context ? html`
+        <div class="card"><${ContextSentence} es=${ex.context.es} form=${ex.context.form} /></div>
+        <div class="q-sub" style="margin:6px 0 2px">${ex.prompt}<span class="kick-en">${ex.promptEn}</span></div>`
+      : ex.sentenceEs ? html`
+        <div class="card">
+          <${TappableSentence} text=${ex.sentenceEs} onWord=${() => !locked && onHint()} />
+          <div style="margin-top:6px"><${SpeakButton} text=${ex.sentenceEs} /></div>
+        </div>`
+      : html`
+        <h2 class="q-prompt">${ex.promptLang === "en" ? html`<span class="lang">EN</span>` : ""}${ex.prompt}
+          ${ex.speak && ex.promptLang !== "en" ? html` <${SpeakButton} text=${ex.speak} />` : ""}</h2>
+        ${ex.sub && html`<div class="q-sub">${ex.sub}${ex.subEn && html`<span class="kick-en">${ex.subEn}</span>`}</div>`}`}
       <div class="options">
         ${ex.options.map((o, k) => html`
           <button class=${optCls(k, sel, ex.answer, locked)} disabled=${locked} onClick=${() => choose(k)}>
-            <span class="k">${"ABCD"[k]}</span><span>${o}</span>
+            <span class="k">${"ABCD"[k]}</span>
+            <span>${o}${(showOptEn || locked) && ex.optionsEn?.[k] ? html`<span class="opt-en">${ex.optionsEn[k]}</span>` : ""}</span>
           </button>`)}
       </div>
-      ${!locked && ex.explain && !hinted && html`
-        <button class="btn sm ghost" style="margin-top:14px" onClick=${onHint}>Dame una pista</button>`}
-      ${hinted && ex.explain && html`<div class="banner info" style="margin-top:12px">${ex.explain}</div>`}
+      ${!locked && ex.optionsEn && !showOptEn && html`
+        <button class="btn sm ghost" style="margin-top:14px"
+          onClick=${() => { setShowOptEn(true); onHint(); }}>Traducir opciones · Translate options</button>`}
+      ${ex.sentenceEs && !locked && html`<div class="tiny" style="margin-top:10px">
+        Toca una palabra si la necesitas (cuenta como pista) · Tap a word if you need it (counts as a hint)</div>`}
     </div>`;
 }
 
@@ -262,23 +375,36 @@ function TypeIn({ ex, phase, result, onAnswer, onHint, hinted }) {
   const submit = (e) => {
     e?.preventDefault();
     if (locked || !val.trim()) return;
-    const ok = (ex.accept || [ex.answer]).some((a) => speech.sameText(a, val));
-    onAnswer(ok, { typed: val });
+    let r = checkTyped(val, ex.accept || [ex.answer], ex.lang || "es");
+    if (!r.ok && ex.dictForm && checkTyped(val, [ex.dictForm], "es").ok) {
+      r = { ok: true, grade: "hard", note: `Bien: es «${ex.dictForm}». En esta frase va «${ex.answer}».` };
+    }
+    onAnswer(r.ok, { typed: val, note: r.note, grade: r.grade === "hard" ? HARD : undefined });
   };
+  const toEs = (ex.lang || "es") === "es";
   return html`
     <form onSubmit=${submit}>
-      <${Kicker}>Escríbelo en español<//>
-      <h2 class="q-prompt">${ex.prompt}</h2>
-      ${ex.sub && html`<div class="q-sub">${ex.sub}</div>`}
+      <${Kicker} k=${ex.fmt || "type-en-es"} />
+      ${ex.blankEs ? html`
+        <div class="card">
+          <div class="sentence" style="font-size:18px">${ex.blankEs}</div>
+          ${ex.enLine && html`<div class="tr-en">${ex.enLine}</div>`}
+        </div>`
+      : html`
+        <h2 class="q-prompt">${ex.promptLang === "en" ? html`<span class="lang">EN</span>` : ""}${ex.prompt}
+          ${ex.speak && ex.promptLang !== "en" ? html` <${SpeakButton} text=${ex.speak} />` : ""}</h2>`}
       <input ref=${inp} class=${"typein " + (locked ? (result?.correct ? "right" : "wrong") : "")}
         value=${val} disabled=${locked} autocapitalize="none" autocorrect="off" spellcheck="false"
-        placeholder="…" onInput=${(e) => setVal(e.target.value)} />
+        autocomplete="off" enterkeyhint="done" lang=${toEs ? "es" : "en"}
+        placeholder=${toEs ? "en español…" : "in English…"} onInput=${(e) => setVal(e.target.value)} />
       ${!locked && html`<div style="display:flex;gap:8px;margin-top:14px">
-        <button class="btn primary" type="submit" disabled=${!val.trim()}>Comprobar</button>
-        ${!hinted && html`<button type="button" class="btn sm ghost" onClick=${onHint}>Pista</button>`}
+        <button class="btn primary" type="submit" disabled=${!val.trim()}>Comprobar · Check</button>
+        ${!hinted && html`<button type="button" class="btn sm ghost" onClick=${onHint}>Pista · Hint</button>`}
       </div>`}
+      ${!locked && toEs && html`<div class="tiny" style="margin-top:8px">
+        Las tildes no cuentan como error · Missing accents are not marked wrong</div>`}
       ${hinted && !locked && html`<div class="banner info" style="margin-top:12px">
-        Empieza por <b>${(ex.answer || "").slice(0, 2)}…</b> (${(ex.answer || "").length} letras)</div>`}
+        Empieza por <b>${(ex.answer || "").slice(0, 2)}…</b> (${(ex.answer || "").length} letras · letters)</div>`}
     </form>`;
 }
 
@@ -287,12 +413,14 @@ function ChunkRead({ ex, phase, onAnswer }) {
   const [tapped, setTapped] = useState(0);
   return html`
     <div>
-      <${Kicker}>Lee y toca las palabras<//>
+      <${Kicker} k="chunk" />
       <div class="q-sub" style="margin-bottom:12px">
         Toca cualquier palabra para ver qué significa. Cuando lo entiendas, sigue.
+        <span class="kick-en">Tap any word to see its meaning. Carry on when you understand it.</span>
       </div>
       <div class="card">
         <${TappableSentence} chunks=${s.chunks} onWord=${() => setTapped((n) => n + 1)} />
+        <${EnLine} en=${s.en} onShow=${() => setTapped((n) => n + 4)} />
       </div>
       <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
         <${SpeakButton} text=${s.es} label="🔊 Escuchar" />
@@ -301,7 +429,7 @@ function ChunkRead({ ex, phase, onAnswer }) {
       <div class="srcline">${s.src}</div>
       ${phase === "ask" && html`
         <button class="btn primary block" style="margin-top:18px"
-          onClick=${() => onAnswer(true, { grade: tapped > 3 ? HARD : GOOD })}>Lo entiendo</button>`}
+          onClick=${() => onAnswer(true, { grade: tapped > 3 ? HARD : GOOD })}>Lo entiendo · I understand</button>`}
     </div>`;
 }
 
@@ -312,11 +440,12 @@ function Gap({ ex, phase, result, onAnswer }) {
   const chosen = sel != null ? ex.options[sel] : "______";
   return html`
     <div>
-      <${Kicker}>Completa la frase<//>
+      <${Kicker} k=${ex.fmt || "gap"} />
       <div class="card">
         <div class="sentence" style="font-size:18px">
           ${parts[0]}<b style=${{ color: locked ? (result?.correct ? "var(--brand)" : "var(--bad)") : "var(--accent)" }}>${chosen}</b>${parts.slice(1).join(ex.blank)}
         </div>
+        ${ex.enLine && html`<div class="tr-en">${ex.enLine}</div>`}
       </div>
       <div class="options">
         ${ex.options.map((o, k) => html`
@@ -325,7 +454,7 @@ function Gap({ ex, phase, result, onAnswer }) {
             <span class="k">${"ABCD"[k]}</span><span>${o}</span>
           </button>`)}
       </div>
-      <div class="srcline">${ex.src}</div>
+      <div class="srcline">${ex.src || ""}</div>
     </div>`;
 }
 
@@ -339,8 +468,10 @@ function Order({ ex, phase, result, onAnswer }) {
   };
   return html`
     <div>
-      <${Kicker}>Ordena la frase<//>
-      <div class="q-sub" style="margin-bottom:10px">Toca las palabras en el orden correcto.</div>
+      <${Kicker} k=${ex.fmt || (ex.promptEn ? "order-en" : "order")} />
+      ${ex.promptEn ? html`<div class="card tight"><span class="lang">EN</span><b>${ex.promptEn}</b></div>`
+        : html`<div class="q-sub" style="margin-bottom:10px">Toca las palabras en el orden correcto.
+          <span class="kick-en">Tap the words in the right order.</span></div>`}
       <div class="build-zone">
         ${built.map((b, idx) => html`
           <button class="tile" disabled=${locked}
@@ -352,7 +483,7 @@ function Order({ ex, phase, result, onAnswer }) {
             onClick=${() => setBuilt([...built, { w, k }])}>${w}</button>`)}
       </div>
       ${!locked && html`<button class="btn primary block" style="margin-top:18px"
-        disabled=${!built.length} onClick=${submit}>Comprobar</button>`}
+        disabled=${!built.length} onClick=${submit}>Comprobar · Check</button>`}
     </div>`;
 }
 
@@ -361,7 +492,7 @@ function ListenPick({ ex, phase, result, onAnswer, settings }) {
   const locked = phase === "feedback";
   return html`
     <div>
-      <${Kicker}>¿Qué has oído?<//>
+      <${Kicker} k="listen-pick" />
       <div style="display:flex;gap:10px;margin:14px 0 18px">
         <${SpeakButton} text=${ex.speak} label="🔊 Repetir" cls="btn" />
         <${SpeakButton} text=${ex.speak} slow=${true} label="🐢 Despacio" cls="btn ghost" />
@@ -387,17 +518,44 @@ function ListenType({ ex, phase, result, onAnswer }) {
   };
   return html`
     <form onSubmit=${submit}>
-      <${Kicker}>Escucha y escribe<//>
+      <${Kicker} k="listen-type" />
       <div style="display:flex;gap:10px;margin:14px 0 16px">
         <${SpeakButton} text=${ex.sentence.es} label="🔊 Repetir" cls="btn" />
         <${SpeakButton} text=${ex.sentence.es} slow=${true} label="🐢 Despacio" cls="btn ghost" />
       </div>
       <textarea class="typein" rows="3" disabled=${locked} value=${val}
-        autocapitalize="none" autocorrect="off" spellcheck="false"
-        onInput=${(e) => setVal(e.target.value)} placeholder="Escribe lo que oyes…"></textarea>
+        autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"
+        onKeyDown=${(e) => { if (e.key === "Enter" && !e.shiftKey) submit(e); }}
+        onInput=${(e) => setVal(e.target.value)} placeholder="Escribe lo que oyes… · Type what you hear…"></textarea>
       ${!locked && html`<button class="btn primary block" type="submit" style="margin-top:14px"
-        disabled=${!val.trim()}>Comprobar</button>`}
+        disabled=${!val.trim()}>Comprobar · Check</button>`}
     </form>`;
+}
+
+/** A real exam question, read for its topic: the question has its English on demand. */
+function Comprehension({ ex, phase, result, onAnswer, onHint, hinted }) {
+  const [sel, setSel] = useState(null);
+  const locked = phase === "feedback";
+  const item = ex.item;
+  return html`
+    <div>
+      <${Kicker} k="comprehension" />
+      <div class="card">
+        <${TappableSentence} text=${item.q} />
+        ${(hinted || locked) && item.en ? html`<div class="tr-en">${item.en}</div>` : null}
+      </div>
+      <div class="q-sub" style="margin:8px 0 4px">${ex.sub}<span class="kick-en">What is this exam question about?</span></div>
+      <div class="options">
+        ${ex.options.map((o, k) => html`
+          <button class=${optCls(k, sel, ex.answer, locked)} disabled=${locked}
+            onClick=${() => { setSel(k); onAnswer(k === ex.answer, { chosenIndex: k }); }}>
+            <span class="k">${"ABCD"[k]}</span>
+            <span>${o}${ex.optionsEn?.[k] ? html`<span class="opt-en">${ex.optionsEn[k]}</span>` : ""}</span>
+          </button>`)}
+      </div>
+      ${!locked && !hinted && item.en && html`
+        <button class="btn sm ghost" style="margin-top:14px" onClick=${onHint}>Traducir pregunta · Translate question</button>`}
+    </div>`;
 }
 
 function TheoryQuestion({ ex, phase, result, onAnswer, examMode, onHint, hinted }) {
@@ -450,30 +608,33 @@ function TranslatePanel({ q }) {
     </div>`;
 }
 
-function GrammarDrill({ ex, phase, result, onAnswer }) {
+function GrammarDrill({ ex, phase, result, onAnswer, onHint }) {
   const g = ex.grammar;
   const [sel, setSel] = useState(null);
   const locked = phase === "feedback";
   const opts = [
-    `Sí — «${ex.marker}» cambia o limita la regla.`,
-    `No — «${ex.marker}» no afecta a la regla.`,
+    [`Sí — «${ex.marker}» cambia o limita la regla.`, `Yes — «${ex.marker}» changes or limits the rule.`],
+    [`No — «${ex.marker}» no afecta a la regla.`, `No — «${ex.marker}» does not affect the rule.`],
   ];
   return html`
     <div>
-      <${Kicker}>Gramática · ${g.title}<//>
-      <div class="banner info"><b>${g.title}.</b> ${g.explain}</div>
+      <${Kicker} k="grammar" extra=${g.title} />
+      <div class="banner info"><b>${g.title}</b>${g.titleEn ? html` <i>(${g.titleEn})</i>` : ""}. ${g.explain}</div>
       <div class="card">
         <${TappableSentence} chunks=${ex.sentence.chunks} />
+        <${EnLine} en=${ex.sentence.en} onShow=${onHint} />
       </div>
       <div class="q-sub" style="margin:14px 0 8px">
         En esta frase, ¿la palabra <b>«${ex.marker}»</b> introduce una excepción o una condición
         que cambia cuándo se aplica la norma?
+        <span class="kick-en">In this sentence, does «${ex.marker}» bring in an exception or a condition
+        that changes when the rule applies?</span>
       </div>
       <div class="options">
-        ${opts.map((o, k) => html`
+        ${opts.map(([o, en], k) => html`
           <button class=${optCls(k, sel, 0, locked)} disabled=${locked}
             onClick=${() => { setSel(k); onAnswer(k === 0, { chosenIndex: k }); }}>
-            <span class="k">${"AB"[k]}</span><span>${o}</span>
+            <span class="k">${"AB"[k]}</span><span>${o}<span class="opt-en">${en}</span></span>
           </button>`)}
       </div>
       <div class="srcline">${ex.src} · aparece en ${g.hits} frases reales (${g.pct}%)</div>
@@ -482,26 +643,42 @@ function GrammarDrill({ ex, phase, result, onAnswer }) {
 
 /* -------------------------------------------------------------- feedback */
 
-function Feedback({ ex, result, onNext, examMode }) {
-  const ok = result.correct;
+/** What to show as "the correct answer", with its translation. */
+function correctOf(ex) {
   const q = ex.question;
-  const correctText =
-    q ? q.options[q.answer] :
-    ex.type === "type-in" ? ex.answer :
-    ex.type === "order" || ex.type === "listen-type" ? ex.sentence.es :
-    ex.options ? ex.options[ex.answer] : null;
+  if (q) return { text: q.options[q.answer], en: q.optionsEn?.[q.answer] || null };
+  if (ex.type === "type-in") return { text: ex.answer, en: null };
+  if (ex.type === "order" || ex.type === "listen-type") return { text: ex.sentence.es, en: ex.sentence.en || null };
+  if (ex.type === "comprehension") return { text: ex.options[ex.answer], en: ex.optionsEn?.[ex.answer] || null };
+  if (ex.options) return { text: ex.options[ex.answer], en: ex.optionsEn?.[ex.answer] || null };
+  return null;
+}
+
+function Feedback({ ex, result, onNext, examMode, onOverride }) {
+  const ok = result.correct;
+  const right = correctOf(ex);
+  const rv = examMode ? null : ex.reveal;
 
   useEffect(() => {
     const k = (e) => { if (e.key === "Enter") onNext(); };
-    window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
+    // Let the Enter that submitted a typed answer finish before listening.
+    const t = setTimeout(() => window.addEventListener("keydown", k), 250);
+    return () => { clearTimeout(t); window.removeEventListener("keydown", k); };
   }, [onNext]);
 
   return html`
     <div class=${"feedback " + (ok ? "ok" : "no")}>
       <div class="inner">
-        <div class="title">${ok ? "✅ ¡Correcto!" : "❌ No era esa"}</div>
-        ${!ok && correctText && html`<div class="why"><b>Respuesta correcta:</b> ${correctText}</div>`}
+        <div class="title">${ok ? (result.overridden ? "✅ Anotado como correcto" : "✅ ¡Correcto!") : "❌ No era esa"}</div>
+        ${!ok && right && html`<div class="why"><b>Respuesta correcta:</b> ${right.text}
+          ${right.en && !examMode ? html`<span class="fb-en">${right.en}</span>` : ""}</div>`}
+        ${result.note && html`<div class="why">✏️ ${result.note}</div>`}
+        ${rv && (rv.word || rv.es || rv.en) && html`
+          <div class="fb-reveal">
+            ${rv.word && html`<div><b>${rv.word}</b></div>`}
+            ${rv.es && !(!ok && rv.es === right?.text) && html`<div>${rv.es}</div>`}
+            ${rv.en && html`<div class="fb-en">${rv.en}</div>`}
+          </div>`}
         ${!ok && result.err && html`
           <div>
             <span class=${"errtag " + (result.err.lang ? "lang" : "theory")}>
@@ -514,7 +691,11 @@ function Feedback({ ex, result, onNext, examMode }) {
           </div>`}
         ${ok && ex.explain && html`<div class="why">${ex.explain}</div>`}
         ${ex.src && html`<div class="src">${ex.src}</div>`}
-        <button class=${"btn block " + (ok ? "primary" : "")} onClick=${onNext}>Continuar</button>
+        <div style="display:flex;gap:8px;align-items:center">
+          ${!ok && ex.allowOverride && html`<button class="btn sm ghost" style="margin-top:12px"
+            onClick=${onOverride}>Mi respuesta era correcta</button>`}
+          <button class=${"btn block " + (ok ? "primary" : "")} onClick=${onNext}>Continuar</button>
+        </div>
       </div>
     </div>`;
 }

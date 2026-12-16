@@ -323,6 +323,19 @@ a { color: var(--accent); }
 .gloss .en { color: var(--accent); font-weight: 700; }
 .gloss .note { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
 
+/* bilingual instructions, translations, feedback */
+.kick-en { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--faint); margin-top: 2px; }
+.q-sub .kick-en { font-size: 12.5px; }
+.lang { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent); border: 1.5px solid var(--accent);
+  border-radius: 6px; padding: 1px 5px; margin-right: 8px; vertical-align: middle; }
+.opt-en { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.enline { margin-top: 6px; }
+.ctx { font-size: 18px; line-height: 2; font-weight: 600; }
+.ctx .mark { color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 1px 4px; }
+.fb-en { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.fb-reveal { font-size: 14px; margin-top: 8px; line-height: 1.45; padding: 8px 10px; border-radius: 10px; background: var(--surface); }
+.feedback .inner { max-height: 70dvh; overflow-y: auto; }
+
 /* question + answers translation panel */
 .tr-row { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
 .tr-row + .tr-row { border-top: 1px solid var(--line); }

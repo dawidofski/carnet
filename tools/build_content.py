@@ -583,6 +583,33 @@ meta = {
     "totals": {},
 }
 
+# ---- English and example sentences (generated, reviewed by sampling) -------
+TX = {k: v for k, v in load("tools/term_examples.json").items() if not k.startswith("_")}
+for t in terms:
+    x = TX.get(t["id"])
+    if not x:
+        continue
+    t["en"] = t["en"] or x.get("en")
+    for k in ("simpleEn", "exampleEn", "ex"):
+        if x.get(k):
+            t[k] = x[k]
+STR = {k: v for k, v in load("tools/sentence_translations.json").items() if not k.startswith("_")}
+for s in sentences:
+    if s["id"] in STR:
+        s["en"] = STR[s["id"]]
+CTR = {k: v for k, v in load("tools/comprehension_translations.json").items() if not k.startswith("_")}
+for c in comp:
+    if c["id"] in CTR:
+        c["en"] = CTR[c["id"]]
+UI = load("tools/ui_translations.json")
+for t in topics:
+    t.update(UI["topics"].get(str(t["n"]), {}))
+for g in grammar:
+    if g["id"] in UI["grammar"]:
+        g["titleEn"] = UI["grammar"][g["id"]]
+missing = [t["head"] for t in terms if not t.get("en") or not t.get("ex")]
+print(f"  english: {len(terms) - len(missing)} terms complete, missing: {missing[:10]}")
+
 print("writing app/data:")
 save("topics.json", topics)
 save("terms.json", terms)

@@ -100,7 +100,15 @@ function TermSheet({ term, cards, onClose }) {
         <div class="card tight" style="margin-top:12px">
           <div class="tiny">EN ESPAÑOL SENCILLO</div>
           <div>${term.simple}</div>
+          ${term.simpleEn && html`<div class="tr-en">${term.simpleEn}</div>`}
         </div>`}
+
+      ${term.ex?.length ? html`
+        <div class="card tight">
+          <div class="tiny">EJEMPLOS · EXAMPLES</div>
+          ${term.ex.map((x) => html`<div style="margin-top:8px;font-size:14.5px">${x.es}
+            <div class="tr-en">${x.en}</div></div>`)}
+        </div>` : null}
 
       ${term.note && html`<div class="banner warn"><b>Corrección:</b> ${term.note}</div>`}
 
@@ -111,6 +119,7 @@ function TermSheet({ term, cards, onClose }) {
         <div class="card tight">
           <div class="tiny">EJEMPLO DEL MANUAL</div>
           <div style="margin-top:4px">${term.example}</div>
+          ${term.exampleEn && html`<div class="tr-en">${term.exampleEn}</div>`}
           <div class="srcline">${term.exampleSrc}</div>
         </div>`}
 
@@ -134,13 +143,15 @@ function TermSheet({ term, cards, onClose }) {
         <div class="card tight">
           <div class="tiny">APARECE EN ESTAS FRASES</div>
           ${sentences.slice(0, 3).map((s) => html`
-            <div style="margin-top:8px;font-size:14.5px">${s.es}<div class="srcline">${s.src}</div></div>`)}
+            <div style="margin-top:8px;font-size:14.5px">${s.es}
+              ${s.en && html`<div class="tr-en">${s.en}</div>`}<div class="srcline">${s.src}</div></div>`)}
         </div>`}
 
       ${questions.length > 0 && html`
         <div class="card tight">
           <div class="tiny">APARECE EN ${questions.length} PREGUNTA${questions.length > 1 ? "S" : ""} DE EXAMEN</div>
           <div style="margin-top:6px;font-size:14.5px">${questions[0].q}</div>
+          ${questions[0].qEn && html`<div class="tr-en">${questions[0].qEn}</div>`}
           <div class="srcline">${questions[0].src}</div>
         </div>`}
 
