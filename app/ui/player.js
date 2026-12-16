@@ -63,7 +63,24 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
     let errInfo = null;
     last.current = null;
 
-    if (ex.type === "term-intro") await introduce(ex.term);
+    // Screens that only show something (a new word, a sentence to read) are
+    // not questions: no "correct", no answer counted, straight on to the next.
+    if (isInfo(ex)) {
+      if (ex.type === "term-intro") await introduce(ex.term);
+      if (ex.review) {
+        // Reading a sentence still schedules that sentence for a real test later.
+        const card = await getCard(ex.review.itemType, ex.review.itemId, ex.review.ability);
+        if (card.state === "new") {
+          await putCard({ ...card, due: Date.now() + INTRO_DELAY_MS });
+        }
+      }
+      await bumpSession({ xp: XP.newTerm, seconds: Math.round(ms / 1000) });
+      setStats((s) => ({ ...s, xp: s.xp + XP.newTerm }));
+      setResult(null);
+      setPhase("ask");
+      setI(i + 1);
+      return;
+    }
 
     let before = null, after = null;
     if (ex.review) {
@@ -171,6 +188,9 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
           onOverride=${overrideCorrect} />`}
     </div>`;
 }
+
+/** Not a question: the learner is shown something and taps on. */
+export const isInfo = (ex) => ex.type === "term-intro" || ex.type === "chunk";
 
 /** A fresh exercise on the same item, in another format where there is one. */
 function retryOf(ex, card) {
@@ -307,7 +327,7 @@ function TermIntro({ ex, onAnswer, phase }) {
       ${t.src && html`<div class="srcline">Fuente: ${t.src}</div>`}
       ${phase === "ask" && html`
         <button class="btn primary block" style="margin-top:16px"
-          onClick=${() => onAnswer(true, { grade: GOOD })}>Entendido · Got it</button>`}
+          onClick=${() => onAnswer(true)}>Entendido · Got it</button>`}
     </div>`;
 }
 
@@ -429,7 +449,7 @@ function ChunkRead({ ex, phase, onAnswer }) {
       <div class="srcline">${s.src}</div>
       ${phase === "ask" && html`
         <button class="btn primary block" style="margin-top:18px"
-          onClick=${() => onAnswer(true, { grade: tapped > 3 ? HARD : GOOD })}>Lo entiendo · I understand</button>`}
+          onClick=${() => onAnswer(true)}>Lo entiendo · I understand</button>`}
     </div>`;
 }
 
