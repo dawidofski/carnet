@@ -448,32 +448,61 @@ export async function cardsFor(itemType, ids, ability) {
   return m;
 }
 
+/** Official questions answered correctly at least once (ids). */
+export async function correctQuestionIds() {
+  const rows = await db.attempts.where("itemType").equals("question").toArray();
+  return new Set(rows.filter((a) => a.correct).map((a) => a.itemId));
+}
+
+/* How much of a topic is done, the way the path shows it. Words and the
+   topic's official exam questions both count, so a daily session full of exam
+   questions moves the path as much as a lesson does. Progress only goes up:
+   a question once answered right stays counted. */
+const WORD_SHARE = 0.6;
+const WORD_CREDIT = { new: 0, learning: 0.4, strong: 0.7, mastered: 1 };
+
 /** Terms ready to be introduced or reviewed in a topic. */
-export async function topicState(n) {
+export async function topicState(n, rightIds = null) {
   const terms = termsOf(n);
   const cards = await cardsFor("term", terms.map((t) => t.id), "recognition");
   const comp = await cardsFor("term", terms.map((t) => t.id), "comprehension");
-  let mastered = 0, learning = 0, fresh = 0;
+  let mastered = 0, learning = 0, fresh = 0, wordCredit = 0;
   for (const t of terms) {
     const c = cards.get(t.id);
     const m = maturity(c);
     if (m === "new") fresh++;
     else if (m === "mastered" && maturity(comp.get(t.id)) !== "new") mastered++;
     else learning++;
+    // "mastered" here also needs the word understood in context, as above.
+    const credit = m === "mastered" && maturity(comp.get(t.id)) === "new" ? "strong" : m;
+    wordCredit += WORD_CREDIT[credit] || 0;
   }
   const qs = officialOf(n);
   const qc = await cardsFor("question", qs.map((q) => q.id), "contextual");
   const qSeen = qs.filter((q) => qc.get(q.id)).length;
-  const total = terms.length || 1;
+  const right = rightIds || await correctQuestionIds();
+  const qRight = qs.filter((q) => right.has(q.id)).length;
+
+  const words = terms.length ? wordCredit / terms.length : null;
+  const questions = qs.length ? qRight / qs.length : null;
+  const share = words == null ? 0 : questions == null ? 1 : WORD_SHARE;
+  const blended = (words || 0) * share + (questions || 0) * (1 - share);
+  // Never below the old words-only figure, so switching to the blended
+  // measure cannot re-lock a topic or take away a star already earned.
+  const wordsOnly = terms.length ? (mastered + learning * 0.4) / terms.length : 0;
+  const done = Math.max(blended, wordsOnly);
   return {
     n, terms: terms.length, mastered, learning, fresh,
-    progress: Math.round(((mastered + learning * 0.4) / total) * 100),
-    official: qs.length, officialSeen: qSeen,
+    progress: Math.min(100, Math.round(done * 100)),
+    wordsPct: words == null ? null : Math.round(words * 100),
+    questionsPct: questions == null ? null : Math.round(questions * 100),
+    official: qs.length, officialSeen: qSeen, officialRight: qRight,
   };
 }
 
 export async function allTopicStates() {
-  return Promise.all(C.topics.map((t) => topicState(t.n)));
+  const right = await correctQuestionIds();
+  return Promise.all(C.topics.map((t) => topicState(t.n, right)));
 }
 
 /**
