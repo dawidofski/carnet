@@ -135,9 +135,11 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
     // and the retry. Otherwise the card (due again in minutes) brings it back
     // in the next session.
     if (!examMode && result && !result.correct) {
-      const extra = remediationFor(ex, result.err).filter((e) => e && e.wordKey !== ex.wordKey);
+      const extra = ex.retry ? [] : remediationFor(ex, result.err).filter((e) => e && e.wordKey !== ex.wordKey);
       const rest = [...extra, ...queue.slice(i + 1)];
-      const retry = retryOf(ex, last.current?.after);
+      // One retry per item: a retry answered wrong is left to FSRS (due again in
+      // minutes), so a bad day cannot grow the session without end.
+      const retry = ex.retry ? null : retryOf(ex, last.current?.after);
       const gap = SPACING.MIN_BETWEEN;
       if (retry && rest.length >= gap) {
         let at = gap;
