@@ -1,0 +1,92 @@
+{
+"_doc": "English titles for topics (titleEn, subEn) and grammar structures (titleEn).",
+"topics": {
+"1": {
+"titleEn": "Definitions",
+"subEn": "Vehicles, people and categories"
+},
+"2": {
+"titleEn": "Documents",
+"subEn": "Licences, documents and procedures"
+},
+"3": {
+"titleEn": "The driver's condition",
+"subEn": "Alcohol, drugs, fatigue and health"
+},
+"4": {
+"titleEn": "Duties of drivers and pedestrians",
+"subEn": "What every road user must do"
+},
+"5": {
+"titleEn": "Safety devices",
+"subEn": "Seat belt, airbag, helmet and child seats"
+},
+"6": {
+"titleEn": "Parts of the vehicle",
+"subEn": "Controls, mirrors and windscreen"
+},
+"7": {
+"titleEn": "Lights",
+"subEn": "Each light and when to use it"
+},
+"8": {
+"titleEn": "Traffic signs",
+"subEn": "Signs, road markings, traffic lights and officers"
+},
+"9": {
+"titleEn": "The road",
+"subEn": "Types of road, lanes and hard shoulder"
+},
+"10": {
+"titleEn": "Speed and distances",
+"subEn": "Limits and safe distances"
+},
+"11": {
+"titleEn": "Manoeuvres",
+"subEn": "Overtaking, turning, stopping and parking"
+},
+"12": {
+"titleEn": "Priority rules",
+"subEn": "Who has right of way"
+},
+"13": {
+"titleEn": "Carrying passengers and loads",
+"subEn": "Passengers, loads and signalling"
+},
+"14": {
+"titleEn": "Driving safely",
+"subEn": "Defensive driving in practice"
+},
+"15": {
+"titleEn": "Mechanics and maintenance",
+"subEn": "Tyres, brakes, engine and inspections"
+},
+"16": {
+"titleEn": "Traffic accidents",
+"subEn": "PAS rule, first aid and emergencies"
+},
+"17": {
+"titleEn": "Preventive and efficient driving",
+"subEn": "Anticipation and saving fuel"
+},
+"18": {
+"titleEn": "The points licence",
+"subEn": "The points system"
+}
+},
+"grammar": {
+"gdebe": "Obligation: must / shall",
+"gpuede": "Permission: may / will be allowed to",
+"gsubj": "Subjunctive after «que»",
+"gger": "Gerund: -ando / -iendo",
+"gsiempreque": "Condition: provided that / when",
+"gsi": "Conditional with «si» (if)",
+"gse": "Impersonal «se» (one / it is…)",
+"gpermiso": "Permitted · prohibited · compulsory",
+"gnormagen": "As a general rule",
+"gsalvo": "Exceptions: except / unless",
+"glimites": "At least vs at most",
+"gningun": "Absolute negation: under no circumstances",
+"gaunque": "Concession: although / even if"
+}
+}

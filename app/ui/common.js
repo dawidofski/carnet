@@ -56,7 +56,7 @@ const glossOf = (p) => (p.g?.en ? p.g : lookup(p.t) || p.g || null);
 // Only one gloss bubble on screen, even with several sentences side by side.
 let closeOpenGloss = null;
 
-export function TappableSentence({ chunks, text, onWord, hideGloss = false }) {
+export function TappableSentence({ chunks, text, onWord, hideGloss = false, inline = false }) {
   const [open, setOpen] = useState(null);
   const parts = chunks || tokenise(text || "");
   const show = (i, part) => {
@@ -68,9 +68,10 @@ export function TappableSentence({ chunks, text, onWord, hideGloss = false }) {
   };
   const cur = open != null ? parts[open] : null;
   const g = cur ? glossOf(cur) : null;
+  const Wrap = inline ? "span" : "div";
   return html`
-    <div>
-      <div class="sentence">
+    <${Wrap}>
+      <${Wrap} class=${inline ? "" : "sentence"}>
         ${parts.map((p, i) => {
           if (!/[a-záéíóúüñ]/i.test(p.t)) return html`<span>${p.t}</span>`;
           const known = !!glossOf(p);
@@ -78,13 +79,13 @@ export function TappableSentence({ chunks, text, onWord, hideGloss = false }) {
             class=${"w " + (known ? "has " : "none ") + (open === i ? "on" : "")}
             onClick=${() => show(i, p)}>${p.t}</span>`;
         })}
-      </div>
+      </${Wrap}>
       ${!hideGloss && g && html`
         <div class="gloss" onClick=${() => setOpen(null)}>
           <b>${cur.t}</b> — <span class="en">${g.en || "—"}</span>
           ${g.note && html`<div class="note">${g.note}</div>`}
         </div>`}
-    </div>`;
+    </${Wrap}>`;
 }
 
 export function tokenise(text) {

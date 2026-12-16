@@ -52,6 +52,7 @@ Then open `http://localhost:8123`. It must be served over http — opening
 | **840** official DGT questions | from `revista.dgt.es` (issues 224–279) plus the nº240 supplement, with verified answers and photos (6 more are quarantined as out of date) |
 | **508** practice questions | generated from the manuals, each citing its source |
 | **2,927** real exam questions | authentic wording, used for comprehension training |
+| **648** example sentences | two per word, each with English, for context, gap and sentence exercises |
 | **4,576** dictionary entries | every word form in the app is tappable: 610 hand-curated, the rest bulk-glossed (`tools/lexicon_extra.json`) |
 | **1,354** translated questions | full English for each question and each answer, shown on demand (`tools/question_translations.json`) |
 | **13** grammar structures | ranked by how often they actually appear |
@@ -110,6 +111,41 @@ a countdown badge:
 
 The app also tells you honestly whether the date is realistic: *"Para ver todas
 las preguntas harían falta 70 al día. Es mucho."*
+
+### Learning words: no test right after the answer
+
+A new word is never tested on the screen after its introduction. The planner
+(`arrange()` in `app/lib/session.js`) puts at least 3 other exercises, covering
+at least 2 other words, between a word's introduction and its first test. A
+test that cannot be spaced that way is dropped for today: the word's card is
+already due ten minutes later, so it comes back in the next session instead.
+Lessons start with words met before (due ones, then the ones that keep going
+wrong), and new words are introduced in between.
+
+Each word is tested in a format that matches how well that ability is known,
+and the format rotates so answers can't be learnt by position:
+
+| | first test | still shaky | holding for days | holding for a week+ |
+|---|---|---|---|---|
+| **Spanish → English** | multiple choice | + word in context | + type the English | + whole-sentence meaning |
+| **English → Spanish** | multiple choice | + fill the gap (choice) | type the Spanish, build the sentence | + fill the gap (typed) |
+| **In context** | word in context | + gap, plain-Spanish definition | + sentence meaning | + typed gap |
+
+English → Spanish starts as soon as Spanish → English has been passed once, so
+both directions are always practised. A wrong answer is re-asked later in the
+same session in a *different* format (never immediately), and FSRS brings it
+back within minutes; correct answers push the next review further out.
+
+Typed answers ignore case, punctuation and a leading article. Missing accents
+count as right, with the correct spelling shown; one slip in a long word counts
+as right-but-hard. For typed English, any listed sense is accepted, and
+"Mi respuesta era correcta" fixes a synonym the checker didn't know.
+
+Every Spanish text has English: each word has two example sentences with
+translations (`tools/term_examples.json`), and the exam-fact sentences,
+comprehension items, topics and grammar notes are all translated. A
+translation is only shown before answering when it doesn't give the answer
+away; after answering, the feedback always shows the answer with its English.
 
 ### Five abilities per word
 
