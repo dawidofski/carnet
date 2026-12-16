@@ -2,7 +2,7 @@
    App shell + content JSON are precached so the whole app works offline.
    Question photos are cached as they are seen, with a size cap. */
 
-const VERSION = "v9";
+const VERSION = "v10";
 const SHELL = `micarnet-shell-${VERSION}`;
 const DATA = `micarnet-data-${VERSION}`;
 const MEDIA = `micarnet-media-${VERSION}`;

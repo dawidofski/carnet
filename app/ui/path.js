@@ -42,6 +42,10 @@ export function PathView({ onStartLesson, onStartCheckpoint, goal = null }) {
   const unlocked = unlockedUpTo(states, goal);
   const heavy = new Set(highYieldTopics(5));
   const currentTopic = pickFocus(states, unlocked, goal, heavy);
+  // The whole path: every topic weighted by how much it holds (words + official questions).
+  const size = (st) => (st.terms || 0) + (st.official || 0) || 1;
+  const overall = Math.round(states.reduce((n, st) => n + st.progress * size(st), 0) /
+    states.reduce((n, st) => n + size(st), 0));
 
   return html`
     <div class="wrap path">
@@ -52,11 +56,16 @@ export function PathView({ onStartLesson, onStartCheckpoint, goal = null }) {
           ${C.topics.find((t) => t.n === currentTopic.n)?.icon} ${C.topics.find((t) => t.n === currentTopic.n)?.title}
         </h2>
         <div style="opacity:.9;font-size:14px">
-          ${currentTopic.mastered} de ${currentTopic.terms} palabras dominadas ·
-          ${currentTopic.officialSeen}/${currentTopic.official} preguntas oficiales vistas
+          ${`${currentTopic.progress}% del tema · palabras ${currentTopic.wordsPct ?? 0}% · preguntas oficiales acertadas ${currentTopic.officialRight}/${currentTopic.official}`}
         </div>
         <div class="bar" style="margin-top:12px;background:rgba(255,255,255,.25)">
           <i style=${{ width: currentTopic.progress + "%", background: "#fff" }}></i>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px;font-weight:700;opacity:.95">
+          <span>Camino completo · Whole path</span><span>${overall}%</span>
+        </div>
+        <div class="bar" style="margin-top:6px;background:rgba(255,255,255,.25)">
+          <i style=${{ width: overall + "%", background: "#fff" }}></i>
         </div>
       </div>
 
