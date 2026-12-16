@@ -29,7 +29,9 @@ export function StatsView({ goal = null }) {
   async function load() {
     const [reviews, attempts, exams, streak, states] = await Promise.all([
       db.reviews.toArray(),
-      db.attempts.toArray(),
+      // Older versions logged "Entendido" on a new word, and "Lo entiendo" on a
+      // sentence, as correct answers. They were never questions: leave them out.
+      db.attempts.toArray().then((rows) => rows.filter((a) => a.itemType !== "term-intro" && a.fmt !== "chunk")),
       db.events.where("type").equals("exam").toArray(),
       streakInfo(),
       allTopicStates(),
