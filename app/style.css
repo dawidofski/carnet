@@ -517,3 +517,5 @@ body.no-en .kick-en { display: none; }
 .confetti i { position: absolute; top: -14px; width: 9px; height: 13px; border-radius: 2px; opacity: 0; animation: fall 1.9s ease-in forwards; }
 @keyframes fall { 0% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(95vh) rotate(560deg) } }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none } .pop { animation: none } }
+.card[style*="gradient"] .kick-en { color: inherit; opacity: .85; }
+.exam-run .q-img { max-height: 32vh; object-fit: contain; }
