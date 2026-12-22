@@ -22,13 +22,13 @@ export const MODAL_SETS = [
 const NUM = /\d+(?:[.,]\d+)?/g;
 
 export const CLASSES = {
-  "language.grammar":  { label: "Gramática española", lang: true,  tip: "Una palabra de excepción o condición cambió el sentido." },
-  "language.vocab":    { label: "Vocabulario español", lang: true, tip: "No conocías una palabra clave de la pregunta." },
-  "language.modal":    { label: "Permitido / prohibido / obligatorio", lang: true, tip: "Confundiste el tipo de obligación." },
-  "language.absolute": { label: "Palabra absoluta", lang: true,    tip: "«nunca», «siempre», «en ningún caso» — revisa si de verdad no hay excepciones." },
-  "theory.number":     { label: "Cifra de la norma", lang: false,  tip: "La regla es correcta, pero fallaste el número." },
-  "theory.rule":       { label: "Conocimiento de la norma", lang: false, tip: "Hay que repasar la norma en sí." },
-  careless:            { label: "Despiste", lang: false,          tip: "Fuiste demasiado rápido. Esta no cuenta como fallo." },
+  "language.grammar":  { label: "Gramática española", en: "Spanish grammar", lang: true,  tip: "Una palabra de excepción o condición cambió el sentido.", tipEn: "An exception or condition word changed the meaning." },
+  "language.vocab":    { label: "Vocabulario español", en: "Spanish vocabulary", lang: true, tip: "No conocías una palabra clave de la pregunta.", tipEn: "You didn't know a key word in the question." },
+  "language.modal":    { label: "Permitido / prohibido / obligatorio", en: "Allowed / forbidden / compulsory", lang: true, tip: "Confundiste el tipo de obligación.", tipEn: "You mixed up allowed, forbidden and compulsory." },
+  "language.absolute": { label: "Palabra absoluta", en: "Absolute word", lang: true,    tip: "«nunca», «siempre», «en ningún caso» — revisa si de verdad no hay excepciones.", tipEn: "\"never\", \"always\", \"under no circumstances\": check whether there really are no exceptions." },
+  "theory.number":     { label: "Cifra de la norma", en: "Number in the rule", lang: false,  tip: "La regla es correcta, pero fallaste el número.", tipEn: "Right rule, wrong number." },
+  "theory.rule":       { label: "Conocimiento de la norma", en: "Knowing the rule", lang: false, tip: "Hay que repasar la norma en sí.", tipEn: "The rule itself needs another look." },
+  careless:            { label: "Despiste", en: "Slip", lang: false,          tip: "Fuiste demasiado rápido.", tipEn: "You went too fast." },
 };
 
 const has = (text, markers) => markers.find((m) => nrm(text).includes(nrm(m)));

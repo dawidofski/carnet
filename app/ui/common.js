@@ -2,6 +2,7 @@ import { h } from "preact";
 import { useState, useEffect, useRef, useCallback } from "preact/hooks";
 import htm from "htm";
 import { C, lookup, nrm } from "../lib/content.js";
+import { savedQuestions, toggleSaved } from "../lib/db.js";
 import * as speech from "../lib/speech.js";
 
 export const html = htm.bind(h);
@@ -28,6 +29,41 @@ export function Sheet({ title, onClose, children }) {
         ${children}
       </div>
     </div>`;
+}
+
+/** English under a Spanish line. Hidden everywhere when English help is off. */
+export const En = ({ children }) => html`<span class="kick-en">${children}</span>`;
+
+/** A question photo that opens full screen; tap again to zoom, drag to look around. */
+export function ZoomImage({ src }) {
+  const [open, setOpen] = useState(false);
+  const [big, setBig] = useState(false);
+  const close = () => { setOpen(false); setBig(false); };
+  useEffect(() => {
+    if (!open) return;
+    const k = (e) => { if (e.key === "Escape") close(); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [open]);
+  return html`
+    <button type="button" class="q-img-btn" aria-label="Ampliar foto · Enlarge photo" onClick=${() => setOpen(true)}>
+      <img class="q-img" loading="lazy" src=${src} alt="" /><span class="zoom-tag">🔍</span>
+    </button>
+    ${open && html`
+      <div class="zoom" role="dialog" aria-label="Foto · Photo">
+        <div class="zoom-scroll">
+          <img src=${src} alt="" class=${big ? "big" : ""} onClick=${() => setBig(!big)} />
+        </div>
+        <button type="button" class="zoom-x" aria-label="Cerrar · Close" onClick=${close}>✕</button>
+      </div>`}`;
+}
+
+/** Bookmark a question to practise later. */
+export function SaveButton({ id }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => { savedQuestions().then((l) => setOn(l.includes(id))); }, [id]);
+  return html`<button type="button" class=${"btn sm ghost save" + (on ? " on" : "")} aria-pressed=${on}
+    onClick=${async () => setOn(await toggleSaved(id))}>${on ? "★ Guardada · Saved" : "☆ Guardar · Save"}</button>`;
 }
 
 export function Toast({ msg }) {

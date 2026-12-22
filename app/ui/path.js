@@ -1,4 +1,4 @@
-import { html, useState, useEffect, Bar, Empty } from "./common.js";
+import { html, useState, useEffect, Bar, En } from "./common.js";
 import { C, termsOf, officialOf } from "../lib/content.js";
 import { allTopicStates, unlockedUpTo } from "../lib/session.js";
 import { GoalStrip } from "./goal.js";
@@ -37,7 +37,7 @@ export function PathView({ onStartLesson, onStartCheckpoint, goal = null }) {
 
   useEffect(() => { allTopicStates().then(setStates); }, [goal && goal.iso]);
 
-  if (!states) return html`<div class="wrap"><div class="empty">Cargando tu camino…</div></div>`;
+  if (!states) return html`<div class="wrap"><div class="empty">Cargando tu camino…<${En}>Loading your path…<//></div></div>`;
 
   const unlocked = unlockedUpTo(states, goal);
   const heavy = new Set(highYieldTopics(5));
@@ -51,12 +51,12 @@ export function PathView({ onStartLesson, onStartCheckpoint, goal = null }) {
     <div class="wrap path">
       <${GoalStrip} settings=${{ examDate: goal && goal.iso, examGoalSetOn: goal && goal.startedIso }} />
       <div class="card" style="background:linear-gradient(135deg,var(--brand),#1f9e78);border:0;color:#fff">
-        <div style="font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.85">TU CAMINO</div>
+        <div style="font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.85">TU CAMINO · YOUR PATH</div>
         <h2 style="color:#fff;font-size:20px;margin:4px 0 2px">
-          ${C.topics.find((t) => t.n === currentTopic.n)?.icon} ${C.topics.find((t) => t.n === currentTopic.n)?.title}
+          ${C.topics.find((t) => t.n === currentTopic.n)?.icon} ${C.topics.find((t) => t.n === currentTopic.n)?.title}<${En}>${C.topics.find((t) => t.n === currentTopic.n)?.titleEn}<//>
         </h2>
         <div style="opacity:.9;font-size:14px">
-          ${`${currentTopic.progress}% del tema · palabras ${currentTopic.wordsPct ?? 0}% · preguntas oficiales acertadas ${currentTopic.officialRight}/${currentTopic.official}`}
+          ${`${currentTopic.progress}% del tema · palabras ${currentTopic.wordsPct ?? 0}% · preguntas acertadas ${currentTopic.officialRight}/${currentTopic.official}`}
         </div>
         <div class="bar" style="margin-top:12px;background:rgba(255,255,255,.25)">
           <i style=${{ width: currentTopic.progress + "%", background: "#fff" }}></i>
@@ -79,8 +79,8 @@ export function PathView({ onStartLesson, onStartCheckpoint, goal = null }) {
             <div class="head" onClick=${() => setOpen(open === t.n ? null : t.n)}>
               <span class="ic">${t.icon}</span>
               <span class="t">
-                <b>Tema ${t.n} · ${t.title}</b>
-                <span>${locked ? "Se abre al avanzar en el tema anterior" : t.sub}</span>
+                <b>${`${t.n}. ${t.title}`}</b>
+                <span>${locked ? "🔒 Avanza en el tema anterior · Finish more of the topic before" : t.titleEn}</span>
               </span>
               <span style="text-align:right">
                 <b style="font-size:14px">${st.progress}%</b>
@@ -103,7 +103,7 @@ export function PathView({ onStartLesson, onStartCheckpoint, goal = null }) {
                         onClick=${() => onStartLesson(t.n, k)}
                         aria-label=${`Tema ${t.n}, lección ${k + 1}`}>
                         ${state === "current" && k === done && t.n === unlocked
-                          ? html`<span class="start-bubble">EMPEZAR</span>` : null}
+                          ? html`<span class="start-bubble">EMPEZAR · START</span>` : null}
                         ${state === "done" ? "★" : state === "current" ? t.icon : "🔒"}
                         ${state === "current" && html`<span class="ring"></span>`}
                       </button>
@@ -114,14 +114,14 @@ export function PathView({ onStartLesson, onStartCheckpoint, goal = null }) {
                     disabled=${done < count}
                     onClick=${() => onStartCheckpoint(t.n)}
                     aria-label=${`Control del tema ${t.n}`}>🏁
-                    <span class="node-label">Control</span>
+                    <span class="node-label">Control · Test</span>
                   </button>
                 </div>
               </div>`}
 
             ${open === t.n && html`
               <div class="card tight">
-                <div class="tiny">CONTENIDO DE ESTE TEMA</div>
+                <div class="tiny">CONTENIDO · CONTENTS</div>
                 <div class="grid3" style="margin-top:8px">
                   <div class="kpi"><b>${t.counts.terms}</b><span>palabras</span></div>
                   <div class="kpi"><b>${t.counts.official}</b><span>oficiales</span></div>
@@ -134,10 +134,10 @@ export function PathView({ onStartLesson, onStartCheckpoint, goal = null }) {
 
       <div class="card" style="margin-top:28px;text-align:center">
         <div style="font-size:30px">🏆</div>
-        <h2>Examen final</h2>
-        <div class="sub">30 preguntas oficiales, 3 fallos como máximo. Igual que el examen real.</div>
+        <h2>Examen final<${En}>Final exam<//></h2>
+        <div class="sub">30 preguntas oficiales, 3 fallos como máximo.<${En}>30 official questions, 3 mistakes at most.<//></div>
         <button class="btn primary block" style="margin-top:14px"
-          onClick=${() => onStartCheckpoint(null)}>Hacer un simulacro</button>
+          onClick=${() => onStartCheckpoint(null)}>Hacer un simulacro · Practice exam</button>
       </div>
     </div>`;
 }

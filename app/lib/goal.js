@@ -18,12 +18,12 @@ import { C } from "./content.js";
 import { todayKey } from "./db.js";
 
 export const MODES = {
-  none:   { label: "Sin fecha",        tone: "info" },
-  plan:   { label: "Con tiempo",       tone: "ok" },
-  steady: { label: "En marcha",        tone: "ok" },
-  sprint: { label: "Recta final",      tone: "warn" },
-  final:  { label: "Última semana",    tone: "bad" },
-  past:   { label: "Fecha pasada",     tone: "info" },
+  none:   { label: "Sin fecha", en: "No date",        tone: "info" },
+  plan:   { label: "Con tiempo", en: "Plenty of time",       tone: "ok" },
+  steady: { label: "En marcha", en: "On the way",        tone: "ok" },
+  sprint: { label: "Recta final", en: "Home straight",      tone: "warn" },
+  final:  { label: "Última semana", en: "Last week",    tone: "bad" },
+  past:   { label: "Fecha pasada", en: "Date passed",     tone: "info" },
 };
 
 /** Whole days from today (local) to an ISO yyyy-mm-dd date. */
@@ -64,11 +64,11 @@ export function goalState(settings, progress = null) {
 
   const g = {
     set, iso, daysLeft, mode, horizonDays,
-    label: MODES[mode].label, tone: MODES[mode].tone,
+    label: `${MODES[mode].label} · ${MODES[mode].en}`, tone: MODES[mode].tone,
     startedIso: settings?.examGoalSetOn || null,
     // filled in below when progress is supplied
     officialTotal: null, officialSeen: null, coveragePct: null,
-    needPerDay: null, minutesSuggested: null, onTrack: null, verdict: null,
+    needPerDay: null, minutesSuggested: null, onTrack: null, verdict: null, verdictEn: null,
     daysSinceSet: null,
   };
   if (!progress) return g;
@@ -94,7 +94,7 @@ export function goalState(settings, progress = null) {
     g.onTrack = (donePerDay == null || !enoughSignal)
       ? null
       : donePerDay >= g.needPerDay * 0.85;
-    g.verdict = verdictFor(g, progress);
+    [g.verdict, g.verdictEn] = verdictFor(g, progress);
   }
   return g;
 }
@@ -109,18 +109,18 @@ function verdictFor(g, progress) {
   const { daysLeft, needPerDay } = g;
   const est = progress.estimate ?? null;          // out of 30
   const need = C.meta?.exam ? C.meta.exam.questions - C.meta.exam.maxWrong : 27;
-  if (daysLeft === 0) return "Hoy es el día. Repasa solo tus fallos y descansa.";
+  if (daysLeft === 0) return ["Hoy es el día. Repasa solo tus fallos y descansa.", "Today is the day. Review only your mistakes, then rest."];
   if (est != null && est >= need && g.coveragePct >= 60) {
-    return "Vas por encima del aprobado. Mantén el ritmo y no dejes de repasar.";
+    return ["Vas por encima del aprobado. Mantén el ritmo.", "You are above the pass mark. Keep going."];
   }
   if (needPerDay > 60) {
-    return `Para ver todas las preguntas harían falta ${needPerDay} al día. Es mucho: ` +
-           "apunta a cubrir los temas con más peso en el examen y acepta no verlas todas.";
+    return [`Para ver todas las preguntas harían falta ${needPerDay} al día. Es mucho: céntrate en los temas con más peso.`,
+      `Seeing every question would take ${needPerDay} a day. That's a lot: focus on the topics that weigh most.`];
   }
   if (needPerDay > 25) {
-    return `Son ${needPerDay} preguntas nuevas al día. Es exigente pero se puede.`;
+    return [`Son ${needPerDay} preguntas nuevas al día. Es exigente, pero se puede.`, `${needPerDay} new questions a day. Demanding, but doable.`];
   }
-  return `Con ${needPerDay} preguntas nuevas al día llegas a tiempo.`;
+  return [`Con ${needPerDay} preguntas nuevas al día llegas a tiempo.`, `${needPerDay} new questions a day gets you there in time.`];
 }
 
 /**

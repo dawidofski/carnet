@@ -1,6 +1,7 @@
-import { html, useState, useEffect, useRef, Bar, TappableSentence, SpeakButton, OriginBadge } from "./common.js";
+import { html, useState, useEffect, useRef, Bar, TappableSentence, SpeakButton, OriginBadge, En, ZoomImage, SaveButton } from "./common.js";
 import { C } from "../lib/content.js";
-import { db, getCard, putCard, logAttempt, bumpSession, ABILITY_LABEL } from "../lib/db.js";
+import { db, getCard, putCard, logAttempt, bumpSession, streakInfo } from "../lib/db.js";
+import { play } from "../lib/fx.js";
 import { review, gradeFrom, AGAIN, HARD, GOOD, maturity } from "../lib/fsrs.js";
 import { classifyError, CLASSES } from "../lib/classify.js";
 import { checkTyped } from "../lib/answer.js";
@@ -14,15 +15,20 @@ const XP = { correct: 10, hinted: 6, wrong: 2, newTerm: 5 };
    or by the due date (in the next one) — never immediately after the intro. */
 const INTRO_DELAY_MS = 10 * 60000;
 
-export function Player({ exercises, title, onDone, settings, goal = null, examMode = false }) {
-  const [queue, setQueue] = useState(exercises);
-  const [i, setI] = useState(0);
+/**
+ * `initial` resumes a saved session; `onSave` is called with the state to keep
+ * after every step, or null once the session is finished. `onPause` is the ✕.
+ */
+export function Player({ exercises, title, onDone, settings, goal = null, examMode = false,
+                         initial = null, onSave = null, onPause = null, onMistakes = null }) {
+  const [queue, setQueue] = useState(initial?.queue || exercises);
+  const [i, setI] = useState(initial?.i || 0);
   const [phase, setPhase] = useState("ask");     // ask | feedback
   const [result, setResult] = useState(null);
-  const [stats, setStats] = useState({ right: 0, wrong: 0, xp: 0, attempts: [] });
+  const [stats, setStats] = useState(initial?.stats || { right: 0, wrong: 0, xp: 0, attempts: [] });
+  const seconds = useRef(initial?.seconds || 0);
   const [hinted, setHinted] = useState(false);
   const startedAt = useRef(Date.now());
-  const sessionStart = useRef(Date.now());
   const last = useRef(null);   // { before, after, attemptId, gained } of the last graded answer
 
   const ex = queue[i];
@@ -45,9 +51,15 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
     }
   }, [i, ex && ex.id]);
 
+  // Saved while the next question waits for its answer; an answered one is
+  // saved as done straight away (see answer), so it is never asked twice.
+  useEffect(() => {
+    onSave?.(ex ? { queue, i, stats, seconds: seconds.current } : null);
+  }, [i, queue]);
+
   if (!ex) {
-    return html`<${Summary} stats=${stats} total=${total} title=${title}
-      seconds=${Math.round((Date.now() - sessionStart.current) / 1000)} onDone=${onDone} />`;
+    return html`<${Summary} stats=${stats} title=${title} seconds=${seconds.current}
+      onDone=${onDone} onMistakes=${onMistakes} />`;
   }
 
   async function introduce(term) {
@@ -62,6 +74,7 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
     const ms = Date.now() - startedAt.current;
     let errInfo = null;
     last.current = null;
+    seconds.current += Math.min(ms, 120000) / 1000;
 
     // Screens that only show something (a new word, a sentence to read) are
     // not questions: no "correct", no answer counted, straight on to the next.
@@ -83,6 +96,7 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
     }
 
     let before = null, after = null;
+    play(correct ? "right" : "wrong");
     if (ex.review) {
       before = await getCard(ex.review.itemType, ex.review.itemId, ex.review.ability);
       const grade = payload.grade ?? gradeFrom(correct, ms, hinted, (ex.cost || 12) * 900);
@@ -117,12 +131,14 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
     await bumpSession({ xp: gained, answered: 1, correct: correct ? 1 : 0, seconds: Math.round(ms / 1000) });
     last.current = { before, after, attemptId, gained };
 
-    setStats((s) => ({
-      right: s.right + (correct ? 1 : 0),
-      wrong: s.wrong + (correct ? 0 : 1),
-      xp: s.xp + gained,
-      attempts: [...s.attempts, { ...attempt, ex }],
-    }));
+    const after2 = {
+      right: stats.right + (correct ? 1 : 0),
+      wrong: stats.wrong + (correct ? 0 : 1),
+      xp: stats.xp + gained,
+      attempts: [...stats.attempts, { ...attempt, ex }],
+    };
+    setStats(after2);
+    if (i + 1 < queue.length) onSave?.({ queue, i: i + 1, stats: after2, seconds: seconds.current });
     setResult({ correct, ...payload, err: errInfo });
     setPhase("feedback");
   }
@@ -175,7 +191,8 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
   return html`
     <div class="player">
       <header>
-        <button class="btn sm ghost" onClick=${() => onDone(stats)}>✕</button>
+        <button class="btn sm ghost" aria-label=${onPause ? "Pausa · Pause" : "Salir · Exit"}
+          onClick=${() => (onPause || onDone)(stats)}>✕</button>
         <${Bar} value=${progress} />
         ${!examMode && html`<span class="stat xp">⚡ ${stats.xp}</span>`}
       </header>
@@ -587,10 +604,11 @@ function TheoryQuestion({ ex, phase, result, onAnswer, examMode, onHint, hinted 
     <div>
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
         <${OriginBadge} origin=${q.origin} />
-        ${!examMode && html`<span class="tiny">${C.topics.find((t) => t.n === q.topic)?.title || ""}</span>`}
+        ${!examMode && html`<span class="tiny" style="flex:1">${C.topics.find((t) => t.n === q.topic)?.title || ""}</span>
+          <${SaveButton} id=${q.id} />`}
       </div>
       <h2 class="q-prompt" style="white-space:pre-line">${q.q}</h2>
-      ${q.img && html`<img class="q-img" loading="lazy" src=${new URL(q.img, base).href} alt="" />`}
+      ${q.img && html`<${ZoomImage} src=${new URL(q.img, base).href} />`}
       <div class="options">
         ${q.options.map((o, k) => html`
           <button class=${optCls(k, sel, q.answer, locked)} disabled=${locked}
@@ -599,7 +617,7 @@ function TheoryQuestion({ ex, phase, result, onAnswer, examMode, onHint, hinted 
           </button>`)}
       </div>
       ${!examMode && !hinted && html`
-        <button class="btn sm ghost" style="margin-top:14px" onClick=${onHint}>Traducir pregunta y respuestas</button>`}
+        <button class="btn sm ghost" style="margin-top:14px" onClick=${onHint}>Traducir pregunta y respuestas · Translate</button>`}
       ${!examMode && hinted && html`<${TranslatePanel} q=${q} />`}
       ${!examMode && hinted && locked && html`<div style="height:45vh"></div>`}
     </div>`;
@@ -663,6 +681,15 @@ function GrammarDrill({ ex, phase, result, onAnswer, onHint }) {
 
 /* -------------------------------------------------------------- feedback */
 
+/** Why the answer is right: the written explanation, or the rule it was made from. */
+export function Why({ q }) {
+  const s = q.sentenceId ? C.byId.get(q.sentenceId) : null;
+  const es = q.why || s?.es, en = q.why ? q.whyEn : s?.en;
+  if (!es) return null;
+  return html`<div class="fb-reveal"><b>¿Por qué? · Why?</b>
+    <div>${es}</div>${en && html`<div class="fb-en">${en}</div>`}</div>`;
+}
+
 /** What to show as "the correct answer", with its translation. */
 function correctOf(ex) {
   const q = ex.question;
@@ -689,9 +716,10 @@ function Feedback({ ex, result, onNext, examMode, onOverride }) {
   return html`
     <div class=${"feedback " + (ok ? "ok" : "no")}>
       <div class="inner">
-        <div class="title">${ok ? (result.overridden ? "✅ Anotado como correcto" : "✅ ¡Correcto!") : "❌ No era esa"}</div>
+        <div class="title">${ok ? (result.overridden ? "✅ Anotado como correcto · Counted as right" : "✅ ¡Correcto! · Correct") : "❌ No era esa · Not quite"}</div>
         ${!ok && right && html`<div class="why"><b>Respuesta correcta:</b> ${right.text}
           ${right.en && !examMode ? html`<span class="fb-en">${right.en}</span>` : ""}</div>`}
+        ${!examMode && ex.question && html`<${Why} q=${ex.question} />`}
         ${result.note && html`<div class="why">✏️ ${result.note}</div>`}
         ${rv && (rv.word || rv.es || rv.en) && html`
           <div class="fb-reveal">
@@ -702,9 +730,9 @@ function Feedback({ ex, result, onNext, examMode, onOverride }) {
         ${!ok && result.err && html`
           <div>
             <span class=${"errtag " + (result.err.lang ? "lang" : "theory")}>
-              ${result.err.lang ? "🗣 " : "🚗 "}${result.err.label}
+              ${result.err.lang ? "🗣 " : "🚗 "}${result.err.label} · ${result.err.en}
             </span>
-            <div class="why">${result.err.tip}</div>
+            <div class="why">${result.err.tip}<${En}>${result.err.tipEn}<//></div>
             ${result.err.terms?.length ? html`
               <div class="why">Palabras a repasar: <b>${result.err.terms.slice(0, 3).map((t) => t.head).join(", ")}</b></div>` : null}
             ${result.err.marker ? html`<div class="why">Fíjate en «<b>${result.err.marker}</b>».</div>` : null}
@@ -713,8 +741,8 @@ function Feedback({ ex, result, onNext, examMode, onOverride }) {
         ${ex.src && html`<div class="src">${ex.src}</div>`}
         <div style="display:flex;gap:8px;align-items:center">
           ${!ok && ex.allowOverride && html`<button class="btn sm ghost" style="margin-top:12px"
-            onClick=${onOverride}>Mi respuesta era correcta</button>`}
-          <button class=${"btn block " + (ok ? "primary" : "")} onClick=${onNext}>Continuar</button>
+            onClick=${onOverride}>Mi respuesta era correcta<${En}>I was right<//></button>`}
+          <button class=${"btn block " + (ok ? "primary" : "")} onClick=${onNext}>Continuar · Next</button>
         </div>
       </div>
     </div>`;
@@ -722,39 +750,51 @@ function Feedback({ ex, result, onNext, examMode, onOverride }) {
 
 /* --------------------------------------------------------------- summary */
 
-function Summary({ stats, total, onDone, seconds, title }) {
-  const acc = stats.right + stats.wrong ? Math.round((stats.right / (stats.right + stats.wrong)) * 100) : 0;
-  const lang = stats.attempts.filter((a) => !a.correct && CLASSES[a.errorClass]?.lang).length;
-  const theory = stats.attempts.filter((a) => !a.correct && a.errorClass && !CLASSES[a.errorClass]?.lang).length;
+function Summary({ stats, onDone, seconds, title, onMistakes }) {
+  const [streak, setStreak] = useState(null);
+  useEffect(() => { play("done"); streakInfo().then(setStreak); }, []);
+  const n = stats.right + stats.wrong;
+  const acc = n ? Math.round((stats.right / n) * 100) : 0;
+  // What is still open at the end: wrong last time, one line per item.
+  const open = new Map();
+  for (const a of stats.attempts) open.set(`${a.itemType}:${a.itemId}:${a.kind}`, a);
+  const wrong = [...open.values()].filter((a) => !a.correct);
+  const lang = wrong.filter((a) => CLASSES[a.errorClass]?.lang).length;
+  const say = acc >= 80 ? ["¡Muy bien!", "Great work!"] : acc >= 50 ? ["¡Buen trabajo!", "Good work!"]
+    : ["¡Sigues avanzando!", "You keep moving forward!"];
   return html`
     <div class="player">
+      ${acc >= 50 && html`<div class="confetti" aria-hidden="true">
+        ${Array.from({ length: 24 }, (_, k) => html`<i style=${{
+          left: (k * 41) % 100 + "%", animationDelay: (k % 8) * 0.09 + "s",
+          background: ["var(--brand)", "var(--accent)", "var(--gold)", "var(--bad)"][k % 4],
+        }}></i>`)}</div>`}
       <div class="body" style="padding-top:40px">
         <div style="text-align:center">
-          <div style="font-size:58px">${acc >= 80 ? "🎉" : acc >= 50 ? "💪" : "📚"}</div>
-          <h2 style="margin:6px 0 2px">${title || "Sesión terminada"}</h2>
-          <div class="sub">${Math.round(seconds / 60)} min · ${stats.right + stats.wrong} respuestas</div>
+          <div class="pop" style="font-size:58px">${acc >= 80 ? "🎉" : acc >= 50 ? "💪" : "🌱"}</div>
+          <h2 style="margin:6px 0 2px">${say[0]}<${En}>${say[1]}<//></h2>
+          <div class="sub">${`${title ? title + " · " : ""}${Math.max(1, Math.round(seconds / 60))} min · ${n} respuestas`}</div>
         </div>
         <div class="grid3" style="margin-top:22px">
-          <div class="kpi"><b>${stats.xp}</b><span>XP ganados</span></div>
-          <div class="kpi"><b>${acc}%</b><span>Aciertos</span></div>
-          <div class="kpi"><b>${stats.wrong}</b><span>Fallos</span></div>
+          <div class="kpi"><b>${acc}%</b><span>aciertos<${En}>correct<//></span></div>
+          <div class="kpi"><b>${`+${stats.xp}`}</b><span>XP</span></div>
+          <div class="kpi"><b>${`${streak?.streak ?? "…"} 🔥`}</b><span>días seguidos<${En}>day streak<//></span></div>
         </div>
-        ${(lang + theory) > 0 && html`
+        ${wrong.length > 0 && html`
           <div class="card">
-            <h3>¿Español o teoría?</h3>
-            <div class="ability">
-              <span>🗣 Español</span><${Bar} value=${(lang / (lang + theory)) * 100} class="accent" /><em>${lang}</em>
-            </div>
-            <div class="ability">
-              <span>🚗 Teoría</span><${Bar} value=${(theory / (lang + theory)) * 100} class="warn" /><em>${theory}</em>
-            </div>
-            <div class="sub" style="margin-top:8px">
-              ${lang > theory
-                ? "La mayoría de tus fallos fueron de comprensión del español, no de la norma. Hoy toca idioma."
-                : "La mayoría de tus fallos fueron de la norma en sí, no del idioma. Vas entendiendo bien el español."}
+            <h3>Para repasar · To review</h3>
+            ${wrong.slice(0, 5).map((a) => html`<div class="why" style="font-size:14px;margin-top:8px">
+              ${a.ex?.question ? html`<b>${a.ex.question.q.replace(/\s+/g, " ").slice(0, 90)}</b><div>${`→ ${a.ex.question.options[a.ex.question.answer]}`}</div>`
+                : html`<b>${a.ex?.reveal?.word || a.ex?.reveal?.es || a.ex?.term?.es || ""}</b>
+                    ${a.ex?.reveal?.word ? "" : html`<${En}>${a.ex?.reveal?.en}<//>`}`}</div>`)}
+            <div class="sub" style="margin-top:12px">
+              ${lang > wrong.length / 2 ? "Casi todo fue por el español, no por la norma." : "Vuelven pronto, en otro formato."}
+              <${En}>${lang > wrong.length / 2 ? "Mostly the Spanish, not the rule." : "They come back soon, in another format."}<//>
             </div>
           </div>`}
-        <button class="btn primary block" style="margin-top:20px" onClick=${() => onDone(stats)}>Terminar</button>
+        <button class="btn primary block" style="margin-top:20px" onClick=${() => onDone(stats)}>Terminar · Done</button>
+        ${wrong.length > 0 && onMistakes && html`
+          <button class="btn ghost block" style="margin-top:10px" onClick=${onMistakes}>Repasar mis fallos · Review my mistakes</button>`}
       </div>
     </div>`;
 }

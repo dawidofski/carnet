@@ -1,130 +1,103 @@
-import { html, useState, useEffect, Bar, Empty } from "./common.js";
+import { html, useState, useEffect, Bar, En } from "./common.js";
 import { C } from "../lib/content.js";
-import { db, countDue, streakInfo, todayKey, getSettings, setSetting } from "../lib/db.js";
-import { buildDaily, allTopicStates, unlockedUpTo } from "../lib/session.js";
-import { splitAttempts } from "../lib/classify.js";
+import { db, streakInfo, todayKey, loadDraft, savedQuestions } from "../lib/db.js";
+import { buildDaily, buildMistakes, buildSaved, openMistakes, allTopicStates, unlockedUpTo } from "../lib/session.js";
+import { weekSummary } from "../lib/progress.js";
 import { GoalCard } from "./goal.js";
 
-const GOALS = [5, 10, 15, 30];
-
-export function HomeView({ settings, onStartDaily, onStartLesson, reload, goal, onToast, onStartExam }) {
+/** One thing to do, one big button. Everything else sits below it. */
+export function HomeView({ settings, onStart, onResume, onStartLesson, reload, goal, onToast, onStartExam }) {
   const [info, setInfo] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => { load(); }, [settings.dailyMinutes, settings.examDate]);
 
   async function load() {
-    const [due, streak, today, states, recent] = await Promise.all([
-      countDue(),
-      streakInfo(),
-      db.sessions.get(todayKey()),
-      allTopicStates(),
-      db.attempts.where("ts").above(Date.now() - 7 * 86400000).toArray(),
+    const [streak, today, states, draft, wrong, saved, week, plan] = await Promise.all([
+      streakInfo(), db.sessions.get(todayKey()), allTopicStates(), loadDraft("session"),
+      openMistakes(), savedQuestions(), weekSummary(), buildDaily(settings.dailyMinutes, goal),
     ]);
-    const plan = await buildDaily(settings.dailyMinutes, goal);
-    const unlocked = unlockedUpTo(states, goal);
-    setInfo({ due, streak, today, states, plan, unlocked, split: splitAttempts(recent) });
+    setInfo({ streak, today, draft, plan, week, wrong: wrong.length, saved: saved.length, unlocked: unlockedUpTo(states, goal) });
   }
 
-  if (!info) return html`<div class="wrap"><div class="empty">Preparando tu sesión…</div></div>`;
+  if (!info) return html`<div class="wrap"><div class="empty">Preparando tu sesión…<${En}>Getting your session ready…<//></div></div>`;
 
-  const { due, streak, today, plan, states, unlocked, split } = info;
+  const { streak, today, draft, plan, week, wrong, saved, unlocked } = info;
   const goalXp = settings.dailyMinutes * 12;
   const xp = today?.xp || 0;
-  const goalDone = xp >= goalXp;
-  const mix = countKinds(plan.exercises);
+  const done = xp >= goalXp;
+  const newWords = plan.exercises.filter((e) => e.type === "term-intro").length;
   const cur = C.topics.find((t) => t.n === unlocked);
+  const left = draft ? draft.queue.length - draft.i : 0;
+  const saver = streak.frozen[streak.frozen.length - 1];
+
+  const run = async (build, title, kind, empty) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const ex = await build();
+      if (ex.length) onStart(ex, title, kind);
+      else onToast(empty);
+    } finally { setBusy(false); }
+  };
 
   return html`
     <div class="wrap">
-      <div style="height:14px"></div>
-      <${GoalCard} settings=${settings} reload=${reload} onToast=${onToast}
-        onOpenExam=${onStartExam} />
-      <div class="card">
-        <div style="display:flex;align-items:center;gap:14px">
-          <div style="font-size:34px">${goalDone ? "🎉" : "🎯"}</div>
+      <div class="card hero" style="margin-top:14px">
+        <div class="hero-top">
           <div style="flex:1">
-            <h2>${goalDone ? "Objetivo de hoy conseguido" : "Tu sesión de hoy"}</h2>
-            <div class="sub">${xp} / ${goalXp} XP · ${settings.dailyMinutes} minutos</div>
+            <h2>${draft ? "Sigue donde lo dejaste" : done ? "¡Objetivo de hoy cumplido!" : "Tu sesión de hoy"}</h2>
+            <${En}>${draft ? "Carry on where you left off" : done ? "Today's goal is done!" : "Today's session"}<//>
           </div>
+          <div class="hero-streak" title="Días seguidos y congeladores">
+            <b>${`🔥 ${streak.streak}`}</b><span>${"❄️".repeat(streak.freezes)}</span></div>
+        </div>
+        <button class="btn primary block big" disabled=${!draft && !plan.exercises.length}
+          onClick=${() => (draft ? onResume(draft) : onStart(plan.exercises, "Sesión de hoy", "daily"))}>
+          ${draft ? "Continuar · Continue" : done ? "Un poco más · A bit more" : "Empezar · Start"}</button>
+        <div class="sub" style="text-align:center;margin-top:10px">
+          ${draft ? `${draft.title} · quedan ${left}` : `unos ${settings.dailyMinutes} min${newWords ? ` · ${newWords} palabras nuevas` : ""}`}
+          <${En}>${draft ? `${left} to go` : `about ${settings.dailyMinutes} min${newWords ? ` · ${newWords} new words` : ""}`}<//>
         </div>
         <div style="margin-top:12px"><${Bar} value=${(xp / goalXp) * 100} /></div>
-
-        <div class="chipbar" style="margin-top:14px">
-          ${GOALS.map((g) => html`
-            <button class=${"chip" + (settings.dailyMinutes === g ? " on" : "")}
-              onClick=${async () => { await setSetting("dailyMinutes", g); reload(); }}>${g} min</button>`)}
-        </div>
-
-        ${plan.exercises.length === 0
-          ? html`<${Empty} icon="✅" title="Nada pendiente ahora mismo">
-              Vuelve más tarde o empieza una lección nueva del camino.
-            <//>`
-          : html`
-            <ul style="margin:16px 0 0;padding-left:20px;line-height:1.75;font-size:14.5px">
-              ${mix.map((m) => html`<li>${m}</li>`)}
-            </ul>
-            <button class="btn primary block" style="margin-top:16px"
-              onClick=${() => onStartDaily(plan.exercises)}>
-              ${xp > 0 ? "Seguir estudiando" : "Empezar"} · ${plan.exercises.length} ejercicios
-            </button>`}
-
-        ${plan.dueTotal > 40 && html`
-          <div class="banner warn" style="margin-top:12px">
-            Tienes <b>${plan.dueTotal} repasos</b> atrasados. Hoy no añado palabras nuevas:
-            primero recuperamos lo que ya sabías.
-          </div>`}
+        ${!draft && html`<button class="btn ghost block" style="margin-top:14px" disabled=${busy}
+          onClick=${() => run(async () => (await buildDaily(2, goal)).exercises, "2 minutos", "quick", "Nada pendiente · Nothing due")}>
+          ⚡ Solo 2 minutos · Just 2 minutes</button>`}
+        <div class="tiny" style="text-align:center;margin-top:8px">
+          ${streak.todayDone ? "✅ Racha de hoy guardada · Today's streak is safe" : "2 minutos bastan para la racha · 2 minutes keep your streak"}</div>
       </div>
 
-      <div class="grid3">
-        <div class="kpi"><b>${streak.streak}🔥</b><span>días seguidos</span></div>
-        <div class="kpi"><b>${due}</b><span>repasos hoy</span></div>
-        <div class="kpi"><b>${xp}</b><span>XP hoy</span></div>
-      </div>
+      ${saver && saver >= todayKey(new Date(Date.now() - 2 * 86400000)) && html`
+        <div class="banner info">❄️ Un congelador ha salvado tu racha.<${En}>A streak freeze saved your streak.<//></div>`}
 
-      ${split.total >= 5 && html`
-        <div class="card">
-          <h3>Tus fallos esta semana</h3>
-          <div class="ability">
-            <span>🗣 Español</span><${Bar} value=${split.langPct} cls="accent" /><em>${split.langPct}%</em>
-          </div>
-          <div class="ability">
-            <span>🚗 Teoría</span><${Bar} value=${split.theoryPct} cls="warn" /><em>${split.theoryPct}%</em>
-          </div>
-          <div class="sub" style="margin-top:8px">
-            ${split.langPct > split.theoryPct
-              ? "Fallas más por el idioma que por la norma. Las sesiones de hoy llevan más español."
-              : "El idioma lo llevas bien; lo que falla es la norma. Hoy va más teoría."}
-          </div>
-        </div>`}
+      <div class="grid2">
+        <button class="tilebtn" disabled=${busy} onClick=${() => run(buildMistakes, "Mis fallos", "mistakes", "No tienes fallos pendientes 🎉")}>
+          <span class="ic">🎯</span><b>Mis fallos</b><${En}>My mistakes<//><em>${wrong}</em></button>
+        <button class="tilebtn" disabled=${busy} onClick=${() => run(buildSaved, "Guardadas", "saved", "Toca ☆ en una pregunta para guardarla")}>
+          <span class="ic">⭐</span><b>Guardadas</b><${En}>Saved questions<//><em>${saved}</em></button>
+      </div>
 
       ${cur && html`
-        <div class="card">
-          <h3>Siguiente en tu camino</h3>
-          <div style="display:flex;gap:12px;align-items:center">
-            <div style="font-size:30px">${cur.icon}</div>
-            <div style="flex:1">
-              <b>Tema ${cur.n} · ${cur.title}</b>
-              <div class="sub">${cur.sub}</div>
-            </div>
-          </div>
-          <button class="btn block" style="margin-top:12px"
-            onClick=${() => onStartLesson(cur.n, 0)}>Abrir lección</button>
-        </div>`}
-    </div>`;
-}
+        <button class="card rowbtn" onClick=${() => onStartLesson(cur.n, 0)}>
+          <span style="font-size:28px">${cur.icon}</span>
+          <span style="flex:1"><b>${`Lección: ${cur.title}`}</b><${En}>${`Lesson: ${cur.titleEn}`}<//></span>
+          <span class="go">›</span></button>`}
 
-function countKinds(exs) {
-  const c = {};
-  for (const e of exs) {
-    const k =
-      e.type === "term-intro" ? "palabras nuevas" :
-      e.kind === "listening" ? "ejercicios de escucha" :
-      e.type === "question" ? (e.question?.origin === "official" ? "preguntas oficiales DGT" : "preguntas de práctica") :
-      e.type === "grammar-pair" ? "ejercicios de gramática" :
-      e.type === "comprehension" ? "preguntas reales para entender" :
-      e.kind === "production" ? "ejercicios de inglés → español" :
-      "ejercicios de vocabulario y frases";
-    c[k] = (c[k] || 0) + 1;
-  }
-  return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${k}`);
+      ${week.answered > 0 && html`
+        <div class="card">
+          <h3>Tu semana · Your week</h3>
+          ${week.score != null && html`<div style="display:flex;align-items:baseline;gap:10px">
+            <b style="font-size:30px">${`${week.score}/30`}</b>
+            ${week.change != null && html`<b style=${{ color: week.change >= 0 ? "var(--brand)" : "var(--warn)" }}>
+              ${week.change > 0 ? `▲ ${week.change}` : week.change < 0 ? `▼ ${-week.change}` : "="}</b>`}
+            <span class="sub" style="flex:1">en el examen, hoy<${En}>your likely exam score today<//></span></div>`}
+          <div class="grid3" style="margin-top:10px">
+            <div class="kpi"><b>${`${week.days}/7`}</b><span>días<${En}>days<//></span></div>
+            <div class="kpi"><b>${week.answered}</b><span>${`respuestas (${week.accuracy}%)`}<${En}>answers<//></span></div>
+            <div class="kpi"><b>${week.newWords}</b><span>palabras<${En}>new words<//></span></div>
+          </div>
+        </div>`}
+
+      <${GoalCard} settings=${settings} reload=${reload} onToast=${onToast} onOpenExam=${onStartExam} />
+    </div>`;
 }

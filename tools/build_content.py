@@ -610,6 +610,27 @@ for g in grammar:
 missing = [t["head"] for t in terms if not t.get("en") or not t.get("ex")]
 print(f"  english: {len(terms) - len(missing)} terms complete, missing: {missing[:10]}")
 
+# ---- December 2026 review: explanations, outdated rules, duplicates --------
+RV = load("tools/question_review.json")
+for q in questions:
+    i = q["id"]
+    if i in RV["why"]:
+        q["why"], q["whyEn"] = RV["why"][i]["es"], RV["why"][i]["en"]
+    if i in RV["text"]:
+        q.update(RV["text"][i])
+    if i in RV["noPhoto"]:
+        q["img"] = None
+    dup = RV["duplicates"].get(i)
+    reason = RV["outdated"].get(i) or RV["outdated"].get(dup) or RV["outdatedSentences"].get(q.get("sentenceId"))
+    if reason:
+        q["status"], q["supersededBy"] = "outdated", reason
+    elif dup and q.get("status") != "outdated":
+        q["status"], q["dupOf"] = "duplicate", dup
+for s in sentences:
+    if s["id"] in RV["outdatedSentences"]:
+        s["status"] = "outdated"
+n_outdated = sum(1 for q in questions if q["origin"] == "official" and q.get("status") == "outdated")
+
 print("writing app/data:")
 save("topics.json", topics)
 save("terms.json", terms)
@@ -625,7 +646,7 @@ meta["totals"] = {"topics": len(topics), "terms": len(terms), "sentences": len(s
                   "comprehension": len(comp), "grammar": len(grammar), "lexicon": len(LEX),
                   "quarantined": n_outdated,
                   "officialActive": sum(1 for q in questions
-                                        if q["origin"] == "official" and q.get("status") != "outdated")}
+                                        if q["origin"] == "official" and q.get("status") not in ("outdated", "duplicate"))}
 save("meta.json", meta)
 
 print("\nsummary")

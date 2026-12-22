@@ -1,4 +1,4 @@
-import { html, useState, useEffect, useRef } from "./common.js";
+import { html, useState, useEffect, useRef, En } from "./common.js";
 import { C } from "../lib/content.js";
 import {
   db, setSetting, exportBackup, importBackup, validateBackup, diffBackup,
@@ -7,6 +7,7 @@ import {
 import * as speech from "../lib/speech.js";
 import { GoalEditor } from "./goal.js";
 import { goalState } from "../lib/goal.js";
+import { addToCalendar, googleLink } from "../lib/reminder.js";
 
 export function SettingsView({ settings, reload, onToast }) {
   const [voices, setVoices] = useState([]);
@@ -15,6 +16,8 @@ export function SettingsView({ settings, reload, onToast }) {
   const [pending, setPending] = useState(null);     // { obj, diff }
   const [confirmWipe, setConfirmWipe] = useState(false);
   const [hasSnapshot, setHasSnapshot] = useState(false);
+  const [time, setTime] = useState("19:30");
+  const appUrl = new URL("./", document.baseURI).href;
   const fileRef = useRef(null);
 
   useEffect(() => {
@@ -67,16 +70,16 @@ export function SettingsView({ settings, reload, onToast }) {
   return html`
     <div class="wrap">
       <div class="card" style="margin-top:14px">
-        <h3>Apariencia</h3>
+        <h3>Apariencia · Appearance</h3>
         <div class="chipbar">
-          ${[["auto", "Automático"], ["light", "Claro"], ["dark", "Oscuro"]].map(([k, l]) => html`
+          ${[["auto", "Automático · Auto"], ["light", "Claro · Light"], ["dark", "Oscuro · Dark"]].map(([k, l]) => html`
             <button class=${"chip" + (settings.theme === k ? " on" : "")}
               onClick=${async () => { await setSetting("theme", k); reload(); }}>${l}</button>`)}
         </div>
       </div>
 
       <div class="card">
-        <h3>Fecha del examen</h3>
+        <h3>Fecha del examen · Exam date</h3>
         ${(() => { const g = goalState(settings); return g.set && g.mode !== "past"
           ? html`<div class="banner ${g.tone}" style="margin-top:0">
               <b>Quedan ${g.daysLeft} días.</b> ${
@@ -88,19 +91,41 @@ export function SettingsView({ settings, reload, onToast }) {
       </div>
 
       <div class="card">
-        <h3>Objetivo diario</h3>
+        <h3>Objetivo diario · Daily goal</h3>
         <div class="chipbar">
           ${[5, 10, 15, 30].map((g) => html`
             <button class=${"chip" + (settings.dailyMinutes === g ? " on" : "")}
               onClick=${async () => { await setSetting("dailyMinutes", g); reload(); }}>${g} min</button>`)}
         </div>
-        <div class="sub" style="margin-top:10px">Palabras nuevas por día: <b>${settings.newPerDay}</b></div>
+        <div class="sub" style="margin-top:10px">${`Palabras nuevas por día · New words a day: ${settings.newPerDay}`}</div>
         <input type="range" min="2" max="20" value=${settings.newPerDay} style="width:100%"
           onChange=${async (e) => { await setSetting("newPerDay", +e.target.value); reload(); }} />
       </div>
 
       <div class="card">
-        <h3>Voz en español</h3>
+        <h3>Recordatorio diario · Daily reminder</h3>
+        <div class="sub">Se añade a tu calendario y te avisa cada día.
+          <${En}>Adds a repeating event to your calendar that alerts you every day.<//></div>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <input class="search" type="time" value=${time} style="flex:1" aria-label="Hora · Time" onInput=${(e) => setTime(e.target.value || "19:30")} />
+          <button class="btn primary" style="flex:1.4" onClick=${() => addToCalendar(time, appUrl)}>Añadir · Add</button>
+        </div>
+        <a class="btn ghost block" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener"
+          href=${googleLink(time, appUrl)}>Google Calendar</a>
+      </div>
+
+      <div class="card">
+        <h3>Ayuda y sonido · Help and sound</h3>
+        ${[["showEnglish", "Inglés debajo del español", "English under the Spanish"], ["sounds", "Sonidos y vibración", "Sounds and vibration"]].map(([k, es, en]) => html`
+          <button class="row" role="switch" aria-checked=${settings[k] !== false} style="width:100%;text-align:left;margin-top:8px"
+            onClick=${async () => { await setSetting(k, settings[k] === false); reload(); }}>
+            <span class="g"><b>${es}</b><span>${en}</span></span>
+            <span class=${"pill " + (settings[k] !== false ? "mastered" : "")}>${settings[k] !== false ? "Sí · On" : "No · Off"}</span>
+          </button>`)}
+      </div>
+
+      <div class="card">
+        <h3>Voz · Voice</h3>
         ${!speech.isAvailable()
           ? html`<div class="banner warn">Tu navegador no tiene voces en español instaladas.
               Los ejercicios de escucha quedarán desactivados.</div>`
@@ -117,23 +142,23 @@ export function SettingsView({ settings, reload, onToast }) {
               <option value="">Automática (prefiere España)</option>
               ${voices.map((v) => html`<option value=${v.voiceURI}>${v.name} — ${v.lang}</option>`)}
             </select>
-            <div class="sub" style="margin-top:10px">Velocidad: <b>${settings.speechRate.toFixed(2)}×</b></div>
+            <div class="sub" style="margin-top:10px">Velocidad · Speed: <b>${settings.speechRate.toFixed(2)}×</b></div>
             <input type="range" min="0.6" max="1.2" step="0.05" value=${settings.speechRate} style="width:100%"
               onChange=${async (e) => { await setSetting("speechRate", +e.target.value); reload(); }} />
             <button class="btn sm" style="margin-top:8px"
               onClick=${() => speech.speak("Los conductores deben respetar la distancia de seguridad.",
-                { rate: settings.speechRate })}>Probar voz</button>`}
+                { rate: settings.speechRate })}>Probar voz · Test</button>`}
       </div>
 
       <div class="card">
-        <h3>Copia de seguridad</h3>
+        <h3>Copia de seguridad · Backup</h3>
         <div class="sub">
           Todo tu progreso vive solo en este navegador. Si borras los datos del sitio,
-          cambias de móvil o usas el modo privado, se pierde. Haz una copia de vez en cuando.
+          cambias de móvil o usas el modo privado, se pierde. Haz una copia de vez en cuando.<${En}>Your progress lives only in this browser. Save a copy now and then.<//>
         </div>
         <div style="display:flex;gap:10px;margin-top:12px">
-          <button class="btn primary" style="flex:1" onClick=${doExport}>Descargar copia</button>
-          <button class="btn" style="flex:1" onClick=${() => fileRef.current.click()}>Restaurar</button>
+          <button class="btn primary" style="flex:1" onClick=${doExport}>Descargar · Save</button>
+          <button class="btn" style="flex:1" onClick=${() => fileRef.current.click()}>Restaurar · Restore</button>
         </div>
         <input ref=${fileRef} type="file" accept="application/json,.json" style="display:none" onChange=${pickFile} />
         ${hasSnapshot && html`
@@ -166,27 +191,7 @@ export function SettingsView({ settings, reload, onToast }) {
       </div>
 
       <div class="card">
-        <h3>Guardar en GitHub (opcional)</h3>
-        <div class="sub">
-          Puedes guardar la copia JSON en un repositorio <b>privado</b> tuyo si quieres tenerla
-          en varios dispositivos. Requiere un token personal de GitHub con permiso de
-          escritura <b>solo en ese repositorio</b>.
-        </div>
-        <div class="banner warn" style="margin-top:10px">
-          <b>Antes de hacerlo, ten claro esto:</b> un token guardado en el navegador puede ser leído
-          por cualquier script que llegue a ejecutarse en esta página. Usa un token de
-          <i>fine-grained</i> limitado a un único repositorio privado, con caducidad corta,
-          y revócalo cuando dejes de usarlo. Nunca lo pongas en el código ni en un repositorio público.
-        </div>
-        <div class="banner info">
-          Esta función está deliberadamente <b>desactivada</b> en esta versión: la copia local
-          funciona siempre, sin red y sin credenciales, y es suficiente. Si la quieres,
-          dímelo y la añado con el token guardado solo en IndexedDB y revocable con un toque.
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Datos y almacenamiento</h3>
+        <h3>Datos · Storage</h3>
         ${storage && html`
           <div class="sub">
             Usando ${(storage.usage / 1e6).toFixed(1)} MB
@@ -195,7 +200,7 @@ export function SettingsView({ settings, reload, onToast }) {
           <div style="margin-top:8px"><${Bar} value=${(storage.usage / (storage.quota || 1)) * 100} cls="accent" /></div>`}
         <div class="grid3" style="margin-top:12px">
           <div class="kpi"><b>${C.meta?.totals?.terms ?? 0}</b><span>palabras</span></div>
-          <div class="kpi"><b>${C.meta?.totals?.official ?? 0}</b><span>preguntas DGT</span></div>
+          <div class="kpi"><b>${C.meta?.totals?.officialActive ?? 0}</b><span>preguntas DGT</span></div>
           <div class="kpi"><b>${C.meta?.totals?.comprehension ?? 0}</b><span>preguntas reales</span></div>
         </div>
         ${persist && (persist.granted
@@ -221,7 +226,7 @@ export function SettingsView({ settings, reload, onToast }) {
       </div>
 
       <div class="card">
-        <h3>De dónde sale el contenido</h3>
+        <h3>Fuentes · Sources</h3>
         <div class="list">
           ${(C.meta?.sources || []).map((s) => html`
             <div class="row">
@@ -236,27 +241,27 @@ export function SettingsView({ settings, reload, onToast }) {
         ${C.meta?.totals?.quarantined > 0 && html`
           <div class="banner info" style="margin-top:10px">
             <b>${C.meta.totals.quarantined} preguntas oficiales están apartadas.</b>
-            Son anteriores a un cambio de norma (baliza V-16 desde el 1-1-2026 y velocidades
-            urbanas 20/30/50 desde el 11-5-2021) y enseñarían una regla que ya no está vigente.
+            Enseñarían una regla que ya no está vigente, por ejemplo por la baliza V-16 o la reforma
+            de octubre de 2026.<${En}>They would teach rules that no longer apply, so they are left out.<//>
             No aparecen ni en las lecciones ni en el examen.
             Quedan <b>${C.meta.totals.officialActive}</b> preguntas oficiales en uso.
           </div>`}
       </div>
 
       <div class="card">
-        <h3 style="color:var(--bad)">Zona peligrosa</h3>
+        <h3 style="color:var(--bad)">Zona peligrosa · Danger zone</h3>
         ${!confirmWipe
-          ? html`<button class="btn ghost block" onClick=${() => setConfirmWipe(true)}>Borrar todo mi progreso</button>`
+          ? html`<button class="btn ghost block" onClick=${() => setConfirmWipe(true)}>Borrar todo mi progreso · Delete all progress</button>`
           : html`
             <div class="banner bad">
               Esto borra repasos, respuestas, rachas y simulacros. <b>No se puede deshacer.</b>
-              Descarga antes una copia si la quieres.
+              Descarga antes una copia si la quieres.<${En}>Deletes all reviews, answers, streaks and exams. This cannot be undone.<//>
             </div>
             <div style="display:flex;gap:10px;margin-top:10px">
               <button class="btn danger" style="flex:1"
                 onClick=${async () => { await wipeProgress(); setConfirmWipe(false); onToast("Progreso borrado"); reload(); }}>
-                Sí, borrar</button>
-              <button class="btn" style="flex:1" onClick=${() => setConfirmWipe(false)}>Cancelar</button>
+                Sí, borrar · Delete</button>
+              <button class="btn" style="flex:1" onClick=${() => setConfirmWipe(false)}>Cancelar · Cancel</button>
             </div>`}
       </div>
 
