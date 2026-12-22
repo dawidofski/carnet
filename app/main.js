@@ -1,9 +1,10 @@
 import { render } from "preact";
-import { html, useState, useEffect, useCallback, Toast, useToast } from "./ui/common.js";
-import { db, seedContent, getSettings, countDue, streakInfo, todayKey, ensurePersistence } from "./lib/db.js";
+import { html, useState, useEffect, useCallback, useRef, Toast, useToast } from "./ui/common.js";
+import { db, seedContent, getSettings, streakInfo, todayKey, ensurePersistence, saveDraft, clearDraft, repairOldExams } from "./lib/db.js";
 import { loadContent, C, officialOf, pick } from "./lib/content.js";
 import { goalState } from "./lib/goal.js";
-import { buildLesson, exQuestion } from "./lib/session.js";
+import { buildLesson, buildMistakes, exQuestion } from "./lib/session.js";
+import { setSounds } from "./lib/fx.js";
 import * as speech from "./lib/speech.js";
 import { HomeView } from "./ui/home.js";
 import { PathView } from "./ui/path.js";
@@ -14,11 +15,11 @@ import { ExamView } from "./ui/exam.js";
 import { Player } from "./ui/player.js";
 
 const TABS = [
-  ["home", "🏠", "Hoy"],
-  ["path", "🗺️", "Camino"],
-  ["vocab", "📖", "Palabras"],
-  ["exam", "🏁", "Examen"],
-  ["stats", "📊", "Progreso"],
+  ["home", "🏠", "Hoy", "Today"],
+  ["path", "🗺️", "Camino", "Path"],
+  ["vocab", "📖", "Palabras", "Words"],
+  ["exam", "🏁", "Examen", "Exam"],
+  ["stats", "📊", "Progreso", "Progress"],
 ];
 
 function boot(msg, p) {
@@ -32,31 +33,63 @@ function App({ initial }) {
   const [tab, setTab] = useState("home");
   const [settings, setSettings] = useState(initial.settings);
   const [player, setPlayer] = useState(null);
-  const [due, setDue] = useState(initial.due);
   const [streak, setStreak] = useState(initial.streak);
   const [xp, setXp] = useState(initial.xp);
   const [msg, toast] = useToast();
   const [nonce, setNonce] = useState(0);
   const goal = goalState(settings);
 
+  // Header figures only: does not rebuild the screen being shown.
+  const refreshCounts = useCallback(async () => {
+    setStreak((await streakInfo()).streak);
+    setXp((await db.sessions.get(todayKey()))?.xp || 0);
+  }, []);
+
   const reload = useCallback(async () => {
     const s = await getSettings();
     setSettings(s);
-    speech.setVoice(s.speechVoice);
-    applyTheme(s.theme);
-    setDue(await countDue());
-    setStreak((await streakInfo()).streak);
-    const t = await db.sessions.get(todayKey());
-    setXp(t?.xp || 0);
+    applySettings(s);
+    await refreshCounts();
     setNonce((n) => n + 1);
   }, []);
 
-  useEffect(() => { applyTheme(settings.theme); }, [settings.theme]);
+  // The phone's back button pauses a session instead of closing the app.
+  const playing = useRef(null);
+  playing.current = player;
+  useEffect(() => {
+    const back = () => { if (playing.current) pausePlayer(); };
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
+  useEffect(() => {
+    if (player && !history.state?.playing) history.pushState({ playing: true }, "");
+    if (!player && history.state?.playing) history.back();
+  }, [player]);
+
+  function start(exercises, title, kind) {
+    setPlayer({ exercises, title, kind, id: Date.now() });
+  }
+  function resume(d) {
+    setPlayer({ exercises: d.queue, initial: d, title: d.title, kind: d.kind, id: Date.now() });
+  }
+  async function pausePlayer() {
+    const kept = playing.current && !playing.current.exam;
+    setPlayer(null);
+    await reload();
+    if (kept) toast("Guardado: sigue cuando quieras · Saved");
+  }
+  async function startMistakes() {
+    const ex = await buildMistakes();
+    if (ex.length) return start(ex, "Mis fallos", "mistakes");
+    setPlayer(null);
+    await reload();
+    toast("No tienes fallos pendientes 🎉");
+  }
 
   async function startLesson(topicN, lessonIdx) {
     const ex = await buildLesson(topicN, String(lessonIdx));
     if (!ex.length) return toast("Este tema todavía no tiene contenido.");
-    setPlayer({ exercises: ex, title: `Tema ${topicN}`, kind: "lesson" });
+    start(ex, `Tema ${topicN}`, "lesson");
   }
 
   async function startCheckpoint(topicN) {
@@ -64,12 +97,7 @@ function App({ initial }) {
     const pool = officialOf(topicN);
     if (!pool.length) return toast("Este tema aún no tiene preguntas oficiales.");
     const qs = pick(pool, Math.min(10, pool.length), String(Date.now())).map(exQuestion);
-    setPlayer({ exercises: qs, title: `Control · tema ${topicN}`, kind: "checkpoint", exam: true });
-  }
-
-  function startDaily(exercises) {
-    if (!exercises.length) return toast("Nada pendiente ahora mismo.");
-    setPlayer({ exercises, title: "Sesión de hoy", kind: "daily" });
+    setPlayer({ exercises: qs, title: `Control · tema ${topicN}`, kind: "checkpoint", exam: true, id: Date.now() });
   }
 
   async function finishPlayer() {
@@ -80,8 +108,11 @@ function App({ initial }) {
   }
 
   if (player) {
-    return html`<${Player} exercises=${player.exercises} title=${player.title}
-      settings=${settings} goal=${goal} examMode=${!!player.exam} onDone=${finishPlayer} />`;
+    const { title, kind, exam } = player;
+    return html`<div><${Player} key=${player.id} exercises=${player.exercises} initial=${player.initial} title=${title}
+      settings=${settings} goal=${goal} examMode=${!!exam} onDone=${finishPlayer}
+      onPause=${exam ? null : pausePlayer} onMistakes=${exam ? null : startMistakes}
+      onSave=${exam ? null : (d) => (d ? saveDraft("session", { ...d, title, kind }) : clearDraft("session")).catch(() => {})} /></div>`;
   }
 
   return html`
@@ -92,34 +123,39 @@ function App({ initial }) {
           <span class="spacer"></span>
           <span class="stat fire">🔥 ${streak}</span>
           <span class="stat xp">⚡ ${xp}</span>
-          ${due > 0 && html`<span class="stat due">🔁 ${due}</span>`}
           <button class="btn sm ghost" onClick=${() => setTab("settings")} aria-label="Ajustes">⚙️</button>
         </div>
       </div>
 
       <main key=${tab + nonce}>
         ${tab === "home" && html`<${HomeView} settings=${settings} reload=${reload} goal=${goal}
-          onToast=${toast} onStartDaily=${startDaily} onStartLesson=${startLesson}
+          onToast=${toast} onStart=${start} onResume=${resume} onStartLesson=${startLesson}
           onStartExam=${() => setTab("exam")} />`}
         ${tab === "path" && html`<${PathView} goal=${goal} onStartLesson=${startLesson}
           onStartCheckpoint=${startCheckpoint} />`}
         ${tab === "vocab" && html`<${VocabView} />`}
-        ${tab === "exam" && html`<${ExamView} settings=${settings} onExit=${() => setTab("home")} />`}
+        ${tab === "exam" && html`<${ExamView} settings=${settings} goal=${goal} refresh=${refreshCounts} onMistakes=${startMistakes} onExit=${() => setTab("home")} />`}
         ${tab === "stats" && html`<${StatsView} goal=${goal} />`}
         ${tab === "settings" && html`<${SettingsView} settings=${settings} reload=${reload} onToast=${toast} />`}
       </main>
 
       <nav class="nav">
-        ${TABS.map(([k, ic, label]) => html`
+        ${TABS.map(([k, ic, label, en]) => html`
           <button class=${tab === k ? "on" : ""} onClick=${() => setTab(k)}>
             <span class="ic">${ic}</span>
-            ${k === "home" && due > 0 ? html`<span class="dot">${due > 99 ? "99+" : due}</span>` : null}
-            <span>${label}</span>
+            <span>${label}</span><span class="kick-en">${en}</span>
           </button>`)}
       </nav>
 
       <${Toast} msg=${msg} />
     </div>`;
+}
+
+function applySettings(s) {
+  speech.setVoice(s.speechVoice);
+  setSounds(s.sounds);
+  document.body.classList.toggle("no-en", s.showEnglish === false);
+  applyTheme(s.theme);
 }
 
 function applyTheme(theme) {
@@ -139,15 +175,15 @@ async function main() {
     boot("Indexando…", 76);
     await loadContent();
 
+    await repairOldExams();
     const settings = await getSettings();
-    speech.setVoice(settings.speechVoice);
-    applyTheme(settings.theme);
+    applySettings(settings);
 
     boot("Casi listo…", 92);
-    const [due, s, today] = await Promise.all([countDue(), streakInfo(), db.sessions.get(todayKey())]);
+    const [s, today] = await Promise.all([streakInfo(), db.sessions.get(todayKey())]);
 
     render(
-      html`<${App} initial=${{ settings, due, streak: s.streak, xp: today?.xp || 0 }} />`,
+      html`<${App} initial=${{ settings, streak: s.streak, xp: today?.xp || 0 }} />`,
       document.getElementById("root")
     );
 

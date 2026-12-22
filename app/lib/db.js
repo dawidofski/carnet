@@ -9,6 +9,10 @@ export const ABILITY_LABEL = {
   listening: "Escuchar",
   contextual: "Usar en el examen",
 };
+export const ABILITY_EN = {
+  recognition: "Recognise", comprehension: "Understand in context",
+  production: "Write", listening: "Listen", contextual: "Use in the exam",
+};
 
 export const db = new Dexie("micarnet");
 
@@ -29,6 +33,9 @@ db.version(1).stores({
   settings: "key",
 });
 
+// v2 only adds a table; existing progress is untouched.
+db.version(2).stores({ drafts: "key" });
+
 export const reviewKey = (itemType, itemId, ability) => `${itemType}:${itemId}:${ability}`;
 
 /* ------------------------------------------------------------------ settings */
@@ -40,6 +47,7 @@ const SETTINGS_DEFAULT = {
   speechRate: 0.95,
   speechVoice: null,
   showEnglish: true,
+  sounds: true,
   newPerDay: 8,
   onboarded: false,
   examDate: null,        // yyyy-mm-dd, the day he wants the licence by
@@ -135,30 +143,95 @@ export async function bumpSession(patch) {
   return row;
 }
 
-export async function streakInfo() {
-  const rows = await db.sessions.orderBy("date").reverse().limit(400).toArray();
-  const done = new Set(rows.filter((r) => r.xp > 0).map((r) => r.date));
-  let streak = 0;
-  const d = new Date();
-  if (!done.has(todayKey(d))) d.setDate(d.getDate() - 1);
-  while (done.has(todayKey(d))) {
-    streak++;
-    d.setDate(d.getDate() - 1);
-  }
-  const best = (() => {
-    const list = [...done].sort();
-    let b = 0, run = 0, prev = null;
-    for (const k of list) {
-      if (prev) {
-        const gap = (new Date(k) - new Date(prev)) / 86400000;
-        run = gap === 1 ? run + 1 : 1;
-      } else run = 1;
-      b = Math.max(b, run);
-      prev = k;
+/**
+ * Streak with freezes, worked out from the days studied, so nothing extra has
+ * to be stored. You start with one freeze and earn another every 7 days in a
+ * row (2 at most). A missed day uses a freeze; without one the streak ends.
+ */
+export const MAX_FREEZES = 2;
+export function computeStreak(doneDays, today = todayKey()) {
+  const done = new Set(doneDays);
+  const days = [...done].sort();
+  let streak = 0, best = 0, freezes = 1;
+  const frozen = [];
+  if (days.length) {
+    const at = (k) => Date.parse(k + "T00:00:00Z");
+    for (let t = at(days[0]); t <= at(today); t += 86400000) {
+      const k = new Date(t).toISOString().slice(0, 10);
+      if (done.has(k)) {
+        streak++;
+        best = Math.max(best, streak);
+        if (streak % 7 === 0) freezes = Math.min(MAX_FREEZES, freezes + 1);
+      } else if (k !== today && streak > 0) {
+        if (freezes > 0) { freezes--; frozen.push(k); }
+        else streak = 0;
+      }
     }
-    return b;
-  })();
-  return { streak, best, days: done.size, rows };
+  }
+  return { streak, best, freezes, frozen, todayDone: done.has(today) };
+}
+
+export async function streakInfo() {
+  const rows = await db.sessions.orderBy("date").reverse().toArray();
+  const days = rows.filter((r) => r.xp > 0).map((r) => r.date);
+  return { ...computeStreak(days), days: days.length, rows };
+}
+
+/* ------------------------------------------------------------------ drafts
+   A session (or exam) in progress, so closing the app never loses your place.
+   Kept out of backups: it is only useful on this device, for a short while. */
+export const DRAFT_MAX_AGE = 36 * 3600000;
+
+export async function saveDraft(key, value) {
+  await db.drafts.put({ key, ts: Date.now(), v: await draftVersion(), value });
+}
+export async function loadDraft(key) {
+  const row = await db.drafts.get(key);
+  if (!row) return null;
+  if (row.v !== await draftVersion() || Date.now() - row.ts > DRAFT_MAX_AGE) {
+    await db.drafts.delete(key);
+    return null;
+  }
+  return row.value;
+}
+export const clearDraft = (key) => db.drafts.delete(key);
+const draftVersion = async () => (await db.settings.get("contentVersion"))?.value ?? 0;
+
+/* ------------------------------------------------------- saved questions */
+export async function savedQuestions() {
+  return (await db.settings.get("savedQuestions"))?.value || [];
+}
+export async function toggleSaved(id) {
+  return db.transaction("rw", db.settings, async () => {
+    const cur = await savedQuestions();
+    const on = !cur.includes(id);
+    await setSetting("savedQuestions", on ? [...cur, id] : cur.filter((x) => x !== id));
+    return on;
+  });
+}
+
+/* ------------------------------------------------------------------ exams
+   Only finished exams count. Older versions recorded an exam abandoned after
+   one question as "30 of 30, passed"; those are marked once and ignored. */
+export async function finishedExams() {
+  return (await db.events.where("type").equals("exam").toArray()).filter((e) => !e.incomplete);
+}
+export async function repairOldExams() {
+  const all = (await db.events.where("type").equals("exam").toArray()).sort((a, b) => a.ts - b.ts);
+  if (!all.some((e) => e.answered == null && e.incomplete == null)) return 0;
+  const asked = (await db.attempts.where("itemType").equals("question").toArray()).map((a) => a.ts);
+  let marked = 0, prev = 0;
+  for (const e of all) {
+    if (e.answered == null && e.incomplete == null) {
+      const from = Math.max(prev, e.ts - 3 * 3600000);
+      const n = asked.filter((t) => t > from && t <= e.ts).length;
+      const incomplete = n < e.total || (e.seconds != null && e.seconds < e.total * 2);
+      await db.events.update(e.id, { incomplete });
+      if (incomplete) marked++;
+    }
+    prev = e.ts;
+  }
+  return marked;
 }
 
 /* ------------------------------------------------------------------ backup */
@@ -271,7 +344,7 @@ export async function undoImport() {
 }
 
 export async function wipeProgress() {
-  for (const t of ["reviews", "attempts", "sessions", "events"]) await db.table(t).clear();
+  for (const t of ["reviews", "attempts", "sessions", "events", "drafts"]) await db.table(t).clear();
   const keep = ["contentVersion", "contentMeta"];
   const rows = await db.settings.toArray();
   await db.settings.bulkDelete(rows.map((r) => r.key).filter((k) => !keep.includes(k)));

@@ -1,6 +1,6 @@
 import { C, termsOf, sentencesOf, officialOf, practiceOf, seededShuffle, pick, distractorsFor, nrm } from "./content.js";
 import { englishSenses } from "./answer.js";
-import { db, reviewKey, ABILITIES, getSettings } from "./db.js";
+import { db, reviewKey, getSettings, savedQuestions, todayKey } from "./db.js";
 import { maturity, dueInDays } from "./fsrs.js";
 import { isAvailable as speechAvailable } from "./speech.js";
 import { mixFor, unlockTarget } from "./goal.js";
@@ -262,7 +262,9 @@ export function termExercise(term, ability, card, seed, avoid = null) {
   const tries = avoid ? [...order.filter((f) => f !== avoid), avoid] : order;
   for (const f of tries) {
     const e = build(f, term, seed, stage);
-    if (e) return { ...e, stage };
+    // Always grade the ability that was asked for. A gap exercise can stand in
+    // for "comprehension"; grading "production" instead left the due card due.
+    if (e) return { ...e, stage, kind: ability, review: ab("term", term.id, ability) };
   }
   // Fallbacks so every ability can always be tested somehow.
   return ability === "production" ? exRecognitionReverse(term, seed) || exRecognition(term, seed)
@@ -451,7 +453,7 @@ export async function cardsFor(itemType, ids, ability) {
 /** Official questions answered correctly at least once (ids). */
 export async function correctQuestionIds() {
   const rows = await db.attempts.where("itemType").equals("question").toArray();
-  return new Set(rows.filter((a) => a.correct).map((a) => a.itemId));
+  return new Set(rows.filter((a) => a.correct).map((a) => C.alias.get(a.itemId) || a.itemId));
 }
 
 /* How much of a topic is done, the way the path shows it. Words and the
@@ -624,7 +626,9 @@ export async function buildDaily(minutes, goal = null) {
 
   // 1. due reviews — the words that struggle most first; words introduced
   //    but not yet tested (no reps) last, so older words get priority.
-  const reviewBudget = budget * mix.review;
+  //    With a backlog, reviews get a bigger share, never the whole session.
+  const backlog = dueRows.length > 40;
+  const reviewBudget = budget * Math.min(mix.weak, mix.review + (backlog ? 0.15 : 0));
   const ranked = [...dueRows].sort((a, b) =>
     (a.reps ? 0 : 1) - (b.reps ? 0 : 1) || struggle(b, now) - struggle(a, now));
   const perItem = new Map();
@@ -689,14 +693,16 @@ export async function buildDaily(minutes, goal = null) {
     }
   }
 
-  // 4. new material. Normally only when the backlog is under control — but
-  //    with a deadline a backlog must not stop coverage, or whole topics are
-  //    never met at all. In the last week nothing new is introduced.
+  // 4. new material. A backlog slows new words down but never stops them:
+  //    cutting them off completely froze the course within a week of normal
+  //    use. In the last week before the exam nothing new is introduced.
   const settings = await getSettings();
-  const newCap = goal?.set
+  const perDay = goal?.set
     ? Math.round(settings.newPerDay * (mix.newMat / 0.15))
     : settings.newPerDay;
-  const allowNew = newCap > 0 && (dueRows.length < 40 || (goal?.set && goal.mode !== "final"));
+  const metToday = (await db.sessions.get(todayKey()))?.newTerms || 0;
+  const newCap = Math.max(0, (backlog ? Math.min(2, perDay) : perDay) - metToday);
+  const allowNew = newCap > 0;
   if (allowNew) {
     const unlocked = unlockedUpTo(states, goal);
     let introduced = 0;
@@ -759,8 +765,46 @@ export async function buildDaily(minutes, goal = null) {
   return { exercises, seconds, dueTotal: dueRows.length, mode: goal?.mode || "none" };
 }
 
+/** Everything whose most recent answer was wrong, newest first. */
+export async function openMistakes() {
+  const last = new Map();
+  for (const a of await db.attempts.orderBy("ts").toArray()) {
+    const ability = a.kind;
+    if (!["term", "question", "sentence", "grammar", "comprehension"].includes(a.itemType) || a.fmt === "chunk") continue;
+    const id = C.alias.get(a.itemId) || a.itemId;
+    last.set(`${a.itemType}:${id}:${ability}`, { ...a, itemId: id, ability });
+  }
+  return [...last.values()].filter((a) => !a.correct && C.byId.has(a.itemId)).sort((a, b) => b.ts - a.ts);
+}
+
+/** A session of only things answered wrong last time. One right answer clears each. */
+export async function buildMistakes(limit = 15) {
+  const seed = "mis" + Date.now();
+  const out = [];
+  for (const m of (await openMistakes()).slice(0, limit)) {
+    const card = await db.reviews.get(reviewKey(m.itemType, m.itemId, m.ability));
+    const e = exFor(C.byId.get(m.itemId), m.itemType, m.ability, seed, card);
+    if (e) out.push({ ...e, id: `${e.id}-${m.ability}` });
+  }
+  return arrange(out);
+}
+
+/** The questions the learner bookmarked. */
+export async function buildSaved(limit = 20) {
+  const qs = (await savedQuestions()).map((id) => C.byId.get(C.alias.get(id) || id)).filter(Boolean);
+  return seededShuffle(qs, String(Date.now())).slice(0, limit).map(exQuestion);
+}
+
 /** Rebuild the right exercise for a due review row (`card` is that row). */
 export function exFor(item, itemType, ability, seed, card = null, avoid = null) {
+  const e = pickFor(item, itemType, ability, seed, card, avoid);
+  // Whatever format is used (no Spanish voice, sentence too long to order…),
+  // the answer must update the card that was due, or it stays due for ever.
+  if (!e || e.type === "question") return e;
+  return { ...e, kind: ability, review: ab(itemType, item.id, ability) };
+}
+
+function pickFor(item, itemType, ability, seed, card, avoid) {
   if (itemType === "term") {
     if (ability === "recognition" || ability === "production" || ability === "comprehension") {
       return termExercise(item, ability, card, seed, avoid);

@@ -49,7 +49,7 @@ Then open `http://localhost:8123`. It must be served over http — opening
 |---|---|
 | **324** vocabulary entries | your own 297-word list, corrected, plus DGT's own definitions |
 | **222** exam-fact sentences | every word tappable for its meaning |
-| **840** official DGT questions | from `revista.dgt.es` (issues 224–279) plus the nº240 supplement, with verified answers and photos (6 more are quarantined as out of date) |
+| **796** official DGT questions in use | from `revista.dgt.es` (issues 224–279) plus the nº240 supplement, with verified answers and photos (6 more are quarantined as out of date) |
 | **508** practice questions | generated from the manuals, each citing its source |
 | **2,927** real exam questions | authentic wording, used for comprehension training |
 | **648** example sentences | two per word, each with English, for context, gap and sentence exercises |
@@ -111,6 +111,16 @@ a countdown badge:
 
 The app also tells you honestly whether the date is realistic: *"Para ver todas
 las preguntas harían falta 70 al día. Es mucho."*
+
+### Made to be easy to come back to
+
+- **One button.** *Hoy* opens on Empezar / Continuar. A session is saved after every step, so closing the app only pauses it.
+- **Two minutes count.** The short session keeps the streak. A missed day uses a freeze (start with one, earn one every 7 days, two at most).
+- **A backlog never stops new words.** It only slows them to two a day.
+- **Mis fallos / Guardadas.** Everything answered wrong last time, and bookmarked questions.
+- **The exam behaves like an exam.** No feedback until the end, blanks count as wrong, it closes itself at 00:00, and leaving early records nothing.
+- **Why.** Every official question explains its answer in simple Spanish and English (`tools/question_review.json`, which also lists questions removed as outdated or duplicate). Points about RD 518/2026 rest mostly on secondary sources.
+- **Reminder.** A repeating calendar event; the app has no server, so it cannot send notifications.
 
 ### Learning words: no test right after the answer
 

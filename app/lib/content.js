@@ -3,7 +3,7 @@ import { db } from "./db.js";
 /** In-memory content indexes. Loaded once from IndexedDB after seeding. */
 export const C = {
   topics: [], terms: [], sentences: [], questions: [], grammar: [],
-  comprehension: [], lexicon: new Map(), lexiconN: new Map(), meta: null, quarantined: [],
+  comprehension: [], lexicon: new Map(), lexiconN: new Map(), meta: null, quarantined: [], alias: new Map(),
   byId: new Map(),
   termsByTopic: new Map(),
   sentencesByTopic: new Map(),
@@ -31,12 +31,15 @@ export async function loadContent() {
 
   C.topics = topics.sort((a, b) => a.n - b.n);
   C.terms = terms;
+  sentences.splice(0, sentences.length, ...sentences.filter((s) => s.status !== "outdated"));
   C.sentences = sentences;
   // Questions whose rule has since changed are kept in the database for
   // transparency but must never be asked. Filter once, here, so no caller
   // can forget.
   C.quarantined = questions.filter((q) => q.status === "outdated");
-  C.questions = questions.filter((q) => q.status !== "outdated");
+  // "duplicate" is a second copy of a question already in the pool.
+  C.alias = new Map(questions.filter((q) => q.dupOf).map((q) => [q.id, q.dupOf]));
+  C.questions = questions.filter((q) => q.status !== "outdated" && q.status !== "duplicate");
   const active = C.questions;
   C.grammar = grammar.sort((a, b) => b.hits - a.hits);
   C.comprehension = comprehension;

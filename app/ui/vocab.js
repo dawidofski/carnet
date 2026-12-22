@@ -1,16 +1,16 @@
-import { html, useState, useEffect, Sheet, SpeakButton, Bar } from "./common.js";
+import { html, useState, useEffect, Sheet, SpeakButton, Bar, En } from "./common.js";
 import { posLabel } from "./player.js";
 import { C, nrm } from "../lib/content.js";
-import { db, reviewKey, ABILITIES, ABILITY_LABEL } from "../lib/db.js";
+import { db, reviewKey, ABILITIES, ABILITY_LABEL, ABILITY_EN } from "../lib/db.js";
 import { maturity, dueInDays } from "../lib/fsrs.js";
 
 const FILTERS = [
-  ["all", "Todas"],
-  ["due", "Para repasar"],
-  ["learning", "Aprendiendo"],
-  ["mastered", "Dominadas"],
-  ["new", "Sin empezar"],
-  ["mine", "De mi lista"],
+  ["all", "Todas · All"],
+  ["due", "Para repasar · Due"],
+  ["learning", "Aprendiendo · Learning"],
+  ["mastered", "Dominadas · Mastered"],
+  ["new", "Sin empezar · New"],
+  ["mine", "De mi lista · My list"],
 ];
 
 export function VocabView() {
@@ -49,7 +49,7 @@ export function VocabView() {
 
   return html`
     <div class="wrap">
-      <input class="search" style="margin-top:14px" placeholder="Buscar en español o inglés…"
+      <input class="search" style="margin-top:14px" placeholder="Buscar · Search (ES / EN)"
         value=${q} onInput=${(e) => setQ(e.target.value)} />
 
       <div class="chipbar" style="margin:12px 0">
@@ -77,7 +77,7 @@ export function VocabView() {
             </button>`;
         })}
         ${list.length > 400 && html`<div class="tiny" style="text-align:center;padding:12px">
-          Mostrando las primeras 400. Afina la búsqueda.</div>`}
+          Mostrando 400 · Showing 400. Afina la búsqueda · Narrow your search.</div>`}
       </div>
 
       ${sel && html`<${TermSheet} term=${sel} cards=${cards.get(sel.id) || {}} onClose=${() => setSel(null)} />`}
@@ -98,7 +98,7 @@ function TermSheet({ term, cards, onClose }) {
 
       ${term.simple && html`
         <div class="card tight" style="margin-top:12px">
-          <div class="tiny">EN ESPAÑOL SENCILLO</div>
+          <div class="tiny">EN ESPAÑOL SENCILLO · IN PLAIN SPANISH</div>
           <div>${term.simple}</div>
           ${term.simpleEn && html`<div class="tr-en">${term.simpleEn}</div>`}
         </div>`}
@@ -110,21 +110,21 @@ function TermSheet({ term, cards, onClose }) {
             <div class="tr-en">${x.en}</div></div>`)}
         </div>` : null}
 
-      ${term.note && html`<div class="banner warn"><b>Corrección:</b> ${term.note}</div>`}
+      ${term.note && html`<div class="banner warn"><b>Ojo · Note:</b> ${term.note}</div>`}
 
       ${term.conf?.length ? html`
-        <div class="banner info">No lo confundas con: <b>${term.conf.join(", ")}</b></div>` : null}
+        <div class="banner info">No lo confundas con · Don't mix up with: <b>${term.conf.join(", ")}</b></div>` : null}
 
       ${term.example && html`
         <div class="card tight">
-          <div class="tiny">EJEMPLO DEL MANUAL</div>
+          <div class="tiny">EJEMPLO DEL MANUAL · FROM THE MANUAL</div>
           <div style="margin-top:4px">${term.example}</div>
           ${term.exampleEn && html`<div class="tr-en">${term.exampleEn}</div>`}
           <div class="srcline">${term.exampleSrc}</div>
         </div>`}
 
       <div class="card tight">
-        <div class="tiny" style="margin-bottom:6px">LAS CINCO HABILIDADES</div>
+        <div class="tiny" style="margin-bottom:6px">LAS CINCO HABILIDADES · FIVE SKILLS</div>
         ${ABILITIES.map((a) => {
           const c = cards[a];
           const m = maturity(c);
@@ -132,7 +132,7 @@ function TermSheet({ term, cards, onClose }) {
           const d = c ? dueInDays(c) : null;
           return html`
             <div class="ability">
-              <span>${ABILITY_LABEL[a]}</span>
+              <span>${ABILITY_LABEL[a]}<${En}>${ABILITY_EN[a]}<//></span>
               <${Bar} value=${v} cls=${m === "mastered" ? "" : "accent"} />
               <em>${c ? (d < 0 ? "ya" : `${Math.ceil(d)}d`) : "—"}</em>
             </div>`;
@@ -141,7 +141,7 @@ function TermSheet({ term, cards, onClose }) {
 
       ${sentences.length > 0 && html`
         <div class="card tight">
-          <div class="tiny">APARECE EN ESTAS FRASES</div>
+          <div class="tiny">EN ESTAS FRASES · IN THESE SENTENCES</div>
           ${sentences.slice(0, 3).map((s) => html`
             <div style="margin-top:8px;font-size:14.5px">${s.es}
               ${s.en && html`<div class="tr-en">${s.en}</div>`}<div class="srcline">${s.src}</div></div>`)}
