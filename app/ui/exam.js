@@ -1,55 +1,14 @@
 import { html, useState, useEffect, useRef, Bar, OriginBadge, En, ZoomImage, SaveButton } from "./common.js";
 import { C } from "../lib/content.js";
-import {
-  db, finishedExams, saveDraft, loadDraft, clearDraft, getCard, putCard, logAttempt, bumpSession,
-} from "../lib/db.js";
-import { review, gradeFrom } from "../lib/fsrs.js";
+import { allExams, saveDraft, loadDraft } from "../lib/db.js";
 import { buildExam } from "../lib/session.js";
-import { splitAttempts, classifyError, CLASSES } from "../lib/classify.js";
+import { CLASSES } from "../lib/classify.js";
+import { EXAM_MINUTES as MINUTES, EXAM_DRAFT as DRAFT, maxWrong, newExam, closeExam, settleExpiredExam } from "../lib/exam.js";
 import { play } from "../lib/fx.js";
 import { Why } from "./player.js";
 
-const MINUTES = 30;
-const DRAFT = "exam";
-const maxWrong = () => C.meta?.exam?.maxWrong ?? 3;
 const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 const photo = (img) => new URL(img, new URL("../../media/", import.meta.url)).href;
-
-/**
- * Close an exam: unanswered questions count as wrong, like in the real one.
- * Answers only reach the log and the review schedule here, so an abandoned
- * exam leaves no trace in the statistics.
- */
-async function gradeExam(run, settings, goal) {
-  const attempts = [];
-  const now = Date.now();
-  for (const id of run.ids) {
-    const q = C.byId.get(id);
-    const chosen = run.answers[id];
-    const correct = chosen === q.answer;
-    const ms = run.ms[id] || 0;
-    const a = {
-      itemId: id, itemType: "question", topic: q.topic, correct, ms, hinted: false,
-      errorClass: null, grammarId: null, kind: "contextual", fmt: "question", origin: q.origin, exam: true,
-    };
-    if (chosen == null) { attempts.push({ ...a, unanswered: true, q }); continue; }
-    if (!correct) a.errorClass = (await classifyError({ question: q, chosenIndex: chosen, ms, hinted: false })).cls;
-    await putCard(review(await getCard("question", id, "contextual"), gradeFrom(correct, ms, false, 19800), now,
-      { retention: settings.retention, horizonDays: goal?.horizonDays ?? null }));
-    await logAttempt(a);
-    attempts.push({ ...a, chosen, q });
-  }
-  const answered = attempts.filter((a) => !a.unanswered);
-  const right = attempts.filter((a) => a.correct).length;
-  const wrong = run.ids.length - right;
-  const rec = {
-    ts: now, type: "exam", total: run.ids.length, answered: answered.length, wrong, passed: wrong <= maxWrong(),
-    seconds: Math.min(MINUTES * 60, Math.round((now - run.startedAt) / 1000)), split: splitAttempts(answered),
-  };
-  await db.events.add(rec);
-  await bumpSession({ xp: right * 10, answered: answered.length, correct: right, seconds: rec.seconds });
-  return { ...rec, attempts };
-}
 
 export function ExamView({ settings, goal, onExit, onMistakes, refresh }) {
   const [run, setRun] = useState(null);
@@ -58,33 +17,44 @@ export function ExamView({ settings, goal, onExit, onMistakes, refresh }) {
   const [history, setHistory] = useState([]);
 
   useEffect(() => {
-    finishedExams().then((l) => setHistory(l.sort((a, b) => b.ts - a.ts).slice(0, 10)));
-    loadDraft(DRAFT).then((d) => setDraft(d && d.ids.every((id) => C.byId.has(id)) ? d : null));
+    (async () => {
+      if (!run) await settleExpiredExam(settings, goal);
+      setHistory((await allExams()).sort((a, b) => b.ts - a.ts));
+      const d = await loadDraft(DRAFT);
+      setDraft(d && d.ids.every((id) => C.byId.has(id)) ? d : null);
+    })();
   }, [run, result]);
 
   function start() {
-    const t = Date.now();
     setResult(null);
-    setRun({ ids: buildExam(String(t)).map((q) => q.id), answers: {}, ms: {}, at: 0, startedAt: t, endsAt: t + MINUTES * 60000 });
+    setRun(newExam(buildExam(String(Date.now()))));
+  }
+  /** Starting anew while one is still open leaves that one unfinished. */
+  async function startNew() {
+    if (draft) await closeExam(draft, { finished: false, settings, goal });
+    setDraft(null);
+    start();
   }
   async function finish(r) {
-    const res = await gradeExam(r, settings, goal);
-    await clearDraft(DRAFT);
+    const res = await closeExam(r, { finished: true, settings, goal });
     setResult(res);
     setRun(null);
     play(res.passed ? "done" : "wrong");
     refresh?.();
   }
-  async function quit() {
-    await clearDraft(DRAFT);
+  async function quit(r) {
+    await closeExam(r, { finished: false, settings, goal });
+    setDraft(null);
     setRun(null);
+    refresh?.();
   }
 
   if (run) return html`<${ExamRun} start=${run} onFinish=${finish} onQuit=${quit} />`;
   if (result) return html`<${ExamResult} result=${result} onAgain=${start} onExit=${onExit} onMistakes=${onMistakes} />`;
 
   const n = C.meta?.exam?.questions ?? 30;
-  const passRate = history.length ? Math.round((history.filter((h) => h.passed).length / history.length) * 100) : 0;
+  const done = history.filter((h) => !h.incomplete).slice(0, 10);
+  const passRate = done.length ? Math.round((done.filter((h) => h.passed).length / done.length) * 100) : 0;
   return html`
     <div class="wrap">
       <div class="card" style="margin-top:14px;text-align:center">
@@ -97,24 +67,24 @@ export function ExamView({ settings, goal, onExit, onMistakes, refresh }) {
           <${En}>Like the real one: no hints or translations, and you see the right answers at the end.<//>
         </div>
         ${draft && html`<button class="btn primary block" style="margin-top:16px" onClick=${() => setRun(draft)}>
-          ${draft.endsAt > Date.now() ? `Seguir examen · Resume (${clock(Math.round((draft.endsAt - Date.now()) / 1000))})`
-            : "Ver resultado · See result"}</button>`}
-        <button class=${"btn block " + (draft ? "ghost" : "primary")} style="margin-top:12px" onClick=${start}>
+          ${`Seguir examen · Resume (${clock(Math.max(0, Math.round((draft.endsAt - Date.now()) / 1000)))})`}</button>`}
+        <button class=${"btn block " + (draft ? "ghost" : "primary")} style="margin-top:12px" onClick=${startNew}>
           ${draft ? "Empezar otro · Start a new one" : "Empezar examen · Start"}</button>
       </div>
       ${history.length > 0 && html`
         <div class="card">
           <h3>Tus simulacros · Your exams</h3>
-          <div class="grid3" style="margin-bottom:10px">
-            <div class="kpi"><b>${history.length}</b><span>hechos<${En}>done<//></span></div>
+          ${done.length > 0 && html`<div class="grid3" style="margin-bottom:10px">
+            <div class="kpi"><b>${done.length}</b><span>hechos<${En}>done<//></span></div>
             <div class="kpi"><b>${`${passRate}%`}</b><span>aprobados<${En}>passed<//></span></div>
-            <div class="kpi"><b>${Math.min(...history.map((h) => h.wrong))}</b><span>mejor (fallos)<${En}>fewest mistakes<//></span></div>
-          </div>
-          <div class="list">${history.map((h) => html`
+            <div class="kpi"><b>${Math.min(...done.map((h) => h.wrong))}</b><span>mejor (fallos)<${En}>fewest mistakes<//></span></div>
+          </div>`}
+          <div class="list">${history.slice(0, 10).map((h) => html`
             <div class="row">
-              <div class="g"><b>${`${h.passed ? "✅ Apto" : "❌ No apto"} · ${h.total - h.wrong}/${h.total}`}</b>
+              <div class="g"><b>${h.incomplete ? `⏸ Sin terminar · Unfinished${h.answered != null ? ` · ${h.answered}/${h.total}` : ""}`
+                : `${h.passed ? "✅ Apto" : "❌ No apto"} · ${h.total - h.wrong}/${h.total}`}</b>
                 <span>${new Date(h.ts).toLocaleDateString("es-ES")}</span></div>
-              <span class=${"pill " + (h.passed ? "mastered" : "learning")}>${`${h.wrong} fallos`}</span>
+              ${!h.incomplete && html`<span class=${"pill " + (h.passed ? "mastered" : "learning")}>${`${h.wrong} fallos`}</span>`}
             </div>`)}</div>
         </div>`}
     </div>`;
@@ -149,14 +119,19 @@ function ExamRun({ start, onFinish, onQuit }) {
   function close() {
     if (closing.current) return;
     closing.current = true;
-    onFinish(latest.current);
+    onFinish(withTime(latest.current));
+  }
+  /** The run with the time since the question was last looked at added to it. */
+  function withTime(r) {
+    const id = r.ids[r.at], now = Date.now(), add = Math.max(0, now - shownAt.current);
+    shownAt.current = now;
+    return { ...r, ms: { ...r.ms, [id]: (r.ms[id] || 0) + add } };
   }
   const choose = (k) => {
-    const spent = Date.now() - shownAt.current;
-    shownAt.current = Date.now();
-    setRun((r) => ({ ...r, answers: { ...r.answers, [q.id]: k }, ms: { ...r.ms, [q.id]: (r.ms[q.id] || 0) + spent } }));
+    const r = withTime(latest.current);
+    setRun({ ...r, answers: { ...r.answers, [q.id]: k }, when: { ...r.when, [q.id]: Date.now() } });
   };
-  const go = (at) => { setAsk(null); setRun((r) => ({ ...r, at })); };
+  const go = (at) => { setAsk(null); setRun({ ...withTime(latest.current), at }); };
 
   return html`
     <div class="player exam-run" ref=${top}>
@@ -187,15 +162,15 @@ function ExamRun({ start, onFinish, onQuit }) {
             <h2>${ask === "quit" ? "¿Salir del examen?" : "¿Entregar el examen?"}
               <${En}>${ask === "quit" ? "Leave the exam?" : "Hand in the exam?"}<//></h2>
             <div class="sub">
-              ${ask === "quit" ? "Si sales, este examen no cuenta para nada."
+              ${ask === "quit" ? "Se guarda como no terminado. No cuenta como aprobado ni en tu media."
                 : missing ? `Te faltan ${missing} preguntas. Sin contestar cuentan como fallo.` : "Has contestado todas."}
-              <${En}>${ask === "quit" ? "If you leave, this exam doesn't count for anything."
+              <${En}>${ask === "quit" ? "It is saved as unfinished. It doesn't count as a pass or in your average."
                 : missing ? `${missing} questions are unanswered. They count as mistakes.` : "You have answered them all."}<//>
             </div>
             <button class="btn primary block" style="margin-top:16px" onClick=${() => (ask === "quit" ? setAsk(null) : close())}>
               ${ask === "quit" ? "Seguir · Keep going" : "Entregar · Hand in"}</button>
             <button class="btn ghost block" style="margin-top:10px"
-              onClick=${() => { if (ask === "quit") { closing.current = true; onQuit(); } else setAsk(null); }}>
+              onClick=${() => { if (ask === "quit") { closing.current = true; onQuit(withTime(latest.current)); } else setAsk(null); }}>
               ${ask === "quit" ? "Salir · Leave" : "Volver a revisar · Check again"}</button>
           </div>
         </div>`}

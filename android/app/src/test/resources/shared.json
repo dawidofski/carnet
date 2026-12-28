@@ -1,0 +1,970 @@
+{
+ "v": 1,
+ "full": true,
+ "topics": {
+  "1": "Definiciones",
+  "2": "Documentación",
+  "3": "El estado del conductor",
+  "4": "Obligaciones de conductores y peatones",
+  "5": "Dispositivos de seguridad",
+  "6": "Elementos del vehículo",
+  "7": "Sistema de luces",
+  "8": "Señales de circulación",
+  "9": "La vía",
+  "10": "Velocidad y distancias",
+  "11": "Maniobras",
+  "12": "Normas de preferencia",
+  "13": "Transportar personas y cargas",
+  "14": "Conducir de forma segura",
+  "15": "Mecánica y mantenimiento",
+  "16": "Accidentes de tráfico",
+  "17": "Conducción preventiva y eficiente",
+  "18": "El permiso por puntos"
+ },
+ "examDate": null,
+ "attempts": [
+  {
+   "id": 1,
+   "ts": 1796927440343,
+   "off": 60,
+   "correct": false,
+   "ms": 20243,
+   "topic": 1,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 2,
+   "ts": 1796927480302,
+   "off": 60,
+   "correct": false,
+   "ms": 19954,
+   "topic": 1,
+   "errorClass": "theory.number",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 3,
+   "ts": 1796927520302,
+   "off": 60,
+   "correct": false,
+   "ms": 19976,
+   "topic": 1,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 4,
+   "ts": 1796927540301,
+   "off": 60,
+   "correct": false,
+   "ms": 19717,
+   "topic": 2,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 5,
+   "ts": 1796927560298,
+   "off": 60,
+   "correct": true,
+   "ms": 19717,
+   "topic": 1,
+   "errorClass": null,
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 6,
+   "ts": 1796927580300,
+   "off": 60,
+   "correct": false,
+   "ms": 19719,
+   "topic": 1,
+   "errorClass": "theory.number",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 7,
+   "ts": 1796972720133,
+   "off": 60,
+   "correct": false,
+   "ms": 18241,
+   "topic": 2,
+   "errorClass": "language.grammar",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 8,
+   "ts": 1796972740300,
+   "off": 60,
+   "correct": true,
+   "ms": 19888,
+   "topic": 1,
+   "errorClass": null,
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 9,
+   "ts": 1796972760315,
+   "off": 60,
+   "correct": false,
+   "ms": 19731,
+   "topic": 2,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 10,
+   "ts": 1796972780298,
+   "off": 60,
+   "correct": true,
+   "ms": 19701,
+   "topic": 3,
+   "errorClass": null,
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 11,
+   "ts": 1796972800298,
+   "off": 60,
+   "correct": false,
+   "ms": 19717,
+   "topic": 1,
+   "errorClass": "language.vocab",
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 12,
+   "ts": 1796983620299,
+   "off": 60,
+   "correct": false,
+   "ms": 10819720,
+   "topic": 2,
+   "errorClass": "language.grammar",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 13,
+   "ts": 1796983640299,
+   "off": 60,
+   "correct": false,
+   "ms": 19718,
+   "topic": 3,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 14,
+   "ts": 1796983660300,
+   "off": 60,
+   "correct": false,
+   "ms": 19720,
+   "topic": 1,
+   "errorClass": "language.vocab",
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 15,
+   "ts": 1796983680300,
+   "off": 60,
+   "correct": false,
+   "ms": 19720,
+   "topic": 1,
+   "errorClass": "language.vocab",
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 16,
+   "ts": 1797202220108,
+   "off": 60,
+   "correct": true,
+   "ms": 18633,
+   "topic": 1,
+   "errorClass": null,
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 17,
+   "ts": 1797202240299,
+   "off": 60,
+   "correct": false,
+   "ms": 19909,
+   "topic": 1,
+   "errorClass": "language.vocab",
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 18,
+   "ts": 1797202260297,
+   "off": 60,
+   "correct": false,
+   "ms": 19712,
+   "topic": 1,
+   "errorClass": "theory.number",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 19,
+   "ts": 1797202280297,
+   "off": 60,
+   "correct": false,
+   "ms": 19720,
+   "topic": 1,
+   "errorClass": "language.vocab",
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 20,
+   "ts": 1797202300297,
+   "off": 60,
+   "correct": false,
+   "ms": 19717,
+   "topic": 2,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 21,
+   "ts": 1797202320298,
+   "off": 60,
+   "correct": false,
+   "ms": 19720,
+   "topic": 1,
+   "errorClass": "language.vocab",
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 22,
+   "ts": 1797203040298,
+   "off": 60,
+   "correct": false,
+   "ms": 719716,
+   "topic": 1,
+   "errorClass": "theory.number",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 23,
+   "ts": 1797203060298,
+   "off": 60,
+   "correct": false,
+   "ms": 19720,
+   "topic": 1,
+   "errorClass": "language.vocab",
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 24,
+   "ts": 1797203080301,
+   "off": 60,
+   "correct": false,
+   "ms": 19719,
+   "topic": 2,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 25,
+   "ts": 1797267620062,
+   "off": 60,
+   "correct": false,
+   "ms": 18636,
+   "topic": 1,
+   "errorClass": "language.vocab",
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 26,
+   "ts": 1797267640301,
+   "off": 60,
+   "correct": false,
+   "ms": 19957,
+   "topic": 2,
+   "errorClass": "language.grammar",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 27,
+   "ts": 1797267660299,
+   "off": 60,
+   "correct": false,
+   "ms": 19717,
+   "topic": 1,
+   "errorClass": "language.vocab",
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 28,
+   "ts": 1797267680315,
+   "off": 60,
+   "correct": true,
+   "ms": 19734,
+   "topic": 3,
+   "errorClass": null,
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 29,
+   "ts": 1797267700298,
+   "off": 60,
+   "correct": false,
+   "ms": 19700,
+   "topic": 1,
+   "errorClass": "language.vocab",
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 30,
+   "ts": 1797267720303,
+   "off": 60,
+   "correct": false,
+   "ms": 19723,
+   "topic": 2,
+   "errorClass": "language.grammar",
+   "origin": "official",
+   "type": "question",
+   "exam": null
+  },
+  {
+   "id": 31,
+   "ts": 1797267740298,
+   "off": 60,
+   "correct": true,
+   "ms": 19715,
+   "topic": 1,
+   "errorClass": null,
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 32,
+   "ts": 1797267760297,
+   "off": 60,
+   "correct": false,
+   "ms": 19717,
+   "topic": 1,
+   "errorClass": "language.vocab",
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 33,
+   "ts": 1797267780299,
+   "off": 60,
+   "correct": true,
+   "ms": 19722,
+   "topic": 1,
+   "errorClass": null,
+   "origin": null,
+   "type": "term",
+   "exam": null
+  },
+  {
+   "id": 34,
+   "ts": 1797269501014,
+   "off": 60,
+   "correct": false,
+   "ms": 25009,
+   "topic": 3,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 35,
+   "ts": 1797269501015,
+   "off": 60,
+   "correct": true,
+   "ms": 25184,
+   "topic": 17,
+   "errorClass": null,
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 36,
+   "ts": 1797269501016,
+   "off": 60,
+   "correct": true,
+   "ms": 24945,
+   "topic": 1,
+   "errorClass": null,
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 37,
+   "ts": 1797269501017,
+   "off": 60,
+   "correct": true,
+   "ms": 24957,
+   "topic": 9,
+   "errorClass": null,
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 38,
+   "ts": 1797269501018,
+   "off": 60,
+   "correct": false,
+   "ms": 24953,
+   "topic": 16,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 39,
+   "ts": 1797269501020,
+   "off": 60,
+   "correct": false,
+   "ms": 24954,
+   "topic": 12,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 40,
+   "ts": 1797269501022,
+   "off": 60,
+   "correct": false,
+   "ms": 24951,
+   "topic": 9,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 41,
+   "ts": 1797269501023,
+   "off": 60,
+   "correct": false,
+   "ms": 24951,
+   "topic": 8,
+   "errorClass": "language.grammar",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 42,
+   "ts": 1797269501024,
+   "off": 60,
+   "correct": true,
+   "ms": 24941,
+   "topic": 10,
+   "errorClass": null,
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 43,
+   "ts": 1797269501026,
+   "off": 60,
+   "correct": false,
+   "ms": 24955,
+   "topic": 8,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 44,
+   "ts": 1797269501027,
+   "off": 60,
+   "correct": false,
+   "ms": 24955,
+   "topic": 11,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 45,
+   "ts": 1797269501030,
+   "off": 60,
+   "correct": false,
+   "ms": 24936,
+   "topic": 8,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 46,
+   "ts": 1797269501031,
+   "off": 60,
+   "correct": true,
+   "ms": 24968,
+   "topic": 8,
+   "errorClass": null,
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 47,
+   "ts": 1797269501033,
+   "off": 60,
+   "correct": false,
+   "ms": 24951,
+   "topic": 2,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 48,
+   "ts": 1797269501034,
+   "off": 60,
+   "correct": true,
+   "ms": 24942,
+   "topic": 12,
+   "errorClass": null,
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 49,
+   "ts": 1797269501035,
+   "off": 60,
+   "correct": false,
+   "ms": 24963,
+   "topic": 5,
+   "errorClass": "language.grammar",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 50,
+   "ts": 1797269501037,
+   "off": 60,
+   "correct": false,
+   "ms": 24951,
+   "topic": 7,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 51,
+   "ts": 1797269501038,
+   "off": 60,
+   "correct": true,
+   "ms": 24932,
+   "topic": 4,
+   "errorClass": null,
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 52,
+   "ts": 1797269501040,
+   "off": 60,
+   "correct": false,
+   "ms": 24968,
+   "topic": 16,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 53,
+   "ts": 1797269501041,
+   "off": 60,
+   "correct": true,
+   "ms": 24950,
+   "topic": 3,
+   "errorClass": null,
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 54,
+   "ts": 1797269501043,
+   "off": 60,
+   "correct": false,
+   "ms": 24942,
+   "topic": 8,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 55,
+   "ts": 1797269501045,
+   "off": 60,
+   "correct": false,
+   "ms": 24955,
+   "topic": 3,
+   "errorClass": "language.vocab",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 56,
+   "ts": 1797269501047,
+   "off": 60,
+   "correct": false,
+   "ms": 24953,
+   "topic": 15,
+   "errorClass": "language.vocab",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 57,
+   "ts": 1797269501048,
+   "off": 60,
+   "correct": true,
+   "ms": 24937,
+   "topic": 2,
+   "errorClass": null,
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 58,
+   "ts": 1797269501050,
+   "off": 60,
+   "correct": false,
+   "ms": 24968,
+   "topic": 12,
+   "errorClass": "theory.rule",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 59,
+   "ts": 1797269501051,
+   "off": 60,
+   "correct": false,
+   "ms": 24950,
+   "topic": 3,
+   "errorClass": "language.grammar",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 60,
+   "ts": 1797269501053,
+   "off": 60,
+   "correct": false,
+   "ms": 24945,
+   "topic": 1,
+   "errorClass": "language.grammar",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  },
+  {
+   "id": 61,
+   "ts": 1797269501054,
+   "off": 60,
+   "correct": false,
+   "ms": 24952,
+   "topic": 12,
+   "errorClass": "language.grammar",
+   "origin": "official",
+   "type": "question",
+   "exam": true
+  }
+ ],
+ "days": [
+  {
+   "date": "2026-12-14",
+   "seconds": 1100,
+   "secondsRaw": 1640,
+   "newTerms": 0,
+   "reviews": 12,
+   "xp": 138
+  },
+  {
+   "date": "2026-12-13",
+   "seconds": 119,
+   "secondsRaw": 119,
+   "newTerms": 0,
+   "reviews": 6,
+   "xp": 20
+  },
+  {
+   "date": "2026-12-11",
+   "seconds": 338,
+   "secondsRaw": 10978,
+   "newTerms": 0,
+   "reviews": 9,
+   "xp": 34
+  },
+  {
+   "date": "2026-12-10",
+   "seconds": 177,
+   "secondsRaw": 177,
+   "newTerms": 3,
+   "reviews": 6,
+   "xp": 35
+  }
+ ],
+ "exams": [
+  {
+   "id": 1,
+   "ts": 1797269500998,
+   "off": 60,
+   "startedAt": null,
+   "total": 30,
+   "answered": 28,
+   "unanswered": 2,
+   "wrong": 19,
+   "passed": false,
+   "seconds": 701,
+   "finished": true
+  }
+ ],
+ "cards": [
+  {
+   "key": "term:te533e8e532:recognition",
+   "due": 1797267820294
+  },
+  {
+   "key": "term:t90c1e69757:recognition",
+   "due": 1797354140296
+  },
+  {
+   "key": "term:t90c1e69757:comprehension",
+   "due": 1797203660296
+  },
+  {
+   "key": "term:t5c7a32831a:recognition",
+   "due": 1797268300296
+  },
+  {
+   "key": "term:t5c7a32831a:production",
+   "due": 1797354180297
+  },
+  {
+   "key": "term:t5c7a32831a:comprehension",
+   "due": 1797202920296
+  },
+  {
+   "key": "question:qf7690c8113:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:qf1d486e884:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:qeb2a8eed55:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:qea3dc54ff7:contextual",
+   "due": 1797528700998
+  },
+  {
+   "key": "question:qde638c65e7:contextual",
+   "due": 1797528700998
+  },
+  {
+   "key": "question:qdb491eda69:contextual",
+   "due": 1797231980296
+  },
+  {
+   "key": "question:qd12af71861:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:qcb02bdf639:contextual",
+   "due": 1797203680298
+  },
+  {
+   "key": "question:qc81dfc98d5:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:qa048282333:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q9d6e36dcb4:contextual",
+   "due": 1797528700998
+  },
+  {
+   "key": "question:q98008415be:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q7bce7c3438:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q791d468537:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q7487f3b138:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q729ad1c226:contextual",
+   "due": 1797268320299
+  },
+  {
+   "key": "question:q66bf3b4092:contextual",
+   "due": 1797528700998
+  },
+  {
+   "key": "question:q5cc90ceb2e:contextual",
+   "due": 1797528700998
+  },
+  {
+   "key": "question:q5b3f3720b3:contextual",
+   "due": 1797528700998
+  },
+  {
+   "key": "question:q567800c94d:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q4d6957b474:contextual",
+   "due": 1797613280313
+  },
+  {
+   "key": "question:q4ce15ced48:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q4ba7925af1:contextual",
+   "due": 1797528700998
+  },
+  {
+   "key": "question:q385a2331ae:contextual",
+   "due": 1797528700998
+  },
+  {
+   "key": "question:q37262ff868:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q306f541c3d:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q1b526a734e:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q1b180958f6:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q191057d65d:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q13565a266c:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q0c326fe39b:contextual",
+   "due": 1797528700998
+  },
+  {
+   "key": "question:q09fa0be3e2:contextual",
+   "due": 1797203640296
+  },
+  {
+   "key": "question:q072fbae865:contextual",
+   "due": 1797269560998
+  },
+  {
+   "key": "question:q067bfeca3d:contextual",
+   "due": 1797288620106
+  }
+ ]
+}

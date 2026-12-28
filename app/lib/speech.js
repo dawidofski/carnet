@@ -1,4 +1,6 @@
-/* Peninsular Spanish text-to-speech via the browser. No network, no key. */
+/* Peninsular Spanish text-to-speech via the browser, or via the phone in the
+   Android app (its web view has no voice of its own). No key. */
+import { native, ask } from "./native.js";
 
 let voices = [];
 let preferred = null;
@@ -15,6 +17,11 @@ function rank(v) {
 }
 
 export function refreshVoices() {
+  if (native) {
+    voices = JSON.parse(native.voices() || "[]");
+    voices.sort((a, b) => rank(b) - rank(a));
+    return voices;
+  }
   if (!("speechSynthesis" in window)) return [];
   voices = speechSynthesis.getVoices().filter((v) => v.lang?.toLowerCase().startsWith("es"));
   voices.sort((a, b) => rank(b) - rank(a));
@@ -31,7 +38,7 @@ export function setVoice(uri) {
 }
 
 export function isAvailable() {
-  return "speechSynthesis" in window && spanishVoices().length > 0;
+  return (native || "speechSynthesis" in window) && spanishVoices().length > 0;
 }
 
 export function hasPeninsular() {
@@ -41,6 +48,11 @@ export function hasPeninsular() {
 let current = null;
 
 export function speak(text, { rate = 0.95, slow = false, onend } = {}) {
+  if (native) {
+    const v = (preferred && spanishVoices().find((x) => x.voiceURI === preferred)) || spanishVoices()[0];
+    ask("speak", text || "", v?.voiceURI || "", slow ? Math.max(0.5, rate * 0.65) : rate).then(() => onend?.());
+    return null;
+  }
   if (!("speechSynthesis" in window)) {
     onend?.();
     return null;
@@ -65,6 +77,7 @@ export function speak(text, { rate = 0.95, slow = false, onend } = {}) {
 }
 
 export function cancel() {
+  if (native) return void native.hush();
   if ("speechSynthesis" in window) {
     try { speechSynthesis.cancel(); } catch {}
   }

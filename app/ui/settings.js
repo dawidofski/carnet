@@ -7,7 +7,8 @@ import {
 import * as speech from "../lib/speech.js";
 import { GoalEditor } from "./goal.js";
 import { goalState } from "../lib/goal.js";
-import { addToCalendar, googleLink } from "../lib/reminder.js";
+import { addToCalendar, googleLink, openCalendar } from "../lib/reminder.js";
+import { native, ask } from "../lib/native.js";
 
 export function SettingsView({ settings, reload, onToast }) {
   const [voices, setVoices] = useState([]);
@@ -31,6 +32,11 @@ export function SettingsView({ settings, reload, onToast }) {
 
   async function doExport() {
     const data = await exportBackup();
+    if (native) {
+      const saved = await ask("save", `mi-carnet-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(data));
+      if (saved) onToast("Copia guardada · Saved");
+      return;
+    }
     const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -108,10 +114,13 @@ export function SettingsView({ settings, reload, onToast }) {
           <${En}>Adds a repeating event to your calendar that alerts you every day.<//></div>
         <div style="display:flex;gap:10px;margin-top:12px">
           <input class="search" type="time" value=${time} style="flex:1" aria-label="Hora · Time" onInput=${(e) => setTime(e.target.value || "19:30")} />
-          <button class="btn primary" style="flex:1.4" onClick=${() => addToCalendar(time, appUrl)}>Añadir · Add</button>
+          <button class="btn primary" style="flex:1.4" onClick=${() => {
+            if (!native) addToCalendar(time, appUrl);
+            else if (!openCalendar(native, time)) onToast("No hay app de calendario · No calendar app");
+          }}>Añadir · Add</button>
         </div>
-        <a class="btn ghost block" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener"
-          href=${googleLink(time, appUrl)}>Google Calendar</a>
+        ${!native && html`<a class="btn ghost block" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener"
+          href=${googleLink(time, appUrl)}>Google Calendar</a>`}
       </div>
 
       <div class="card">
@@ -153,8 +162,8 @@ export function SettingsView({ settings, reload, onToast }) {
       <div class="card">
         <h3>Copia de seguridad · Backup</h3>
         <div class="sub">
-          Todo tu progreso vive solo en este navegador. Si borras los datos del sitio,
-          cambias de móvil o usas el modo privado, se pierde. Haz una copia de vez en cuando.<${En}>Your progress lives only in this browser. Save a copy now and then.<//>
+          ${native ? "Tu progreso vive solo en esta app. Si la desinstalas o cambias de móvil, se pierde."
+            : "Todo tu progreso vive solo en este navegador. Si borras los datos del sitio, cambias de móvil o usas el modo privado, se pierde."} Haz una copia de vez en cuando.<${En}>Your progress lives only here. Save a copy now and then. Restore also brings it over from the browser version.<//>
         </div>
         <div style="display:flex;gap:10px;margin-top:12px">
           <button class="btn primary" style="flex:1" onClick=${doExport}>Descargar · Save</button>
@@ -203,7 +212,7 @@ export function SettingsView({ settings, reload, onToast }) {
           <div class="kpi"><b>${C.meta?.totals?.officialActive ?? 0}</b><span>preguntas DGT</span></div>
           <div class="kpi"><b>${C.meta?.totals?.comprehension ?? 0}</b><span>preguntas reales</span></div>
         </div>
-        ${persist && (persist.granted
+        ${!native && persist && (persist.granted
           ? html`<div class="banner ok" style="margin-top:12px">
               <b>✅ Almacenamiento protegido.</b> El navegador se ha comprometido a no borrar
               tu progreso para hacer sitio. Aun así, si borras los datos del sitio a mano,
@@ -266,7 +275,7 @@ export function SettingsView({ settings, reload, onToast }) {
       </div>
 
       <div class="tiny" style="text-align:center;padding:10px 0 30px">
-        Mi Carnet · contenido v${C.meta?.contentVersion ?? "?"} · funciona sin conexión
+        ${`Mi Carnet${native ? ` ${native.version()}` : ""} · contenido v${C.meta?.contentVersion ?? "?"} · funciona sin conexión`}
       </div>
     </div>`;
 }

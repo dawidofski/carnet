@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- No INTERNET permission: everything is inside the app, and Android itself keeps it off the network. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Another app may read the study figures once the person allows it in Android's own window. -->
+    <permission
+        android:name="${applicationId}.permission.READ_STATS"
+        android:description="@string/read_stats_about"
+        android:label="@string/read_stats"
+        android:protectionLevel="dangerous" />
+
+    <queries>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/keep_here"
+        android:icon="@mipmap/icon"
+        android:label="@string/app_name"
+        android:theme="@style/App">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection|colorMode"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Read only. Android turns away every app that has not been given the permission above. -->
+        <provider
+            android:name=".StatsProvider"
+            android:authorities="${applicationId}.stats"
+            android:exported="true"
+            android:permission="${applicationId}.permission.READ_STATS" />
+    </application>
+</manifest>
