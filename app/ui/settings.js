@@ -136,8 +136,11 @@ export function SettingsView({ settings, reload, onToast }) {
       <div class="card">
         <h3>Voz · Voice</h3>
         ${!speech.isAvailable()
-          ? html`<div class="banner warn">Tu navegador no tiene voces en español instaladas.
-              Los ejercicios de escucha quedarán desactivados.</div>`
+          ? html`<div class="banner warn">${native
+              ? "No hay ninguna voz en español instalada en el teléfono. Instálala en los ajustes de Android: busca «texto a voz», abre el motor de Google e instala los datos de voz de español. Luego vuelve aquí."
+              : "Tu navegador no tiene voces en español instaladas. Los ejercicios de escucha quedarán desactivados."}
+              <${En}>${native ? "No Spanish voice on this phone. In Android's settings search for \"text-to-speech\", open Google's engine and install the Spanish voice data. Then come back."
+                : "Your browser has no Spanish voices, so listening exercises are off."}<//></div>`
           : html`
             ${!speech.hasPeninsular() && html`
               <div class="banner info">No hay voz de España (es-ES) en este dispositivo.

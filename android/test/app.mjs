@@ -67,6 +67,8 @@ async function ask(why) {
   await until(`the reader saying ${why}`, () => said().includes(`${why} done`));
 }
 
+// The emulator's own home screen hangs now and then, and its message would lie over everything.
+sh('settings put global hide_error_dialogs 1');
 for (const p of [APP, READER]) quiet(() => adb('uninstall', p));
 adb('install', '-r', debugApk);
 adb('install', '-r', readerApk);
