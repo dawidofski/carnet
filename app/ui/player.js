@@ -1,6 +1,6 @@
 import { html, useState, useEffect, useRef, Bar, TappableSentence, SpeakButton, OriginBadge, En, ZoomImage, SaveButton } from "./common.js";
 import { C } from "../lib/content.js";
-import { db, getCard, putCard, logAttempt, bumpSession, streakInfo } from "../lib/db.js";
+import { db, getCard, putCard, logAttempt, bumpSession, streakInfo, spent, capMs } from "../lib/db.js";
 import { play } from "../lib/fx.js";
 import { review, gradeFrom, AGAIN, HARD, GOOD, maturity } from "../lib/fsrs.js";
 import { classifyError, CLASSES } from "../lib/classify.js";
@@ -74,7 +74,7 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
     const ms = Date.now() - startedAt.current;
     let errInfo = null;
     last.current = null;
-    seconds.current += Math.min(ms, 120000) / 1000;
+    seconds.current += capMs(ms) / 1000;
 
     // Screens that only show something (a new word, a sentence to read) are
     // not questions: no "correct", no answer counted, straight on to the next.
@@ -87,7 +87,7 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
           await putCard({ ...card, due: Date.now() + INTRO_DELAY_MS });
         }
       }
-      await bumpSession({ xp: XP.newTerm, seconds: Math.round(ms / 1000) });
+      await bumpSession({ xp: XP.newTerm, ...spent(ms) });
       setStats((s) => ({ ...s, xp: s.xp + XP.newTerm }));
       setResult(null);
       setPhase("ask");
@@ -128,7 +128,7 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
     const attemptId = await logAttempt(attempt);
 
     const gained = correct ? (hinted ? XP.hinted : XP.correct) : XP.wrong;
-    await bumpSession({ xp: gained, answered: 1, correct: correct ? 1 : 0, seconds: Math.round(ms / 1000) });
+    await bumpSession({ xp: gained, answered: 1, correct: correct ? 1 : 0, ...spent(ms) });
     last.current = { before, after, attemptId, gained };
 
     const after2 = {
@@ -138,7 +138,7 @@ export function Player({ exercises, title, onDone, settings, goal = null, examMo
       attempts: [...stats.attempts, { ...attempt, ex }],
     };
     setStats(after2);
-    if (i + 1 < queue.length) onSave?.({ queue, i: i + 1, stats: after2, seconds: seconds.current });
+    onSave?.({ queue, i: i + 1, stats: after2, seconds: seconds.current });
     setResult({ correct, ...payload, err: errInfo });
     setPhase("feedback");
   }

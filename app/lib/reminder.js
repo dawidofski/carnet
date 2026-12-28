@@ -28,6 +28,15 @@ export function googleLink(time, url) {
   });
 }
 
+/** In the Android app: the phone's own calendar opens with the event filled in. */
+export function openCalendar(native, time) {
+  const [h, m] = time.split(":").map(Number);
+  const a = new Date();
+  a.setHours(h, m, 0, 0);
+  if (a < new Date()) a.setDate(a.getDate() + 1);
+  return native.remind(TITLE, a.getTime());
+}
+
 /** Share sheet where files can be shared (iPhone), otherwise a download. */
 export async function addToCalendar(time, url) {
   const file = new File([icsFor(time, url)], "mi-carnet.ics", { type: "text/calendar" });

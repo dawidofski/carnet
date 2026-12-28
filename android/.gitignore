@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+*.apk
+# The signing key and its password never belong in here.
+*.jks
+*.keystore
+*.p12
+signing*.txt
+keystore.properties

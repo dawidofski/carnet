@@ -1,10 +1,13 @@
 import { render } from "preact";
 import { html, useState, useEffect, useCallback, useRef, Toast, useToast } from "./ui/common.js";
-import { db, seedContent, getSettings, streakInfo, todayKey, ensurePersistence, saveDraft, clearDraft, repairOldExams } from "./lib/db.js";
+import { db, seedContent, getSettings, streakInfo, todayKey, ensurePersistence, saveDraft, clearDraft, repairOldExams, capOldSeconds } from "./lib/db.js";
 import { loadContent, C, officialOf, pick } from "./lib/content.js";
 import { goalState } from "./lib/goal.js";
 import { buildLesson, buildMistakes, exQuestion } from "./lib/session.js";
 import { setSounds } from "./lib/fx.js";
+import { settleExpiredExam } from "./lib/exam.js";
+import { native } from "./lib/native.js";
+import { startSharing } from "./lib/share.js";
 import * as speech from "./lib/speech.js";
 import { HomeView } from "./ui/home.js";
 import { PathView } from "./ui/path.js";
@@ -61,6 +64,16 @@ function App({ initial }) {
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
   }, []);
+  // Android's back: close what is on top, then the session, then go to Hoy.
+  // False means there is nothing left to go back to.
+  globalThis.micarnetBack = () => {
+    const top = document.querySelector(".zoom-x") || document.querySelector(".sheet-back");
+    if (top) { top.click(); return true; }
+    if (playing.current) { history.back(); return true; }
+    if (tab === "home" || document.querySelector(".exam-run")) return false;
+    setTab("home");
+    return true;
+  };
   useEffect(() => {
     if (player && !history.state?.playing) history.pushState({ playing: true }, "");
     if (!player && history.state?.playing) history.back();
@@ -160,6 +173,7 @@ function applySettings(s) {
 
 function applyTheme(theme) {
   const el = document.documentElement;
+  native?.theme(theme);
   if (theme === "auto") el.removeAttribute("data-theme");
   else el.setAttribute("data-theme", theme);
 }
@@ -176,7 +190,9 @@ async function main() {
     await loadContent();
 
     await repairOldExams();
+    await capOldSeconds();
     const settings = await getSettings();
+    await settleExpiredExam(settings, goalState(settings));
     applySettings(settings);
 
     boot("Casi listo…", 92);
@@ -190,7 +206,10 @@ async function main() {
     // Returning users: protect existing progress without blocking the first paint.
     setTimeout(() => ensurePersistence().catch(() => {}), 2500);
 
-    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    // The Android app carries its files itself, and shares the study figures.
+    if (native) startSharing().catch((err) => console.error("[share]", err));
+
+    if (!native && "serviceWorker" in navigator && location.protocol !== "file:") {
       navigator.serviceWorker.register(new URL("../sw.js", import.meta.url), {
         scope: new URL("./", new URL("../", import.meta.url)).pathname,
       }).catch(() => {});

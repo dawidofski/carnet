@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="read_stats">read your study figures from Mi Carnet</string>
+    <!-- Android puts this between "Allow (that app) to" and a question mark. -->
+    <string name="read_stats_about">read your study times, answers, streak and practice exam results from Mi Carnet</string>
+</resources>
