@@ -6,16 +6,20 @@ import android.os.Bundle
 import android.provider.CalendarContract
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.speech.tts.Voice
 import android.util.Log
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.concurrent.Executors
 
 /** What the page can ask of the phone (`app/lib/native.js`). Only the app's own page is ever shown, so only it can ask. */
 class Bridge(private val app: MainActivity, private val web: WebView) {
-    @Volatile private var ready = false
-    private val tts: TextToSpeech = TextToSpeech(app) { ready = it == TextToSpeech.SUCCESS }.apply {
+    /** Asking the speech service for its voices can take long, and the page asks often, so they are looked up beforehand. */
+    @Volatile private var known: List<Voice> = emptyList()
+    private val aside = Executors.newSingleThreadExecutor()
+    private val tts: TextToSpeech = TextToSpeech(app) { if (it == TextToSpeech.SUCCESS) lookForVoices() }.apply {
         setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(id: String) = Unit
             override fun onDone(id: String) = answer(id, true)
@@ -26,7 +30,19 @@ class Bridge(private val app: MainActivity, private val web: WebView) {
 
     /** Tells the page what came of something it asked for with this number. */
     fun answer(id: String, yes: Boolean) { web.post { web.evaluateJavascript("window.micarnetAnswer&&micarnetAnswer($id,$yes)", null) } }
-    fun close() = tts.shutdown()
+    fun close() { aside.shutdownNow(); tts.shutdown() }
+
+    /** The Spanish voices on this phone that work without a connection. Looked up again when the app comes back, as one may have been installed. */
+    fun lookForVoices() {
+        if (!aside.isShutdown) aside.execute {
+            known = try {
+                tts.voices.orEmpty().filter { it.locale.language == "es" && !it.isNetworkConnectionRequired && TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features.orEmpty() }
+            } catch (e: Exception) {
+                Log.w(TAG, "the voices could not be looked up", e)
+                emptyList()
+            }
+        }
+    }
 
     @JavascriptInterface fun version(): String = BuildConfig.VERSION_NAME
     @JavascriptInterface fun theme(name: String) = app.runOnUiThread { app.choose(name) }
@@ -41,19 +57,15 @@ class Bridge(private val app: MainActivity, private val web: WebView) {
     }
     @JavascriptInterface fun shared(): String = Store.of(app).counts()
 
-    /** The Spanish voices on this phone that work without a connection. */
     @JavascriptInterface fun voices(): String {
         val out = JSONArray()
-        if (!ready) return out.toString()
-        val all = try { tts.voices.orEmpty() } catch (e: Exception) { emptySet() }
-        for (v in all) {
-            if (v.locale.language != "es" || v.isNetworkConnectionRequired || TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED in v.features.orEmpty()) continue
+        for (v in known) {
             out.put(JSONObject().put("voiceURI", v.name).put("name", v.name).put("lang", v.locale.toLanguageTag()).put("localService", true))
         }
         return out.toString()
     }
     @JavascriptInterface fun speak(id: Int, text: String, voice: String, rate: Double) {
-        tts.voices?.firstOrNull { it.name == voice }?.let { tts.voice = it }
+        known.firstOrNull { it.name == voice }?.let { tts.voice = it }
         tts.setSpeechRate(rate.toFloat())
         if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), id.toString()) != TextToSpeech.SUCCESS) answer(id.toString(), false)
     }

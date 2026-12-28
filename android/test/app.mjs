@@ -10,7 +10,11 @@ const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 64 <
 const sh = (cmd) => adb('shell', cmd);
 const quiet = (f) => { try { return f(); } catch { return ''; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const shot = (n) => quiet(() => writeFileSync(`${out}/${n}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 64 << 20 })));
+const shot = (n) => quiet(() => {
+  writeFileSync(`${out}/${n}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 64 << 20 }));
+  // Small, in the log too, for whoever can read that but not the files.
+  console.log(`PICTURE ${n} ${execFileSync('convert', [`${out}/${n}.png`, '-resize', '300x', '-quality', '45', 'jpg:-']).toString('base64')}`);
+});
 const wrong = [];
 async function check(name, f) {
   try { const more = await f(); console.log(`ok    ${name}${typeof more === 'string' ? `: ${more}` : ''}`); }
@@ -85,6 +89,7 @@ await check('and is let in after', async () => {
   shot('2-permission');
   await tap(/^Allow$/i);
   await until('the reader being let in', () => said().includes('allowed done'));
+  same(told('allowed', 'summary').split(',')[0], '1 rows', 'the summary of an app nobody studied in yet');
   return told('allowed', 'summary');
 });
 await check('a backup is restored through Android\'s own file window', async () => {

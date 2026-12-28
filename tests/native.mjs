@@ -40,7 +40,7 @@ const STAND_IN = () => {
       p.examDate = o.examDate; p.topics = o.topics;
       sessionStorage.setItem('phone', JSON.stringify(p)); window.said.push(o); return true;
     },
-    shared() { const p = load(); return JSON.stringify(Object.fromEntries(Object.keys(id).map((t) => [t, Object.keys(p[t]).length]))); },
+    shared() { const p = load(); return JSON.stringify({ given: !!sessionStorage.getItem('phone'), ...Object.fromEntries(Object.keys(id).map((t) => [t, Object.keys(p[t]).length])) }); },
     voices: () => '[{"voiceURI":"v","name":"v","lang":"es-ES"}]', speak: (n) => setTimeout(() => micarnetAnswer(n, true)), hush() {}, theme() {}, version: () => 'test',
     save(n, name, text) { window.saved = { name, text }; setTimeout(() => micarnetAnswer(n, true)); }, remind: () => true,
   };
@@ -115,6 +115,7 @@ const tests = {
   },
   async live() {
     const p = await phone({ time: '2026-12-15T10:00:00+01:00' });
+    is('a new phone: Android is told at once, before any answer', await p.evaluate(() => [window.said.length, window.said[0]?.full, window.said[0]?.attempts.length]), [1, true, 0]);
     await p.locator('.btn.big').click();
     let answered = 0, idle = false;
     for (let n = 0; n < 14 && answered < 4; n++) {

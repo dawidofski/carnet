@@ -188,6 +188,23 @@ tools/                  the extraction and build pipeline
 sw.js                   offline service worker
 ```
 
+## The Android app
+
+`android/` is the same app as an installed one (`app.micarnet`): a small Kotlin web view that carries the web files inside
+and has no network permission. It shares study figures with other apps on the phone, see
+[docs/reading-from-another-app.md](docs/reading-from-another-app.md). It keeps its own progress; a backup file from
+*Ajustes → Copia de seguridad* brings it over from the browser.
+
+```bash
+node tests/native.mjs                          # the web side, with a stand-in for Android
+gradle -p android :app:testDebugUnitTest       # the provider
+SIGNING_STORE=/path/to/mi-carnet.jks SIGNING_PASSWORD=... gradle -p android :app:assembleRelease
+```
+
+The signing key (alias `mi-carnet`) is not in this repository and must never be: Android only updates an app signed with
+the same key. `.github/workflows/android.yml` tries every build on Android 14 and 16. On `main` it also publishes a signed
+one, once the secrets `ANDROID_KEYSTORE` (the key file in base64) and `ANDROID_KEYSTORE_PASSWORD` are set.
+
 ## Rebuilding the content
 
 Only needed if you change the sources or the authoring files in `tools/`.

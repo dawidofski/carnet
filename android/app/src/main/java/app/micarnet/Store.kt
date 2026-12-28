@@ -65,10 +65,10 @@ class Store private constructor(private val context: Context) : SQLiteOpenHelper
         context.contentResolver.notifyChange(uri(context), null)
     }
 
-    /** How many rows there are of each, for the page to compare with its own. */
+    /** How many rows there are of each, for the page to compare with its own, and whether it ever gave any. */
     @Synchronized
     fun counts(): String {
-        val out = JSONObject()
+        val out = JSONObject().put("given", about("updatedAt") != null)
         for (t in listOf("attempts", "exams", "days", "cards")) readableDatabase.rawQuery("SELECT count(*) FROM $t", null).use { it.moveToFirst(); out.put(t, it.getInt(0)) }
         return out.toString()
     }

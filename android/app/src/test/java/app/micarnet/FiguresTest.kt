@@ -59,6 +59,15 @@ class FiguresTest {
         for (p in listOf("/summary", "/days", "/sittings", "/attempts", "/exams")) assertEquals(p, 0, ask(p).size)
     }
 
+    @Test fun `a new phone without any study has a summary`() {
+        assertEquals("""{"given":false,"attempts":0,"exams":0,"days":0,"cards":0}""", store.counts())
+        give()
+        val s = ask("/summary").single()
+        assertTrue(s.isNull("lastStudiedAt") && s.isNull("latestExam"))
+        assertEquals(0, s.getInt("streak"))
+        assertEquals(0, ask("/days").size)
+    }
+
     @Test fun `summary has today, the streak, due cards and the latest finished exam`() {
         give(attempts = listOf(answer("2026-12-14T18:00:00+01:00"), answer("2026-12-15T09:00:00+01:00", false), answer("2026-12-15T09:01:00+01:00")),
             days = listOf(day("2026-12-14"), day("2026-12-15", 120)),
@@ -151,7 +160,7 @@ class FiguresTest {
         assertEquals(told + 2, uris.size)
         assertEquals("content://${context.packageName}.stats", uris.last().uri.toString())
         give()
-        assertEquals("""{"attempts":0,"exams":0,"days":0,"cards":0}""", store.counts())
+        assertEquals("""{"given":true,"attempts":0,"exams":0,"days":0,"cards":0}""", store.counts())
     }
 
     @Test fun `a broken hand-over changes nothing`() {

@@ -119,5 +119,6 @@ export async function startSharing() {
   const has = JSON.parse(native.shared() || "{}");
   const all = await everything();
   const same = ["attempts", "days", "exams", "cards"].every((t) => has[t] === all[t].length);
-  if (!same || localStorage.getItem(DIRTY)) await shareAll();
+  // A new phone is told at once that there is nothing yet, so readers get an answer.
+  if (!has.given || !same || localStorage.getItem(DIRTY)) await shareAll();
 }

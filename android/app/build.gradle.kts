@@ -58,7 +58,10 @@ android {
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("pages"))
     // The photos and data are read as they are; unpacking them first only costs time.
     androidResources { noCompress += listOf("webp") }
-    testOptions { unitTests.isIncludeAndroidResources = true }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { it.testLogging { events("passed", "failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
