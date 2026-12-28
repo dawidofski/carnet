@@ -43,7 +43,7 @@ Query off the main thread. Projection, selection and sort order are ignored.
 |---|---|
 | `updatedAt` | when Mi Carnet last saved something |
 | `lastStudiedAt` | moment of the last answer, `null` when there is none. Use this for "not studied in 9 days" |
-| `today` | `{date, seconds, answered, correct}`, worked out when you ask, so right even if the app was closed for days |
+| `today` | `{date, seconds, answered, correct}`, worked out when you ask, so right even if the app was closed for days. The figures are `null` until something was studied for the first time |
 | `streak` | days in a row, by the app's own rules: a missed day can be bridged by a freeze |
 | `streakFreezes` | freezes left, 0 to 2 |
 | `cardsDue` | review cards due at this moment |

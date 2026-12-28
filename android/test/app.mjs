@@ -12,8 +12,8 @@ const quiet = (f) => { try { return f(); } catch { return ''; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const shot = (n) => quiet(() => {
   writeFileSync(`${out}/${n}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 64 << 20 }));
-  // Small, in the log too, for whoever can read that but not the files.
-  console.log(`PICTURE ${n} ${execFileSync('convert', [`${out}/${n}.png`, '-resize', '300x', '-quality', '45', 'jpg:-']).toString('base64')}`);
+  // In the log too, for whoever can read that but not the files.
+  console.log(`PICTURE ${n} ${readFileSync(`${out}/${n}.png`).toString('base64')}`);
 });
 const wrong = [];
 async function check(name, f) {
@@ -71,6 +71,8 @@ for (const p of [APP, READER]) quiet(() => adb('uninstall', p));
 adb('install', '-r', debugApk);
 adb('install', '-r', readerApk);
 adb('push', 'tests/fixtures/backup.json', '/sdcard/Download/mi-carnet-backup.json');
+// The file window only lists what Android has noticed.
+quiet(() => sh('content call --uri content://media --method scan_volume --arg external_primary'));
 const f = JSON.parse(readFileSync('tests/fixtures/backup.json')).data;
 let run;
 
@@ -97,14 +99,21 @@ await check('a backup is restored through Android\'s own file window', async () 
   run = await page();
   await run(`document.querySelector('button[aria-label=Ajustes]').click()`);
   await sleep(1000);
-  await run(`[...document.querySelectorAll('button')].find((b) => b.textContent.startsWith('Restaurar')).click()`);
-  await sleep(2500);
-  shot('3-files');
-  await tap(/mi-carnet-backup/);
+  for (let i = 1; ; i++) {
+    await run(`[...document.querySelectorAll('button')].find((b) => b.textContent.startsWith('Restaurar')).click()`);
+    await sleep(2500);
+    try { await tap(/mi-carnet-backup/, 15); break; } catch (e) {
+      shot(`3-files-${i}`);
+      if (i === 3) throw e;
+      sh('input keyevent BACK');
+      await sleep(1500);
+    }
+  }
   await until('the choice', () => run(`[...document.querySelectorAll('button')].some((b) => b.textContent === 'Fusionar')`));
   await run(`[...document.querySelectorAll('button')].find((b) => b.textContent === 'Fusionar').click()`);
   await sleep(2500);
   same(JSON.parse(await run(`MiCarnetAndroid.shared()`)).attempts, f.attempts.length, 'answers');
+  shot('3-restored');
 });
 await check('the reader sees it with the app closed', async () => {
   sh(`am force-stop ${APP}`);
